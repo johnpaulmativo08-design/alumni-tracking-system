@@ -70,7 +70,7 @@
 @utility btn-lg { padding: .75rem 1.5rem; font-size: 1rem; line-height: 1.5rem; }
 
 /* Surfaces */
-@utility card { @apply rounded-2xl border border-sand bg-white shadow-[var(--shadow-card)]; }
+@utility card { @apply rounded-2xl border border-[#d6e2f3] bg-white shadow-[var(--shadow-card)]; }
 @utility card-pad { @apply card p-5 sm:p-6; }
 @utility section-title { @apply font-serif text-lg font-semibold text-brand-800; }
 @utility page-title { @apply font-serif text-2xl font-semibold tracking-tight text-brand-900 sm:text-3xl; }
@@ -131,23 +131,23 @@
 /* ------------------------------------------------------------------
  * Card colour + motion system
  * Every card gets a soft tint from the palette; inside a grid the tints rotate
- * (cream → gold → navy → sage → rose) so neighbours differ. On hover a card
- * lightens toward white, lifts a little and gains a gold edge — one shared,
+ * (ice → sky → navy → aqua-blue → periwinkle) so neighbours differ. On hover a card
+ * lightens toward white, lifts a little and gains a blue edge — one shared,
  * eased transition so everything moves the same way.
  * ------------------------------------------------------------------ */
 :root {
   --ease-fluid: cubic-bezier(.22, 1, .36, 1);
-  --tint-cream: #f8f3e7;  --tint-cream-hi: #fdfbf6;
-  --tint-gold:  #fbf2d9;  --tint-gold-hi:  #fefaee;
-  --tint-navy:  #eaf0f8;  --tint-navy-hi:  #f6f9fd;
-  --tint-sage:  #e8f2ec;  --tint-sage-hi:  #f5faf7;
-  --tint-rose:  #f8ebe6;  --tint-rose-hi:  #fdf7f4;
+  --tint-cream: #eef4fc;  --tint-cream-hi: #f8fbff;
+  --tint-gold:  #e3effb;  --tint-gold-hi:  #f3f8fe;
+  --tint-navy:  #e6ebf6;  --tint-navy-hi:  #f4f6fc;
+  --tint-sage:  #e2f1f5;  --tint-sage-hi:  #f2f9fb;
+  --tint-rose:  #e9e9fa;  --tint-rose-hi:  #f5f5fd;
 }
 
 :is(.card, .card-pad, .stat) {
   --card-bg: var(--tint-cream);
   --card-hi: var(--tint-cream-hi);
-  --card-edge: color-mix(in srgb, var(--color-gold-400) 55%, var(--color-sand));
+  --card-edge: #8fb3e6;
   background-color: var(--card-bg);
   background-image: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / .65), transparent 55%);
   transition:
