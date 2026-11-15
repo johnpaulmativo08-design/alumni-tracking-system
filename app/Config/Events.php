@@ -55,3 +55,9 @@ Events::on('pre_system', static function (): void {
         }
     }
 });
+
+/*
+ * After Shield saves a self-registered user: create their (pending) alumni profile from the
+ * matched graduate record and record their privacy consent.
+ */
+Events::on('register', [\App\Libraries\AlumniRegistration::class, 'onRegister']);

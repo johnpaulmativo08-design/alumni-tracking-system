@@ -68,7 +68,7 @@ $nav = [
             <h1 class="text-base font-semibold"><?= esc($title ?? 'Dashboard') ?></h1>
             <div class="ml-auto flex items-center gap-3 text-sm">
                 <span class="hidden text-right leading-tight sm:block">
-                    <span class="block font-medium"><?= esc($user->username) ?></span>
+                    <span class="block font-medium"><?= esc($user->username ?? $user->email) ?></span>
                     <span class="block text-xs text-slate-500"><?= esc($roleTitle) ?></span>
                 </span>
                 <a href="<?= site_url('logout') ?>" class="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100">Log out</a>

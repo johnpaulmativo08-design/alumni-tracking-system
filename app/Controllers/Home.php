@@ -8,4 +8,9 @@ class Home extends BaseController
     {
         return view('home', ['title' => 'Home']);
     }
+
+    public function privacy(): string
+    {
+        return view('privacy', ['title' => 'Data Privacy Notice']);
+    }
 }

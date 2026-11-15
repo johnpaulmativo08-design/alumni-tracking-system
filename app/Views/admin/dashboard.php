@@ -2,7 +2,7 @@
 <?= $this->section('content') ?>
 <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
     <div>
-        <h2 class="text-2xl font-bold tracking-tight text-slate-900">Good day, <?= esc(auth()->user()->username) ?></h2>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">Good day, <?= esc(auth()->user()->username ?? auth()->user()->email) ?></h2>
         <p class="text-sm text-slate-500">Showing: <?= esc($scopeLabel) ?></p>
     </div>
 </div>

@@ -3,8 +3,8 @@ $user  = auth()->user();
 $path  = '/' . trim(uri_string(), '/');
 $links = [
     ['/alumni', 'Home', true],
-    ['#', 'My profile', false],
-    ['#', 'Career', false],
+    ['/alumni/profile', 'My profile', true],
+    ['/alumni/career', 'Career', true],
     ['#', 'Surveys', false],
     ['#', 'Events', false],
     ['#', 'Jobs', false],
@@ -24,19 +24,19 @@ $links = [
             </a>
             <nav class="hidden flex-1 items-center gap-1 text-sm md:flex">
                 <?php foreach ($links as [$href, $label, $ready]): ?>
-                    <?php $active = $href === $path; ?>
+                    <?php $active = $ready && ($href === $path || ($href !== '/alumni' && str_starts_with($path, $href))); ?>
                     <a href="<?= $ready ? site_url($href) : '#' ?>" <?= $ready ? '' : 'aria-disabled="true" title="Coming soon"' ?>
                        class="rounded-lg px-3 py-2 <?= $active ? 'bg-brand-50 font-medium text-brand-700' : ($ready ? 'hover:bg-slate-100' : 'cursor-not-allowed text-slate-400') ?>"><?= esc($label) ?></a>
                 <?php endforeach ?>
             </nav>
             <div class="ml-auto flex items-center gap-3 text-sm">
-                <span class="hidden text-slate-500 sm:inline"><?= esc($user->username) ?></span>
+                <span class="hidden text-slate-500 sm:inline"><?= esc($user->username ?? $user->email) ?></span>
                 <a href="<?= site_url('logout') ?>" class="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100">Log out</a>
             </div>
         </div>
         <nav class="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 text-sm md:hidden">
             <?php foreach ($links as [$href, $label, $ready]): ?>
-                <a href="<?= $ready ? site_url($href) : '#' ?>" class="shrink-0 rounded-lg px-3 py-1.5 <?= $href === $path ? 'bg-brand-50 font-medium text-brand-700' : ($ready ? '' : 'text-slate-400') ?>"><?= esc($label) ?></a>
+                <a href="<?= $ready ? site_url($href) : '#' ?>" class="shrink-0 rounded-lg px-3 py-1.5 <?= ($ready && ($href === $path || ($href !== '/alumni' && str_starts_with($path, $href)))) ? 'bg-brand-50 font-medium text-brand-700' : ($ready ? '' : 'text-slate-400') ?>"><?= esc($label) ?></a>
             <?php endforeach ?>
         </nav>
     </header>
