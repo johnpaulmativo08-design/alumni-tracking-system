@@ -137,11 +137,11 @@
  * ------------------------------------------------------------------ */
 :root {
   --ease-fluid: cubic-bezier(.22, 1, .36, 1);
-  --tint-cream: #ffffff;  --tint-cream-hi: #fffaf6;
-  --tint-gold:  #ffffff;  --tint-gold-hi:  #fffaf6;
-  --tint-navy:  #ffffff;  --tint-navy-hi:  #fffaf6;
-  --tint-sage:  #ffffff;  --tint-sage-hi:  #fffaf6;
-  --tint-rose:  #ffffff;  --tint-rose-hi:  #fffaf6;
+  --tint-cream: #e8eefa;  --tint-cream-hi: #f4f7fd;  --acc-cream: #3b6fd8;
+  --tint-gold:  #ffeedf;  --tint-gold-hi:  #fff7f0;  --acc-gold: #f97316;
+  --tint-navy:  #e5e9f3;  --tint-navy-hi:  #f1f3f9;  --acc-navy: #0f1b3d;
+  --tint-sage:  #e3f3eb;  --tint-sage-hi:  #f0f9f4;  --acc-sage: #059669;
+  --tint-rose:  #eeeafb;  --tint-rose-hi:  #f6f4fd;  --acc-rose: #7c3aed;
 }
 
 :is(.card, .card-pad, .stat) {
@@ -204,3 +204,27 @@ a.card:hover .rounded-xl:first-child { transform: translateX(2px); }
 
 /* Navy tiles: a faint gold glow instead of the white sheen */
 :is(.card, .card-pad, .stat)[class*="bg-brand-800"] { background-image: radial-gradient(120% 90% at 100% 0%, rgb(201 162 39 / .18), transparent 55%); }
+
+/* Cards read as distinct, clickable objects at rest: coloured fill, matching border and a
+   colour strip along the top edge. Each tint carries its own accent. */
+:is(.card, .card-pad, .stat) { --card-acc: var(--acc-cream); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+2) { --card-acc: var(--acc-gold); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+3) { --card-acc: var(--acc-navy); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+4) { --card-acc: var(--acc-sage); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+5) { --card-acc: var(--acc-rose); }
+.tint-cream { --card-acc: var(--acc-cream) !important; } .tint-gold { --card-acc: var(--acc-gold) !important; }
+.tint-navy { --card-acc: var(--acc-navy) !important; } .tint-sage { --card-acc: var(--acc-sage) !important; } .tint-rose { --card-acc: var(--acc-rose) !important; }
+:is(.card, .card-pad, .stat) {
+  border-color: color-mix(in srgb, var(--card-acc) 22%, transparent);
+  box-shadow: inset 0 3px 0 var(--card-acc), 0 1px 2px rgb(15 27 61 / .06), 0 4px 12px -6px rgb(15 27 61 / .10);
+}
+@media (hover: hover) {
+  :is(.card, .card-pad, .stat):hover {
+    border-color: color-mix(in srgb, var(--card-acc) 45%, transparent);
+    box-shadow: inset 0 3px 0 var(--card-acc), 0 16px 32px -14px color-mix(in srgb, var(--card-acc) 45%, transparent), 0 3px 8px -4px rgb(15 27 61 / .12);
+  }
+}
+/* Links that are whole cards get a pointer and a small arrow cue */
+a:is(.card, .card-pad) { cursor: pointer; }
+/* Tables and big forms stay plain white so data is easy to read */
+.table-wrap, form.card-pad, form.card { background-color: #fff !important; --card-acc: var(--color-sand); }
