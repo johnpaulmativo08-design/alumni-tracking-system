@@ -130,3 +130,6 @@ _modules/*
 
 /writable/mail/*
 /writable/imports/*
+
+# Deploy packages
+/builds/
