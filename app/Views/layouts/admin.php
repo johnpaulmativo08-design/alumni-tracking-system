@@ -9,9 +9,9 @@ $nav = [
         ['/admin', 'Dashboard', 'admin.access', true],
     ],
     'Alumni' => [
-        ['#', 'Verification queue', 'alumni.verify', false],
-        ['#', 'Alumni records', 'alumni.view', false],
-        ['#', 'Graduate list', 'graduates.manage', false],
+        ['/admin/alumni?status=pending', 'Verification queue', 'alumni.verify', true],
+        ['/admin/alumni', 'Alumni records', 'alumni.view', true],
+        ['/admin/graduates', 'Graduate list', 'graduates.manage', true],
     ],
     'Engagement' => [
         ['#', 'Tracer surveys', 'surveys.manage', false],
@@ -28,6 +28,22 @@ $nav = [
         ['#', 'Audit log', 'audit.view', false],
     ],
 ];
+// Which menu item is active: the queue is /admin/alumni?status=pending, records is any other /admin/alumni*
+$isQueue = str_starts_with($path, '/admin/alumni') && service('request')->getGet('status') === 'pending';
+$isActive = static function (string $href) use ($path, $isQueue): bool {
+    if ($href === '/admin/alumni?status=pending') {
+        return $isQueue;
+    }
+    if ($href === '/admin') {
+        return $path === '/admin';
+    }
+
+    return $href !== '#' && str_starts_with($path, $href) && ! ($href === '/admin/alumni' && $isQueue);
+};
+$pendingCount = $user->can('alumni.verify')
+    ? \App\Libraries\Scope::apply(db_connect()->table('alumni_profiles ap')->join('programs p', 'p.id = ap.program_id')
+        ->where('ap.verification_status', 'pending')->where('ap.deleted_at', null))->countAllResults()
+    : 0;
 ?>
 <!doctype html>
 <html lang="en">
@@ -48,11 +64,12 @@ $nav = [
                 <div>
                     <p class="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-400"><?= esc($heading) ?></p>
                     <?php foreach ($items as [$href, $label, , $ready]): ?>
-                        <?php $active = $href === $path; ?>
+                        <?php $active = $ready && $isActive($href); ?>
                         <a href="<?= $ready ? site_url($href) : '#' ?>" <?= $ready ? '' : 'aria-disabled="true"' ?>
                            class="flex items-center justify-between rounded-lg px-3 py-2 <?= $active ? 'bg-brand-50 font-medium text-brand-700' : ($ready ? 'hover:bg-slate-100' : 'cursor-not-allowed text-slate-400') ?>">
                             <?= esc($label) ?>
                             <?php if (! $ready): ?><span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">Soon</span><?php endif ?>
+                            <?php if ($label === 'Verification queue' && $pendingCount): ?><span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800"><?= $pendingCount ?></span><?php endif ?>
                         </a>
                     <?php endforeach ?>
                 </div>
@@ -71,6 +88,7 @@ $nav = [
                     <span class="block font-medium"><?= esc($user->username ?? $user->email) ?></span>
                     <span class="block text-xs text-slate-500"><?= esc($roleTitle) ?></span>
                 </span>
+                <a href="<?= site_url('account/password') ?>" class="hidden rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100 sm:inline">Password</a>
                 <a href="<?= site_url('logout') ?>" class="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100">Log out</a>
             </div>
         </header>

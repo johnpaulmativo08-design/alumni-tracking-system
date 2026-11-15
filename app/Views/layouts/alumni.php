@@ -31,6 +31,7 @@ $links = [
             </nav>
             <div class="ml-auto flex items-center gap-3 text-sm">
                 <span class="hidden text-slate-500 sm:inline"><?= esc($user->username ?? $user->email) ?></span>
+                <a href="<?= site_url('account/password') ?>" class="hidden rounded-lg px-3 py-1.5 text-slate-600 hover:bg-slate-100 sm:inline">Password</a>
                 <a href="<?= site_url('logout') ?>" class="rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100">Log out</a>
             </div>
         </div>

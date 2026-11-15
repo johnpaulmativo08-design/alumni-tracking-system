@@ -127,3 +127,6 @@ _modules/*
 
 # Node / Tailwind
 /node_modules/
+
+/writable/mail/*
+/writable/imports/*
