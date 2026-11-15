@@ -1,0 +1,21 @@
+{
+  "name": "alumni-tracking-system",
+  "version": "1.0.0",
+  "description": "Alumni Tracking System (CodeIgniter 4) - Tailwind build",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "css:build": "tailwindcss -i resources/css/app.css -o public/assets/css/app.css --minify",
+    "css:watch": "tailwindcss -i resources/css/app.css -o public/assets/css/app.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
