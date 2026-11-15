@@ -14,7 +14,7 @@ $done = count(array_filter($checks, static fn ($c) => $c[1]));
 $pct  = (int) round($done / count($checks) * 100);
 ?>
 <section class="relative overflow-hidden rounded-3xl bg-brand-800 p-6 text-white sm:p-8">
-    <div class="absolute -top-20 -right-16 h-64 w-64 rounded-full bg-sky-400/20"></div>
+    <div class="absolute -top-20 -right-16 h-64 w-64 rounded-full bg-gold-500/15"></div>
     <div class="relative flex flex-wrap items-center gap-5">
         <?= initials_avatar($profile->first_name, $profile->last_name, 'h-16 w-16 text-xl', $profile->photo_path ? site_url('media/photo/' . $profile->id) : null) ?>
         <div class="min-w-0 flex-1">

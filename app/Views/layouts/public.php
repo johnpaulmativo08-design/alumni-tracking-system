@@ -15,7 +15,7 @@
                     <a href="<?= site_url('dashboard') ?>" class="btn-primary"><?= icon('layout-dashboard') ?>My dashboard</a>
                 <?php else: ?>
                     <a href="<?= site_url('login') ?>" class="btn-ghost">Log in</a>
-                    <a href="<?= site_url('register') ?>" class="btn-primary">Join the network</a>
+                    <a href="<?= site_url('register') ?>" class="btn-gold">Join the network</a>
                 <?php endif ?>
             </div>
         </nav>

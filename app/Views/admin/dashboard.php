@@ -82,7 +82,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 (() => {
-    const navy = '#14284b', gold = '#c9a227', grid = '#efe8d8';
+    const navy = '#0f1b3d', gold = '#f97316', grid = '#eceef4';
     Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     Chart.defaults.color = '#78716c';
 
@@ -98,7 +98,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
     const months = <?= json_encode($months) ?>;
     new Chart(document.getElementById('chart-signups'), {
         type: 'line',
-        data: { labels: Object.keys(months).map(m => new Date(m + '-01').toLocaleString('en', { month: 'short' })), datasets: [{ data: Object.values(months), borderColor: navy, backgroundColor: 'rgba(201,162,39,.18)', fill: true, tension: .35, pointBackgroundColor: gold, pointRadius: 3 }] },
+        data: { labels: Object.keys(months).map(m => new Date(m + '-01').toLocaleString('en', { month: 'short' })), datasets: [{ data: Object.values(months), borderColor: navy, backgroundColor: 'rgba(249,115,22,.14)', fill: true, tension: .35, pointBackgroundColor: gold, pointRadius: 3 }] },
         options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: grid }, ticks: { precision: 0 } }, x: { grid: { display: false } } } },
     });
 

@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/public') ?>
 <?= $this->section('content') ?>
 <section class="relative overflow-hidden">
-    <div class="absolute -top-40 -right-32 h-[28rem] w-[28rem] rounded-full bg-sky-300/30 blur-3xl"></div>
+    <div class="absolute -top-40 -right-32 h-[28rem] w-[28rem] rounded-full bg-gold-200/40 blur-3xl"></div>
     <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 lg:grid-cols-2 lg:py-20">
         <div>
             <p class="eyebrow">Office of Alumni Affairs</p>
@@ -11,7 +11,7 @@
                 <?php if (auth()->loggedIn()): ?>
                     <a href="<?= site_url('dashboard') ?>" class="btn-primary btn-lg">Go to my dashboard <?= icon('arrow-right') ?></a>
                 <?php else: ?>
-                    <a href="<?= site_url('register') ?>" class="btn-primary btn-lg">Create your alumni account <?= icon('arrow-right') ?></a>
+                    <a href="<?= site_url('register') ?>" class="btn-gold btn-lg">Create your alumni account <?= icon('arrow-right') ?></a>
                     <a href="<?= site_url('login') ?>" class="btn-secondary btn-lg">Log in</a>
                 <?php endif ?>
             </div>
