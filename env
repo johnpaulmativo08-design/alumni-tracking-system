@@ -67,3 +67,23 @@
 #--------------------------------------------------------------------
 
 # logger.threshold = 4
+
+#--------------------------------------------------------------------
+# ALUMNI TRACKING SYSTEM
+#--------------------------------------------------------------------
+# Mail: "log" saves emails as files in writable/mail/ (local testing).
+#       "smtp" really sends — fill the email.SMTP* keys below.
+# mail.transport = log
+# email.fromEmail = 'no-reply@yourdomain.com'
+# email.fromName  = 'Northbridge Alumni Office'
+# email.protocol  = smtp
+# email.SMTPHost  = smtp.hostinger.com
+# email.SMTPUser  = no-reply@yourdomain.com
+# email.SMTPPass  = 
+# email.SMTPPort  = 465
+# email.SMTPCrypto = ssl
+
+# Google sign-in (Google Cloud Console > APIs & Services > Credentials > OAuth client ID,
+# type "Web application", authorized redirect URI: <app.baseURL>auth/google/callback)
+# GOOGLE_CLIENT_ID =
+# GOOGLE_CLIENT_SECRET =
