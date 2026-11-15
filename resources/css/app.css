@@ -35,9 +35,9 @@
   --color-gold-800: #5c4614;
 
   /* Warm neutrals */
-  --color-cream: #e7effa;
-  --color-cream-100: #d9e5f6;
-  --color-sand: #c8d7ee;
+  --color-cream: #faf7f0;
+  --color-cream-100: #f4efe3;
+  --color-sand: #e9e1cf;
   --color-ink: #1c1a15;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -49,7 +49,7 @@
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
-  body { background-color: var(--color-cream); background-image: radial-gradient(80rem 40rem at 100% -10%, rgb(47 79 134 / .14), transparent 60%), radial-gradient(60rem 30rem at -10% 110%, rgb(55 138 221 / .10), transparent 60%); background-attachment: fixed; color: var(--color-ink); }
+  body { background-color: var(--color-cream); color: var(--color-ink); }
   h1, h2, .font-display { font-family: var(--font-serif); letter-spacing: -0.01em; }
   :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
   ::selection { background: var(--color-gold-200); }
@@ -70,7 +70,7 @@
 @utility btn-lg { padding: .75rem 1.5rem; font-size: 1rem; line-height: 1.5rem; }
 
 /* Surfaces */
-@utility card { @apply rounded-2xl border border-[#d6e2f3] bg-white shadow-[var(--shadow-card)]; }
+@utility card { @apply rounded-2xl border border-[#bfd3f0] bg-white shadow-[var(--shadow-card)]; }
 @utility card-pad { @apply card p-5 sm:p-6; }
 @utility section-title { @apply font-serif text-lg font-semibold text-brand-800; }
 @utility page-title { @apply font-serif text-2xl font-semibold tracking-tight text-brand-900 sm:text-3xl; }
@@ -137,17 +137,17 @@
  * ------------------------------------------------------------------ */
 :root {
   --ease-fluid: cubic-bezier(.22, 1, .36, 1);
-  --tint-cream: #ffffff;  --tint-cream-hi: #ffffff;
-  --tint-gold:  #f5f9ff;  --tint-gold-hi:  #ffffff;
-  --tint-navy:  #f3f6fd;  --tint-navy-hi:  #ffffff;
-  --tint-sage:  #f2fafc;  --tint-sage-hi:  #ffffff;
-  --tint-rose:  #f5f5fe;  --tint-rose-hi:  #ffffff;
+  --tint-cream: #dce8fa;  --tint-cream-hi: #eef4fd;
+  --tint-gold:  #d3e4fb;  --tint-gold-hi:  #e9f1fe;
+  --tint-navy:  #dbe2f6;  --tint-navy-hi:  #edf1fb;
+  --tint-sage:  #d5ecf6;  --tint-sage-hi:  #eaf6fb;
+  --tint-rose:  #dfdff8;  --tint-rose-hi:  #efeffc;
 }
 
 :is(.card, .card-pad, .stat) {
   --card-bg: var(--tint-cream);
   --card-hi: var(--tint-cream-hi);
-  --card-edge: #8fb3e6;
+  --card-edge: #6f9ad8;
   background-color: var(--card-bg);
   background-image: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / .65), transparent 55%);
   transition:
