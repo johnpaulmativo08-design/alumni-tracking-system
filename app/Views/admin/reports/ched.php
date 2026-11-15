@@ -1,6 +1,9 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
-<a href="<?= site_url('admin/reports') ?>" class="btn-ghost btn-sm mb-4"><?= icon('arrow-left') ?>Reports</a>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <a href="<?= site_url('admin/reports') ?>" class="btn-ghost btn-sm"><?= icon('arrow-left') ?>Reports</a>
+    <span class="badge-navy"><?= icon('building') ?>Showing: <?= esc($scope) ?></span>
+</div>
 <?php if (! $r['survey']): ?>
     <?= empty_state('certificate', 'No CHED tracer study yet', 'Create a survey from the CHED template and mark it as the CHED tracer study.', '<a href="' . site_url('admin/surveys/new') . '" class="btn-primary">Create survey</a>') ?>
 <?php else: ?>

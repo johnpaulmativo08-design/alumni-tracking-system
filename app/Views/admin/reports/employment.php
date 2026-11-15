@@ -8,7 +8,10 @@ $after = '<div><span class="label">Group by</span><div class="flex rounded-xl bo
     . '<label class="cursor-pointer"><input type="radio" name="group" value="batch" class="peer sr-only" ' . ($group === 'batch' ? 'checked' : '') . '><span class="block rounded-lg px-3 py-1.5 peer-checked:bg-brand-800 peer-checked:text-white">Batch</span></label></div></div>';
 $pct = static fn ($v) => $v === null ? '—' : $v . '%';
 ?>
-<a href="<?= site_url('admin/reports') ?>" class="btn-ghost btn-sm mb-4"><?= icon('arrow-left') ?>Reports</a>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <a href="<?= site_url('admin/reports') ?>" class="btn-ghost btn-sm"><?= icon('arrow-left') ?>Reports</a>
+    <span class="badge-navy"><?= icon('building') ?>Showing: <?= esc($scope) ?></span>
+</div>
 <?= view('admin/reports/_filters', ['r' => $r, 'colleges' => $colleges, 'report' => 'employment', 'after' => $after]) ?>
 
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

@@ -72,13 +72,13 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
-            // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
+            // Every POST form must carry the CSRF token (csrf_field()).
+            'csrf',
+            'invalidchars',
         ],
         'after' => [
-            // 'honeypot',
-            // 'secureheaders',
+            // X-Frame-Options, X-Content-Type-Options, Referrer-Policy, etc.
+            'secureheaders',
         ],
     ];
 

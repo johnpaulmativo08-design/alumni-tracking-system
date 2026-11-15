@@ -25,6 +25,12 @@ class Scope
         )) ?: [0];
     }
 
+    /** Clear the per-request cache (tests reuse one process). */
+    public static function reset(): void
+    {
+        self::$cache = [];
+    }
+
     public static function label(): string
     {
         $ids = self::collegeIds();

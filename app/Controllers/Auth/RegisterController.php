@@ -3,6 +3,8 @@
 namespace App\Controllers\Auth;
 
 use CodeIgniter\Shield\Controllers\RegisterController as ShieldRegister;
+use App\Libraries\AlumniRegistration;
+use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\Shield\Validation\ValidationRules;
 
 /**
@@ -12,6 +14,17 @@ use CodeIgniter\Shield\Validation\ValidationRules;
  */
 class RegisterController extends ShieldRegister
 {
+    public function registerAction(): RedirectResponse
+    {
+        AlumniRegistration::$pending = [
+            'student_no' => (string) $this->request->getPost('student_no'),
+            'birthdate'  => (string) $this->request->getPost('birthdate'),
+            'ip'         => $this->request->getIPAddress(),
+        ];
+
+        return parent::registerAction();
+    }
+
     protected function getValidationRules(): array
     {
         $rules = (new ValidationRules())->getRegistrationRules();

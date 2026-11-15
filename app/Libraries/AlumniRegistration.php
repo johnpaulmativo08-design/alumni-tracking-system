@@ -10,11 +10,16 @@ use CodeIgniter\Shield\Entities\User;
  */
 class AlumniRegistration
 {
+    /** Sign-up fields handed over by RegisterController before Shield fires the event. */
+    public static array $pending = [];
+
     public static function onRegister(User $user): void
     {
         $request   = service('request');
-        $studentNo = trim((string) $request->getPost('student_no'));
-        $birthdate = (string) $request->getPost('birthdate');
+        $studentNo = trim((string) (self::$pending['student_no'] ?? $request->getPost('student_no')));
+        $birthdate = (string) (self::$pending['birthdate'] ?? $request->getPost('birthdate'));
+        $ip        = (string) (self::$pending['ip'] ?? $request->getIPAddress());
+        self::$pending = [];
 
         if ($studentNo === '') {
             return; // not an alumni self-registration
@@ -49,7 +54,7 @@ class AlumniRegistration
             'user_id'     => $user->id,
             'version'     => config('Alumni')->consentVersion,
             'accepted_at' => $now,
-            'ip_address'  => $request->getIPAddress(),
+            'ip_address'  => $ip,
         ]);
         $db->transComplete();
     }

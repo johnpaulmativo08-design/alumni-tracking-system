@@ -66,6 +66,12 @@ class GraduateImport
                 if (! $old) {
                     $status = 'new';
                 } else {
+                    // Blank optional cells keep what's already on record (don't wipe emails etc.)
+                    foreach (['middle_name', 'honors', 'email'] as $opt) {
+                        if ($clean[$opt] === null && ($old[$opt] ?? null) !== null) {
+                            $clean[$opt] = $old[$opt];
+                        }
+                    }
                     foreach ($clean as $k => $v) {
                         if ((string) ($old[$k] ?? '') !== (string) ($v ?? '')) {
                             $changes[] = $k;
