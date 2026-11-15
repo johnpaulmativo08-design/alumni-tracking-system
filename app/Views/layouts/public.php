@@ -1,10 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= esc($title ?? 'Alumni Tracking System') ?> · Northbridge State University</title>
-    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <?= view('partials/head', ['title' => $title ?? 'Home']) ?>
 </head>
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
     <header class="border-b border-slate-200 bg-white">
@@ -12,6 +9,7 @@
             <a href="<?= site_url('/') ?>" class="font-semibold text-brand-700">Northbridge Alumni</a>
             <div class="flex items-center gap-2 text-sm">
                 <?php if (auth()->loggedIn()): ?>
+                    <a href="<?= site_url('dashboard') ?>" class="rounded-lg px-3 py-2 hover:bg-slate-100">Dashboard</a>
                     <span class="text-slate-500"><?= esc(auth()->user()->username ?? auth()->user()->email) ?></span>
                     <a href="<?= site_url('logout') ?>" class="rounded-lg px-3 py-2 hover:bg-slate-100">Log out</a>
                 <?php else: ?>
@@ -22,6 +20,7 @@
         </nav>
     </header>
     <main class="mx-auto max-w-6xl px-4 py-10">
+        <?= view('partials/flash') ?>
         <?= $this->renderSection('content') ?>
     </main>
     <footer class="py-8 text-center text-xs text-slate-400">Demo project · fictional institution and data</footer>
