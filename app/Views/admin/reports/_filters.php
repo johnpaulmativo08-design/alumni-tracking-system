@@ -12,6 +12,7 @@
     <?php if (auth()->user()->can('reports.export')): ?>
         <div class="ml-auto flex gap-2">
             <a href="<?= site_url("admin/reports/{$report}/export/xlsx") . '?' . http_build_query($qs) ?>" class="btn-secondary"><?= icon('file-spreadsheet', 'text-emerald-700') ?>Excel</a>
+            <a href="<?= site_url("admin/reports/{$report}/export/pdf") . '?' . http_build_query($qs + ['view' => 1]) ?>" target="_blank" rel="noopener" class="btn-secondary"><?= icon('eye') ?>Preview PDF</a>
             <a href="<?= site_url("admin/reports/{$report}/export/pdf") . '?' . http_build_query($qs) ?>" class="btn-secondary"><?= icon('file-type-pdf', 'text-red-700') ?>PDF</a>
         </div>
     <?php endif ?>

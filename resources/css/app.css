@@ -228,3 +228,16 @@ a.card:hover .rounded-xl:first-child { transform: translateX(2px); }
 a:is(.card, .card-pad) { cursor: pointer; }
 /* Tables and big forms stay plain white so data is easy to read */
 .table-wrap, form.card-pad, form.card { background-color: #fff !important; --card-acc: var(--color-sand); }
+
+/* Phones: data tables become stacked cards — one row per card, "Label  value" lines */
+@media (max-width: 639px) {
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table tbody tr { margin: .75rem; width: auto; border: 1px solid var(--color-sand) !important; border-radius: .75rem; background: #fff; padding: .5rem .25rem; box-shadow: var(--shadow-card); }
+  .data-table td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .35rem .75rem !important; text-align: right !important; min-height: 2rem; }
+  .data-table td::before { content: attr(data-label); flex-shrink: 0; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8a8378; text-align: left; }
+  .data-table td[data-label=""]::before, .data-table td:not([data-label])::before { content: none; }
+  .data-table td:first-child { font-size: .95rem; }
+  .table-wrap { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .table-wrap > div:first-child:not(.overflow-x-auto) { border-radius: .75rem; margin: 0 .75rem; }
+}

@@ -37,3 +37,13 @@
         document.querySelectorAll('details[data-menu][open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
     });
 })();
+
+/* Phones: label each table cell with its column name so rows can stack as cards (see app.css). */
+(() => {
+    document.querySelectorAll('table.data-table').forEach((table) => {
+        const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+        table.querySelectorAll('tbody tr').forEach((tr) => {
+            [...tr.children].forEach((td, i) => { if (heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]); });
+        });
+    });
+})();

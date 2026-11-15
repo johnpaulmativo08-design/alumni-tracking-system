@@ -32,6 +32,9 @@ $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
     <?php if ($filters['q'] || $filters['program'] || $filters['batch']): ?>
         <a href="<?= esc($qs(['q' => null, 'program' => null, 'batch' => null, 'page' => null]), 'attr') ?>" class="px-2 py-2 text-sm text-stone-500 hover:underline">Clear</a>
     <?php endif ?>
+    <?php if (auth()->user()->can('reports.export')): ?>
+        <a href="<?= esc(site_url('admin/alumni/export') . '?' . http_build_query(array_filter($filters)), 'attr') ?>" class="btn-secondary ml-auto"><?= icon('file-spreadsheet', 'text-emerald-700') ?>Export <?= number_format($total) ?> to Excel</a>
+    <?php endif ?>
 </form>
 
 <?php if ($bulk): ?><form method="post" action="<?= site_url('admin/alumni/bulk-approve') ?>" id="bulk-form"><?= csrf_field() ?><?php endif ?>

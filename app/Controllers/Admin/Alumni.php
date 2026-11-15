@@ -52,6 +52,49 @@ class Alumni extends BaseController
         ]);
     }
 
+    /** Excel export of the alumni list with the same filters as the screen (dean-scoped). */
+    public function export(): \CodeIgniter\HTTP\ResponseInterface
+    {
+        $f = [
+            'status'  => (string) $this->request->getGet('status'),
+            'program' => (int) $this->request->getGet('program'),
+            'batch'   => (int) $this->request->getGet('batch'),
+            'q'       => trim((string) $this->request->getGet('q')),
+        ];
+        $rows = $this->filtered($f)
+            ->select("ap.student_no, ap.last_name, ap.first_name, p.code AS program, ap.batch_year, ap.verification_status, ai.secret AS email, ap.contact_no, ap.city,
+                e.employment_status, e.position, e.employer_name, e.location_type, e.country, ap.created_at", false)
+            ->join('employment_records e', 'e.alumni_id = ap.id AND e.is_current = 1', 'left')
+            ->orderBy('ap.last_name')->get()->getResultArray();
+
+        $book  = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+        $sheet = $book->getActiveSheet()->setTitle('Alumni');
+        $head  = ['Student no.', 'Last name', 'First name', 'Program', 'Batch', 'Account', 'Email', 'Mobile', 'City', 'Current status', 'Position', 'Employer', 'Local/abroad', 'Country', 'Signed up'];
+        $sheet->fromArray($head, null, 'A1');
+        $data = array_map(static fn ($r) => [
+            $r['student_no'], $r['last_name'], $r['first_name'], $r['program'], (int) $r['batch_year'], ucfirst($r['verification_status']),
+            $r['email'], $r['contact_no'], $r['city'], ui_label('employmentStatus', $r['employment_status']), $r['position'], $r['employer_name'],
+            $r['location_type'] ? ui_label('locationType', $r['location_type']) : null, $r['country'], substr((string) $r['created_at'], 0, 10),
+        ], $rows);
+        $sheet->fromArray($data, null, 'A2');
+        $sheet->getStyle('A1:O1')->getFont()->setBold(true)->getColor()->setRGB('FFFFFF');
+        $sheet->getStyle('A1:O1')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('272D3C');
+        foreach (range('A', 'O') as $c) {
+            $sheet->getColumnDimension($c)->setAutoSize(true);
+        }
+        $sheet->freezePane('C2');
+        $sheet->setAutoFilter('A1:O' . (count($data) + 1));
+
+        $tmp = tempnam(sys_get_temp_dir(), 'alm');
+        (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($book))->save($tmp);
+        $bin = file_get_contents($tmp);
+        @unlink($tmp);
+        Audit::log('alumni.export', null, null, $f + ['rows' => count($data)]);
+
+        return $this->response->download('alumni-' . ($f['status'] ?: 'all') . '-' . date('Y-m-d') . '.xlsx', $bin)
+            ->setContentType('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    }
+
     public function show(int $id): string
     {
         $a  = $this->find($id);

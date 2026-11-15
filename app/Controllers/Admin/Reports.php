@@ -70,6 +70,9 @@ class Reports extends BaseController
 
         if ($format === 'pdf') {
             $html    = view("admin/reports/pdf_{$report}", ['r' => $data, 'scope' => Scope::label(), 'generated' => date('F j, Y g:i A')], ['debug' => false]);
+            if (ENVIRONMENT === 'development' && $this->request->getGet('view') === 'html') {
+                return $this->response->setBody($html); // dev-only: inspect the PDF's source layout
+            }
             $options = new Options();
             $options->set('isRemoteEnabled', false);
             $options->set('defaultFont', 'DejaVu Sans');
@@ -77,6 +80,12 @@ class Reports extends BaseController
             $pdf->loadHtml($html);
             $pdf->setPaper('A4', $report === 'employment' ? 'landscape' : 'portrait');
             $pdf->render();
+
+            if ($this->request->getGet('view')) {
+                // Open in the browser's PDF viewer instead of downloading
+                return $this->response->setContentType('application/pdf')
+                    ->setHeader('Content-Disposition', 'inline; filename="' . $name . '.pdf"')->setBody($pdf->output());
+            }
 
             return $this->response->download("{$name}.pdf", $pdf->output())->setContentType('application/pdf');
         }

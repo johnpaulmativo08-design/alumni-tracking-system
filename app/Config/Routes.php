@@ -76,6 +76,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['s
 
     // Alumni records + verification queue
     $routes->get('alumni', 'Alumni::index', ['filter' => 'permission:alumni.view']);
+    $routes->get('alumni/export', 'Alumni::export', ['filter' => 'permission:reports.export']);
     $routes->get('alumni/(:num)', 'Alumni::show/$1', ['filter' => 'permission:alumni.view']);
     $routes->post('alumni/(:num)/approve', 'Alumni::approve/$1', ['filter' => 'permission:alumni.verify']);
     $routes->post('alumni/(:num)/reject', 'Alumni::reject/$1', ['filter' => 'permission:alumni.verify']);
