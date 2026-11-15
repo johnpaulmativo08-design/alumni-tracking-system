@@ -9,7 +9,7 @@ use ZipArchive;
 /**
  * php spark deploy:package
  *
- * Builds builds/alumni-tracking-system-<date>.zip ready to upload to shared hosting:
+ * Builds dist/alumni-tracking-system-<date>.zip ready to upload to shared hosting:
  * the committed code (git archive — so no .env, no logs, no uploads), production-only Composer
  * packages, empty writable/ folders, and env.production.example. Commit your changes first.
  */
@@ -23,9 +23,9 @@ class DeployPackage extends BaseCommand
     {
         $root  = rtrim(ROOTPATH, '\\/');
         $stamp = date('Ymd-His');
-        $work  = $root . '/builds/tmp-' . $stamp;
-        $zip   = $root . '/builds/alumni-tracking-system-' . $stamp . '.zip';
-        @mkdir($root . '/builds', 0775, true);
+        $work  = $root . '/dist/tmp-' . $stamp;
+        $zip   = $root . '/dist/alumni-tracking-system-' . $stamp . '.zip';
+        @mkdir($root . '/dist', 0775, true);
 
         exec('git -C ' . escapeshellarg($root) . ' status --porcelain', $dirty);
         if ($dirty) {
@@ -53,7 +53,7 @@ class DeployPackage extends BaseCommand
         }
 
         CLI::write('3/4 Removing development-only files…');
-        foreach (['tests', 'node_modules', 'resources', 'builds', 'package.json', 'package-lock.json', 'phpunit.dist.xml', '.gitignore'] as $p) {
+        foreach (['tests', 'node_modules', 'resources', 'builds', 'dist', 'package.json', 'package-lock.json', 'phpunit.dist.xml', '.gitignore'] as $p) {
             $this->remove($work . '/' . $p);
         }
 
