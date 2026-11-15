@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
         $this->call(AlumniAccountsSeeder::class);
         $this->call(SurveysSeeder::class);
         $this->call(EngagementSeeder::class);
+        $this->call(JobPostsSeeder::class);
     }
 }
