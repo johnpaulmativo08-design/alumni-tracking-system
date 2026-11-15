@@ -53,6 +53,17 @@ All use the `DEMO_PASSWORD` constant in `app/Database/Seeds/DemoUsersSeeder.php`
 The ~1,300 seeded alumni accounts share the same demo password; their emails are in the
 Admin → Alumni records list. **Never run the demo seeders on a public server.**
 
+## Test mode (no checks)
+
+For quick testing, `.env` has `app.easyAuth = true`. While it's on (development only):
+
+- **Register** asks only for a name, program, batch, email and any password of 4+ characters. The
+  account is verified and signed in right away — no student number, no Registrar match, no approval.
+- **Log in** shows one-click buttons for every demo role.
+
+Set `app.easyAuth = false` (or remove the line) to test the real sign-up rules. It never works when
+`CI_ENVIRONMENT = production`.
+
 ## Useful commands
 
 | Command | Purpose |
