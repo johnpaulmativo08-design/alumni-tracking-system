@@ -11,34 +11,34 @@
  */
 @theme {
   /* Navy — primary actions, sidebar, headings */
-  --color-brand-50: #eef1f8;
-  --color-brand-100: #dde3f0;
-  --color-brand-200: #b9c4de;
-  --color-brand-300: #8a9bc2;
-  --color-brand-400: #5a6f9f;
-  --color-brand-500: #34497a;
-  --color-brand-600: #22355f;
-  --color-brand-700: #172649;
-  --color-brand-800: #0f1b3d;
-  --color-brand-900: #0a1430;
-  --color-brand-950: #060c1f;
+  --color-brand-50: #f0f1f4;
+  --color-brand-100: #e0e3ea;
+  --color-brand-200: #c3c8d4;
+  --color-brand-300: #9aa1b2;
+  --color-brand-400: #6c7488;
+  --color-brand-500: #4b5368;
+  --color-brand-600: #3a4256;
+  --color-brand-700: #2f3647;
+  --color-brand-800: #272d3c;
+  --color-brand-900: #1f2431;
+  --color-brand-950: #171b25;
 
   /* Gold — highlights, active states */
-  --color-gold-50: #fff4ec;
-  --color-gold-100: #ffe6d3;
-  --color-gold-200: #fec9a3;
-  --color-gold-300: #fda56a;
-  --color-gold-400: #fb8a3c;
-  --color-gold-500: #f97316;
-  --color-gold-600: #ea580c;
-  --color-gold-700: #c2410c;
-  --color-gold-800: #9a3412;
+  --color-gold-50: #faf2ea;
+  --color-gold-100: #f3e2d1;
+  --color-gold-200: #e8c8a8;
+  --color-gold-300: #dcab7f;
+  --color-gold-400: #cf9160;
+  --color-gold-500: #c27a48;
+  --color-gold-600: #a9653a;
+  --color-gold-700: #8a5232;
+  --color-gold-800: #6c4029;
 
   /* Warm neutrals */
-  --color-cream: #f5f6fa;
-  --color-cream-100: #eceef4;
-  --color-sand: #e3e6ee;
-  --color-ink: #0f172a;
+  --color-cream: #f6f2ec;
+  --color-cream-100: #eee7dd;
+  --color-sand: #e2d9cc;
+  --color-ink: #2b2620;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -61,7 +61,7 @@
 /* Buttons */
 @utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .5rem 1rem; font-size: .875rem; line-height: 1.25rem; font-weight: 500; transition: background-color .15s, color .15s, border-color .15s; white-space: nowrap; &:disabled { cursor: not-allowed; opacity: .6; } }
 @utility btn-primary { @apply btn bg-brand-800 text-white hover:bg-brand-700; }
-@utility btn-gold { @apply btn bg-gold-500 text-white shadow-[0_8px_20px_-8px_rgb(249_115_22/.6)] hover:bg-gold-600; }
+@utility btn-gold { @apply btn bg-gold-500 text-white shadow-[0_6px_16px_-8px_rgb(194_122_72/.55)] hover:bg-gold-600; }
 @utility btn-secondary { @apply btn border border-sand bg-white text-ink hover:bg-cream-100; }
 @utility btn-ghost { @apply btn text-brand-700 hover:bg-brand-50; }
 @utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
@@ -137,19 +137,19 @@
  * ------------------------------------------------------------------ */
 :root {
   --ease-fluid: cubic-bezier(.22, 1, .36, 1);
-  --tint-cream: #e8eefa;  --tint-cream-hi: #f4f7fd;  --acc-cream: #3b6fd8;
-  --tint-gold:  #ffeedf;  --tint-gold-hi:  #fff7f0;  --acc-gold: #f97316;
-  --tint-navy:  #e5e9f3;  --tint-navy-hi:  #f1f3f9;  --acc-navy: #0f1b3d;
-  --tint-sage:  #e3f3eb;  --tint-sage-hi:  #f0f9f4;  --acc-sage: #059669;
-  --tint-rose:  #eeeafb;  --tint-rose-hi:  #f6f4fd;  --acc-rose: #7c3aed;
+  --tint-cream: #fbf8f3;  --tint-cream-hi: #fffdf9;  --acc-cream: #c27a48;
+  --tint-gold:  #f5ebdf;  --tint-gold-hi:  #faf4ec;  --acc-gold: #b98b5f;
+  --tint-navy:  #eeebe6;  --tint-navy-hi:  #f6f4f0;  --acc-navy: #5a6275;
+  --tint-sage:  #edefe4;  --tint-sage-hi:  #f5f6ee;  --acc-sage: #8a9468;
+  --tint-rose:  #f4e9e3;  --tint-rose-hi:  #faf3ef;  --acc-rose: #b07a68;
 }
 
 :is(.card, .card-pad, .stat) {
   --card-bg: var(--tint-cream);
   --card-hi: var(--tint-cream-hi);
-  --card-edge: #fdba74;
+  --card-edge: #dcab7f;
   background-color: var(--card-bg);
-  background-image: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / .65), transparent 55%);
+  background-image: none;
   transition:
     background-color .45s var(--ease-fluid),
     transform .45s var(--ease-fluid),
@@ -203,7 +203,7 @@ a.card:hover .rounded-xl:first-child { transform: translateX(2px); }
 }
 
 /* Navy tiles: a faint gold glow instead of the white sheen */
-:is(.card, .card-pad, .stat)[class*="bg-brand-800"] { background-image: radial-gradient(120% 90% at 100% 0%, rgb(201 162 39 / .18), transparent 55%); }
+:is(.card, .card-pad, .stat)[class*="bg-brand-800"] { background-image: none; }
 
 /* Cards read as distinct, clickable objects at rest: coloured fill, matching border and a
    colour strip along the top edge. Each tint carries its own accent. */
