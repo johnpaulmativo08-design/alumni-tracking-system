@@ -59,7 +59,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
         </div>
     </header>
 
-    <main id="main" class="animate-rise mx-auto max-w-6xl px-4 py-6 sm:py-8">
+    <main id="main" class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <?= view('partials/flash') ?>
         <?= $this->renderSection('content') ?>
     </main>

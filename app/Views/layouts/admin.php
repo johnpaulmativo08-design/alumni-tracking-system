@@ -106,7 +106,7 @@ $name = $user->username ?? strstr((string) $user->email, '@', true);
                 <?= $this->renderSection('actions') ?>
             </div>
         </header>
-        <main id="main" class="animate-rise px-4 py-6 sm:px-8 sm:py-8">
+        <main id="main" class="px-4 py-6 sm:px-8 sm:py-8">
             <?= view('partials/flash') ?>
             <?= $this->renderSection('content') ?>
         </main>

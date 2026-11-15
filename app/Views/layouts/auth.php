@@ -28,7 +28,7 @@
                 <?= view('partials/logo', ['size' => 'h-10 w-10']) ?>
                 <span class="font-serif text-lg font-semibold text-brand-900">Northbridge Alumni</span>
             </a>
-            <div class="animate-rise w-full max-w-md">
+            <div class="w-full max-w-md">
                 <?= $this->renderSection('main') ?>
             </div>
             <p class="mt-8 text-xs text-stone-400 lg:hidden">Demo project · fictional institution and data</p>
