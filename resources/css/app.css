@@ -127,3 +127,80 @@
 .is-loading::after { content: ""; position: absolute; width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid rgb(255 255 255 / .9); border-bottom-color: transparent; border-left-color: transparent; animation: spin .7s linear infinite; }
 .btn-secondary.is-loading::after, .btn-ghost.is-loading::after { border-top-color: var(--color-brand-700); border-right-color: var(--color-brand-700); }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------
+ * Card colour + motion system
+ * Every card gets a soft tint from the palette; inside a grid the tints rotate
+ * (cream → gold → navy → sage → rose) so neighbours differ. On hover a card
+ * lightens toward white, lifts a little and gains a gold edge — one shared,
+ * eased transition so everything moves the same way.
+ * ------------------------------------------------------------------ */
+:root {
+  --ease-fluid: cubic-bezier(.22, 1, .36, 1);
+  --tint-cream: #f8f3e7;  --tint-cream-hi: #fdfbf6;
+  --tint-gold:  #fbf2d9;  --tint-gold-hi:  #fefaee;
+  --tint-navy:  #eaf0f8;  --tint-navy-hi:  #f6f9fd;
+  --tint-sage:  #e8f2ec;  --tint-sage-hi:  #f5faf7;
+  --tint-rose:  #f8ebe6;  --tint-rose-hi:  #fdf7f4;
+}
+
+:is(.card, .card-pad, .stat) {
+  --card-bg: var(--tint-cream);
+  --card-hi: var(--tint-cream-hi);
+  --card-edge: color-mix(in srgb, var(--color-gold-400) 55%, var(--color-sand));
+  background-color: var(--card-bg);
+  background-image: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / .65), transparent 55%);
+  transition:
+    background-color .45s var(--ease-fluid),
+    transform .45s var(--ease-fluid),
+    box-shadow .45s var(--ease-fluid),
+    border-color .45s var(--ease-fluid),
+    filter .45s var(--ease-fluid);
+  will-change: transform;
+}
+
+/* Rotate tints across siblings in any grid or stacked list */
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+2) { --card-bg: var(--tint-gold); --card-hi: var(--tint-gold-hi); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+3) { --card-bg: var(--tint-navy); --card-hi: var(--tint-navy-hi); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+4) { --card-bg: var(--tint-sage); --card-hi: var(--tint-sage-hi); }
+:where(.grid, .space-y-3, .space-y-4, .space-y-6) > :is(.card, .card-pad, .stat):nth-child(5n+5) { --card-bg: var(--tint-rose); --card-hi: var(--tint-rose-hi); }
+
+/* Named tints for deliberate use: class="card tint-gold" */
+.tint-cream { --card-bg: var(--tint-cream) !important; --card-hi: var(--tint-cream-hi) !important; }
+.tint-gold  { --card-bg: var(--tint-gold)  !important; --card-hi: var(--tint-gold-hi)  !important; }
+.tint-navy  { --card-bg: var(--tint-navy)  !important; --card-hi: var(--tint-navy-hi)  !important; }
+.tint-sage  { --card-bg: var(--tint-sage)  !important; --card-hi: var(--tint-sage-hi)  !important; }
+.tint-rose  { --card-bg: var(--tint-rose)  !important; --card-hi: var(--tint-rose-hi)  !important; }
+
+@media (hover: hover) {
+  :is(.card, .card-pad, .stat):hover {
+    background-color: var(--card-hi);
+    border-color: var(--card-edge);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -12px rgb(20 40 75 / .22), 0 3px 8px -4px rgb(20 40 75 / .10);
+  }
+  /* Big forms and open panels shouldn't jump around while you type */
+  :is(form.card, form.card-pad, details.card[open], .card:focus-within, .card-pad:focus-within):hover { transform: none; }
+  /* Navy feature tiles brighten instead */
+  :is(.card, .card-pad, .stat)[class*="bg-brand-800"]:hover { filter: brightness(1.18) saturate(1.05); }
+}
+:is(.card, .card-pad, .stat):active { transform: translateY(-1px) scale(.995); transition-duration: .15s; }
+
+/* Icons and avatars inside a hovered card get a small, springy nudge */
+:is(.card, .card-pad, .stat) :is(.ti, svg, img):not(.no-motion) { transition: transform .5s var(--ease-fluid); }
+:is(.card, .card-pad, .stat):hover > :first-child :is(.ti, img) { transform: scale(1.08) rotate(-3deg); }
+
+/* Date tiles and badges inside cards glide too */
+:is(.card, .card-pad) .rounded-xl { transition: transform .45s var(--ease-fluid), background-color .45s var(--ease-fluid); }
+a.card:hover .rounded-xl:first-child { transform: translateX(2px); }
+
+/* Navy hero panels (dashboard banner, survey header) get a slow light sweep on hover */
+.rounded-3xl.bg-brand-800 { transition: filter .6s var(--ease-fluid); }
+.rounded-3xl.bg-brand-800:hover { filter: brightness(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.card, .card-pad, .stat), :is(.card, .card-pad, .stat) * { transition: none !important; transform: none !important; }
+}
+
+/* Navy tiles: a faint gold glow instead of the white sheen */
+:is(.card, .card-pad, .stat)[class*="bg-brand-800"] { background-image: radial-gradient(120% 90% at 100% 0%, rgb(201 162 39 / .18), transparent 55%); }
