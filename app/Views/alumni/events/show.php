@@ -9,7 +9,7 @@ $past = $e->starts_at < date('Y-m-d H:i:s');
 <div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
     <article class="card overflow-hidden">
         <div class="relative bg-brand-800 p-6 text-white sm:p-8">
-            <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-gold-500/20"></div>
+            <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-sky-400/25"></div>
             <div class="relative flex items-start gap-4">
                 <?= view('partials/date_tile', ['date' => $e->starts_at, 'dark' => false]) ?>
                 <div>

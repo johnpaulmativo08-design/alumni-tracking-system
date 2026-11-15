@@ -35,9 +35,9 @@
   --color-gold-800: #5c4614;
 
   /* Warm neutrals */
-  --color-cream: #faf7f0;
-  --color-cream-100: #f4efe3;
-  --color-sand: #e9e1cf;
+  --color-cream: #e7effa;
+  --color-cream-100: #d9e5f6;
+  --color-sand: #c8d7ee;
   --color-ink: #1c1a15;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -49,7 +49,7 @@
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
-  body { background-color: var(--color-cream); color: var(--color-ink); }
+  body { background-color: var(--color-cream); background-image: radial-gradient(80rem 40rem at 100% -10%, rgb(47 79 134 / .14), transparent 60%), radial-gradient(60rem 30rem at -10% 110%, rgb(55 138 221 / .10), transparent 60%); background-attachment: fixed; color: var(--color-ink); }
   h1, h2, .font-display { font-family: var(--font-serif); letter-spacing: -0.01em; }
   :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 2px; }
   ::selection { background: var(--color-gold-200); }
@@ -137,11 +137,11 @@
  * ------------------------------------------------------------------ */
 :root {
   --ease-fluid: cubic-bezier(.22, 1, .36, 1);
-  --tint-cream: #eef4fc;  --tint-cream-hi: #f8fbff;
-  --tint-gold:  #e3effb;  --tint-gold-hi:  #f3f8fe;
-  --tint-navy:  #e6ebf6;  --tint-navy-hi:  #f4f6fc;
-  --tint-sage:  #e2f1f5;  --tint-sage-hi:  #f2f9fb;
-  --tint-rose:  #e9e9fa;  --tint-rose-hi:  #f5f5fd;
+  --tint-cream: #ffffff;  --tint-cream-hi: #ffffff;
+  --tint-gold:  #f5f9ff;  --tint-gold-hi:  #ffffff;
+  --tint-navy:  #f3f6fd;  --tint-navy-hi:  #ffffff;
+  --tint-sage:  #f2fafc;  --tint-sage-hi:  #ffffff;
+  --tint-rose:  #f5f5fe;  --tint-rose-hi:  #ffffff;
 }
 
 :is(.card, .card-pad, .stat) {

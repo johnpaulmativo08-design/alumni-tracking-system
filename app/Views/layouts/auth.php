@@ -6,7 +6,7 @@
 <body class="min-h-screen font-sans">
     <div class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
         <aside class="relative hidden overflow-hidden bg-brand-800 p-12 text-white lg:flex lg:flex-col">
-            <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-gold-500/15"></div>
+            <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-sky-400/20"></div>
             <div class="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/5"></div>
             <a href="<?= site_url('/') ?>" class="relative flex items-center gap-3">
                 <?= view('partials/logo', ['size' => 'h-11 w-11']) ?>
