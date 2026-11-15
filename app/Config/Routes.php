@@ -10,6 +10,9 @@ $routes->get('register', 'Auth\RegisterController::registerView', ['as' => 'regi
 $routes->post('register', 'Auth\RegisterController::registerAction');
 $routes->get('privacy', 'Home::privacy');
 
+// Test mode only (development + app.easyAuth = true): one-click demo logins
+$routes->post('dev/login/(:segment)', 'DevLogin::login/$1');
+
 // Sign in with Google (only active when GOOGLE_CLIENT_ID is set in .env)
 $routes->get('auth/google', 'Auth\GoogleController::redirect', ['filter' => 'auth-rates']);
 $routes->get('auth/google/callback', 'Auth\GoogleController::callback', ['filter' => 'auth-rates']);

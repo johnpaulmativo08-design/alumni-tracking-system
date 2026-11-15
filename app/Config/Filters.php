@@ -108,6 +108,6 @@ class Filters extends BaseFilters
      */
     public array $filters = [
         // Shield's per-IP throttle on login, sign-up and login-link forms
-        'auth-rates' => ['before' => ['login*', 'register', 'auth/a/*']],
+        'auth-rates' => ['before' => ['login*', 'register', 'auth/a/*', 'dev/*']],
     ];
 }

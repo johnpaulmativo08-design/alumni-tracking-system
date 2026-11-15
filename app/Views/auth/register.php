@@ -3,6 +3,29 @@
 <?= $this->section('title') ?>Register<?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
+<?php if (\App\Libraries\EasyMode::on()): ?>
+    <?php $programs = array_column(db_connect()->table('programs')->where('is_active', 1)->orderBy('code')->get()->getResultArray(), 'code', 'id'); ?>
+    <span class="badge-amber"><?= icon('flask') ?>Test mode — no checks</span>
+    <h1 class="page-title mt-2">Create a test account</h1>
+    <p class="mt-1 text-sm text-stone-500">Any name and email work. You'll be signed in right away as a verified alumnus.</p>
+    <div class="mt-6"><?= view('partials/flash') ?></div>
+    <form action="<?= url_to('register') ?>" method="post" class="space-y-4">
+        <?= csrf_field() ?>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="first_name" class="label">First name</label><input id="first_name" name="first_name" value="<?= esc(old('first_name') ?? '') ?>" required class="input"></div>
+            <div><label for="last_name" class="label">Last name</label><input id="last_name" name="last_name" value="<?= esc(old('last_name') ?? '') ?>" required class="input"></div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="program_id" class="label">Program</label><select id="program_id" name="program_id" required class="input"><?php foreach ($programs as $id => $code): ?><option value="<?= $id ?>" <?= (string) old('program_id') === (string) $id ? 'selected' : '' ?>><?= esc($code) ?></option><?php endforeach ?></select></div>
+            <div><label for="batch_year" class="label">Batch</label><input id="batch_year" name="batch_year" type="number" min="1950" max="2099" value="<?= esc(old('batch_year') ?? '2024') ?>" required class="input"></div>
+        </div>
+        <div><label for="email" class="label">Email</label><input type="email" id="email" name="email" value="<?= esc(old('email') ?? '') ?>" required class="input" placeholder="test1@example.test"></div>
+        <div><label for="password" class="label">Password</label><input type="password" id="password" name="password" minlength="4" required class="input" placeholder="At least 4 characters"></div>
+        <button type="submit" class="btn-primary w-full py-3">Create and sign in</button>
+    </form>
+    <p class="mt-6 text-center text-sm text-stone-500">Already have one? <a href="<?= url_to('login') ?>" class="font-medium text-brand-700 hover:underline">Log in</a></p>
+<?= $this->endSection() ?>
+<?php return; endif ?>
 <h1 class="page-title">Create your alumni account</h1>
 <p class="mt-1 text-sm text-stone-500">We match your student number and birthdate with the Registrar's list of graduates, then the Alumni Office verifies your account.</p>
 

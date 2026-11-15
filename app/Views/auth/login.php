@@ -8,6 +8,19 @@
 
 <div class="mt-6"><?= view('partials/flash') ?></div>
 
+<?php if (\App\Libraries\EasyMode::on()): ?>
+    <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+        <p class="flex items-center gap-2 text-sm font-medium text-amber-900"><?= icon('flask') ?>Test mode — sign in with one click</p>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+            <?php foreach (\App\Controllers\DevLogin::ACCOUNTS as $key => [$label, , $ic]): ?>
+                <form method="post" action="<?= site_url('dev/login/' . $key) ?>"><?= csrf_field() ?>
+                    <button class="btn-secondary btn-sm w-full justify-start"><?= icon($ic) ?><?= esc($label) ?></button>
+                </form>
+            <?php endforeach ?>
+        </div>
+    </div>
+<?php endif ?>
+
 <form action="<?= url_to('login') ?>" method="post" class="space-y-4">
     <?= csrf_field() ?>
     <div>

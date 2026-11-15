@@ -19,7 +19,14 @@ class AlumniRegistration
         $studentNo = trim((string) (self::$pending['student_no'] ?? $request->getPost('student_no')));
         $birthdate = (string) (self::$pending['birthdate'] ?? $request->getPost('birthdate'));
         $ip        = (string) (self::$pending['ip'] ?? $request->getIPAddress());
+        $form          = self::$pending;
         self::$pending = [];
+
+        if (EasyMode::on()) {
+            self::createTestProfile($user, $form, $ip);
+
+            return;
+        }
 
         if ($studentNo === '') {
             return; // not an alumni self-registration
@@ -56,6 +63,22 @@ class AlumniRegistration
             'accepted_at' => $now,
             'ip_address'  => $ip,
         ]);
+        $db->transComplete();
+    }
+
+    /** Test mode: verified profile straight from the typed name/program/batch (no Registrar match). */
+    private static function createTestProfile(User $user, array $f, string $ip): void
+    {
+        $db  = db_connect();
+        $now = date('Y-m-d H:i:s');
+        $db->transStart();
+        $db->table('alumni_profiles')->insert([
+            'user_id' => $user->id, 'graduate_record_id' => null, 'student_no' => sprintf('TEST-%05d', $user->id),
+            'last_name' => $f['last_name'] ?: 'Tester', 'first_name' => $f['first_name'] ?: 'Test', 'sex' => 'female',
+            'birthdate' => '2000-01-01', 'program_id' => $f['program_id'] ?: 1, 'batch_year' => $f['batch_year'] ?: (int) date('Y'),
+            'verification_status' => 'verified', 'verified_at' => $now, 'created_at' => $now, 'updated_at' => $now,
+        ]);
+        $db->table('consents')->insert(['user_id' => $user->id, 'version' => config('Alumni')->consentVersion, 'accepted_at' => $now, 'ip_address' => $ip]);
         $db->transComplete();
     }
 }
