@@ -25,6 +25,7 @@ class Dashboard extends AlumniController
             'job'            => $job,
             'openSurveys'    => array_slice($open, 0, 2),
             'pendingSurveys' => count($open),
+            'hasRsvp'        => $profile ? $db->table('event_rsvps')->where('alumni_id', $profile->id)->whereIn('status', ['going', 'maybe'])->countAllResults() > 0 : false,
             'events'         => $db->table('events')->where('status', 'published')->where('starts_at >=', date('Y-m-d H:i:s'))
                 ->orderBy('starts_at')->limit(3)->get()->getResult(),
             'announcements'  => $db->table('announcements')->where('published_at <=', date('Y-m-d H:i:s'))->whereIn('audience', ['all', 'alumni'])

@@ -61,6 +61,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
 
     <main id="main" class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <?= view('partials/flash') ?>
+        <?= page_guide_bar() ?>
         <?= $this->renderSection('content') ?>
     </main>
 

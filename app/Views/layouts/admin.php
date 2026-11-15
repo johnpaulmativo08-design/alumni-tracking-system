@@ -108,6 +108,7 @@ $name = $user->username ?? strstr((string) $user->email, '@', true);
         </header>
         <main id="main" class="px-4 py-6 sm:px-8 sm:py-8">
             <?= view('partials/flash') ?>
+            <?= page_guide_bar() ?>
             <?= $this->renderSection('content') ?>
         </main>
     </div>

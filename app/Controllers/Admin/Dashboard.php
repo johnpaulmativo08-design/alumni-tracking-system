@@ -49,7 +49,32 @@ class Dashboard extends BaseController
                 ->orderBy('ap.created_at', 'DESC')->limit(5)->get()->getResult()
             : [];
 
+        // "Your to-do": only what this role can act on, with live counts
+        $u     = auth()->user();
+        $now   = date('Y-m-d H:i:s');
+        $todos = [];
+        if ($u->can('alumni.verify')) {
+            $todos[] = ['user-check', 'Verify new sign-ups', $pending, 'waiting', 'admin/alumni?status=pending', 'Review'];
+        }
+        if ($u->can('jobs.moderate')) {
+            $todos[] = ['briefcase', 'Review job posts', $db->table('job_posts')->where('status', 'pending')->countAllResults(), 'in review', 'admin/jobs', 'Review'];
+        }
+        if ($u->can('settings.manage')) {
+            $todos[] = ['shield-lock', 'Answer privacy requests', $db->table('privacy_requests')->where('status', 'pending')->countAllResults(), 'open', 'admin/privacy-requests', 'Respond'];
+        }
+        if ($u->can('surveys.manage')) {
+            $todos[] = ['clipboard-list', 'Surveys closing soon', $db->table('surveys')->where('status', 'open')->where('closes_at >=', $now)->where('closes_at <=', date('Y-m-d H:i:s', strtotime('+21 days')))->countAllResults(), 'within 3 weeks', 'admin/surveys', 'Check'];
+        }
+        if ($u->can('graduates.manage') && $u->can('alumni.edit')) {
+            $todos[] = ['mail-forward', 'Invite graduates', Scope::apply($db->table('graduate_records g')->join('programs p', 'p.id = g.program_id')
+                ->join('alumni_profiles ap', 'ap.graduate_record_id = g.id', 'left')->where('ap.id', null)->where('g.email IS NOT NULL'))->countAllResults(), 'with email, no account', 'admin/graduates?account=none', 'Invite'];
+        }
+        if ($u->can('events.manage')) {
+            $todos[] = ['calendar-event', 'Events this week', $db->table('events')->where('status', 'published')->where('starts_at >=', $now)->where('starts_at <=', date('Y-m-d H:i:s', strtotime('+7 days')))->countAllResults(), 'coming up', 'admin/events', 'Prepare'];
+        }
+
         return view('admin/dashboard', [
+            'todos'      => $todos,
             'title'      => 'Dashboard',
             'scopeLabel' => Scope::label(),
             'stats'      => [

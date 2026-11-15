@@ -4,12 +4,22 @@
     <?= empty_state('user-question', 'Your alumni profile isn\'t set up yet', 'Please contact the Alumni Office so they can link your account to the Registrar\'s records.') ?>
 <?php else: ?>
 <?php
+$verified = $profile->verification_status === 'verified';
+// [label, done?, url, icon, why it matters, button text]
 $checks = [
-    ['Contact number', (bool) $profile->contact_no, 'alumni/profile'],
-    ['Photo', (bool) $profile->photo_path, 'alumni/profile'],
-    ['Current status', (bool) $job, 'alumni/career/jobs/new'],
-    ['Tracer survey', ($pendingSurveys ?? 0) === 0, 'alumni/surveys'],
+    ['Add your mobile number', (bool) $profile->contact_no, 'alumni/profile', 'phone', 'So the Alumni Office can reach you about reunions and records.', 'Update profile'],
+    ['Tell us what you\'re doing now', (bool) $job, $job ? 'alumni/career' : 'alumni/career/jobs/new', 'briefcase-2', 'Working, studying or looking — it takes a minute and counts toward the tracer study.', 'Add current status'],
+    ['Answer the tracer survey', $verified && ($pendingSurveys ?? 0) === 0, 'alumni/surveys', 'clipboard-check', $verified ? 'About five minutes. Your answers help Northbridge keep its programs accredited.' : 'Opens once the Alumni Office verifies your account.', 'Start survey'],
+    ['RSVP to an event', ! empty($hasRsvp), 'alumni/events', 'calendar-event', 'Homecomings, career talks and batch reunions — tap Going to save a seat.', 'See events'],
+    ['Add a profile photo', (bool) $profile->photo_path, 'alumni/profile', 'camera', 'Helps classmates recognize you in the directory.', 'Upload photo'],
 ];
+$next = null;
+foreach ($checks as $i => $c) {
+    if (! $c[1] && ! ($i === 2 && ! $verified)) {
+        $next = $i;
+        break;
+    }
+}
 $done = count(array_filter($checks, static fn ($c) => $c[1]));
 $pct  = (int) round($done / count($checks) * 100);
 ?>
@@ -27,14 +37,50 @@ $pct  = (int) round($done / count($checks) * 100);
     <div class="relative mt-6">
         <div class="flex items-center justify-between text-sm"><span class="text-brand-100">Profile <?= $pct ?>% complete</span><span class="text-brand-200"><?= $done ?>/<?= count($checks) ?></span></div>
         <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><div class="h-full rounded-full bg-gold-400" style="width: <?= $pct ?>%"></div></div>
-        <?php if ($done < count($checks)): ?>
-            <div class="mt-3 flex flex-wrap gap-2">
-                <?php foreach ($checks as [$label, $ok, $url]): if ($ok) continue; ?>
-                    <a href="<?= site_url($url) ?>" class="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs hover:bg-white/20"><?= icon('plus') ?><?= esc($label) ?></a>
-                <?php endforeach ?>
-            </div>
+        <?php if ($next !== null): ?>
+            <a href="<?= site_url($checks[$next][2]) ?>" class="btn-gold mt-4"><?= icon('arrow-right') ?>Next: <?= esc($checks[$next][0]) ?></a>
         <?php endif ?>
     </div>
+</section>
+
+<?php if ($done < count($checks)): ?>
+<section class="card-pad mt-6" aria-labelledby="steps-title">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+        <div><p class="eyebrow">Getting started</p><h3 id="steps-title" class="section-title mt-1">Your next steps</h3></div>
+        <p class="text-sm text-stone-500"><?= $done ?> of <?= count($checks) ?> done</p>
+    </div>
+    <ol class="mt-5 space-y-2">
+        <?php foreach ($checks as $i => [$label, $ok, $url, $ic, $why, $cta]): ?>
+            <?php $isNext = $i === $next; $locked = $i === 2 && ! $verified; ?>
+            <li class="flex items-start gap-4 rounded-xl border p-4 transition <?= $isNext ? 'border-gold-300 bg-gold-50' : ($ok ? 'border-transparent bg-cream/60' : 'border-sand') ?>">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold <?= $ok ? 'bg-emerald-600 text-white' : ($isNext ? 'bg-gold-500 text-white' : 'bg-cream-100 text-stone-500') ?>">
+                    <?= $ok ? icon('check') : ($locked ? icon('lock') : $i + 1) ?>
+                </span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold <?= $ok ? 'text-stone-400 line-through decoration-stone-300' : 'text-brand-900' ?>"><?= esc($label) ?></p>
+                    <?php if (! $ok): ?><p class="mt-0.5 text-sm text-stone-600"><?= esc($why) ?></p><?php endif ?>
+                </div>
+                <?php if (! $ok && ! $locked): ?>
+                    <a href="<?= site_url($url) ?>" class="<?= $isNext ? 'btn-gold' : 'btn-secondary' ?> btn-sm shrink-0"><?= esc($cta) ?><?= icon('arrow-right') ?></a>
+                <?php endif ?>
+            </li>
+        <?php endforeach ?>
+    </ol>
+</section>
+<?php endif ?>
+
+<section class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Quick actions">
+    <?php foreach ([
+        ['alumni/career/jobs/new', 'briefcase-2', 'Update my career', 'Job, studies or status'],
+        ['alumni/surveys', 'clipboard-check', 'Answer surveys', ($pendingSurveys ?? 0) ? $pendingSurveys . ' waiting for you' : 'All caught up'],
+        ['alumni/directory', 'address-book', 'Find classmates', 'Batch ' . $profile->batch_year],
+        ['alumni/jobs', 'building-store', 'Browse jobs', 'Shared by alumni'],
+    ] as [$url, $ic, $label, $sub]): ?>
+        <a href="<?= site_url($url) ?>" class="card group flex flex-col gap-3 p-4">
+            <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-800 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-white"><?= icon($ic, 'text-xl') ?></span>
+            <span><span class="block font-semibold text-brand-900"><?= esc($label) ?></span><span class="text-xs text-stone-500"><?= esc($sub) ?></span></span>
+        </a>
+    <?php endforeach ?>
 </section>
 
 <?php if ($profile->verification_status === 'pending'): ?>

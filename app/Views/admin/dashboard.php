@@ -15,6 +15,31 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
     <?php if ($user->can('reports.view')): ?><a href="<?= site_url('admin/reports') ?>" class="btn-secondary"><?= icon('chart-bar') ?>Open reports</a><?php endif ?>
 </div>
 
+<?php if ($todos): ?>
+<?php $open = array_filter($todos, static fn ($t) => $t[2] > 0); ?>
+<section class="mb-6" aria-labelledby="todo-title">
+    <div class="mb-3 flex items-end justify-between">
+        <div><p class="eyebrow">Start here</p><h3 id="todo-title" class="section-title mt-1"><?= $open ? 'Your to-do' : 'You\'re all caught up' ?></h3></div>
+        <?php if ($open): ?><p class="text-sm text-stone-500"><?= count($open) ?> item<?= count($open) > 1 ? 's' : '' ?> need you</p><?php endif ?>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <?php foreach ($todos as [$ic, $label, $n, $unit, $url, $cta]): ?>
+            <a href="<?= site_url($url) ?>" class="card group flex items-center gap-4 p-4 <?= $n ? '' : 'opacity-70' ?>">
+                <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-xl <?= $n ? 'bg-gold-50 text-gold-600' : 'bg-emerald-50 text-emerald-700' ?>">
+                    <?= icon($n ? $ic : 'circle-check', 'text-2xl') ?>
+                    <?php if ($n): ?><span class="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-white"><?= $n > 99 ? '99+' : $n ?></span><?php endif ?>
+                </span>
+                <span class="min-w-0 flex-1">
+                    <span class="block font-semibold text-brand-900"><?= esc($label) ?></span>
+                    <span class="text-xs text-stone-500"><?= $n ? number_format($n) . ' ' . esc($unit) : 'Nothing waiting' ?></span>
+                </span>
+                <?php if ($n): ?><span class="btn-primary btn-sm shrink-0"><?= esc($cta) ?><?= icon('arrow-right') ?></span><?php endif ?>
+            </a>
+        <?php endforeach ?>
+    </div>
+</section>
+<?php endif ?>
+
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     <?php foreach ($stats as $i => [$ic, $label, $value, $hint]): ?>
         <div class="stat <?= $i === 0 ? '!bg-brand-800 !border-brand-800 text-white' : '' ?>">
