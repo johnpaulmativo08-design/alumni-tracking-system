@@ -3,26 +3,39 @@
 <head>
     <?= view('partials/head', ['title' => $title ?? 'Home']) ?>
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
-    <header class="border-b border-slate-200 bg-white">
-        <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <a href="<?= site_url('/') ?>" class="font-semibold text-brand-700">Northbridge Alumni</a>
+<body class="min-h-screen font-sans">
+    <header class="sticky top-0 z-30 border-b border-sand/70 bg-cream/85 backdrop-blur">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3" aria-label="Main">
+            <a href="<?= site_url('/') ?>" class="flex items-center gap-2.5">
+                <?= view('partials/logo', ['size' => 'h-9 w-9']) ?>
+                <span class="leading-tight"><span class="block font-serif text-base font-semibold text-brand-900">Northbridge</span><span class="block text-[11px] tracking-wide text-gold-600">State University · Alumni</span></span>
+            </a>
             <div class="flex items-center gap-2 text-sm">
                 <?php if (auth()->loggedIn()): ?>
-                    <a href="<?= site_url('dashboard') ?>" class="rounded-lg px-3 py-2 hover:bg-slate-100">Dashboard</a>
-                    <span class="text-slate-500"><?= esc(auth()->user()->username ?? auth()->user()->email) ?></span>
-                    <a href="<?= site_url('logout') ?>" class="rounded-lg px-3 py-2 hover:bg-slate-100">Log out</a>
+                    <a href="<?= site_url('dashboard') ?>" class="btn-primary"><?= icon('layout-dashboard') ?>My dashboard</a>
                 <?php else: ?>
-                    <a href="<?= site_url('login') ?>" class="rounded-lg px-3 py-2 hover:bg-slate-100">Log in</a>
-                    <a href="<?= site_url('register') ?>" class="rounded-lg bg-brand-600 px-3 py-2 font-medium text-white hover:bg-brand-700">Register</a>
+                    <a href="<?= site_url('login') ?>" class="btn-ghost">Log in</a>
+                    <a href="<?= site_url('register') ?>" class="btn-primary">Join the network</a>
                 <?php endif ?>
             </div>
         </nav>
     </header>
-    <main class="mx-auto max-w-6xl px-4 py-10">
-        <?= view('partials/flash') ?>
+    <main>
+        <div class="mx-auto max-w-6xl px-4 pt-4"><?= view('partials/flash') ?></div>
         <?= $this->renderSection('content') ?>
     </main>
-    <footer class="py-8 text-center text-xs text-slate-400">Demo project · fictional institution and data</footer>
+    <footer class="mt-16 bg-brand-900 text-brand-200">
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+            <div class="flex items-start gap-3">
+                <?= view('partials/logo', ['size' => 'h-10 w-10']) ?>
+                <p class="text-sm leading-relaxed"><span class="font-serif text-base font-semibold text-white">Northbridge State University</span><br>Office of Alumni Affairs<br>Mabalacat City, Pampanga</p>
+            </div>
+            <div class="text-sm">
+                <p class="mb-2 font-semibold text-white">For alumni</p>
+                <ul class="space-y-1"><li><a class="hover:text-gold-300" href="<?= site_url('register') ?>">Create an account</a></li><li><a class="hover:text-gold-300" href="<?= site_url('login') ?>">Log in</a></li><li><a class="hover:text-gold-300" href="<?= site_url('privacy') ?>">Data Privacy Notice</a></li></ul>
+            </div>
+            <p class="text-xs text-brand-300 sm:text-right">Demo project · fictional institution and data.<br>Built with CodeIgniter 4 and Tailwind CSS.</p>
+        </div>
+    </footer>
 </body>
 </html>

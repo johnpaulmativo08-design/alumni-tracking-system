@@ -2,33 +2,33 @@
 
 namespace App\Controllers\Alumni;
 
-use App\Controllers\BaseController;
+use App\Libraries\SurveyTargets;
 
-class Dashboard extends BaseController
+class Dashboard extends AlumniController
 {
     public function index(): string
     {
+        $profile = $this->profile();
         $db      = db_connect();
-        $profile = $db->table('alumni_profiles ap')
-            ->select('ap.*, p.code AS program_code, p.name AS program_name')
-            ->join('programs p', 'p.id = ap.program_id')
-            ->where('ap.user_id', auth()->id())
-            ->where('ap.deleted_at', null)
-            ->get()->getRow();
+        $job     = $open = [];
+        $job     = null;
 
-        $job = null;
         if ($profile) {
-            $job = $db->table('employment_records')
-                ->where('alumni_id', $profile->id)
-                ->where('is_current', 1)
-                ->orderBy('start_date', 'DESC')
-                ->get()->getRow();
+            $job = $db->table('employment_records')->where('alumni_id', $profile->id)->where('is_current', 1)
+                ->orderBy('start_date', 'DESC')->get()->getRow();
+            $open = $profile->verification_status === 'verified' ? SurveyTargets::openFor($profile) : [];
         }
 
         return view('alumni/dashboard', [
-            'title'   => 'Home',
-            'profile' => $profile,
-            'job'     => $job,
+            'title'          => 'Home',
+            'profile'        => $profile,
+            'job'            => $job,
+            'openSurveys'    => array_slice($open, 0, 2),
+            'pendingSurveys' => count($open),
+            'events'         => $db->table('events')->where('status', 'published')->where('starts_at >=', date('Y-m-d H:i:s'))
+                ->orderBy('starts_at')->limit(3)->get()->getResult(),
+            'announcements'  => $db->table('announcements')->where('published_at <=', date('Y-m-d H:i:s'))->whereIn('audience', ['all', 'alumni'])
+                ->orderBy('is_pinned', 'DESC')->orderBy('published_at', 'DESC')->limit(4)->get()->getResult(),
         ]);
     }
 }

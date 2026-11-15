@@ -6,9 +6,9 @@ $r   = $record;
 $url = $r ? "alumni/career/jobs/{$r->id}" : 'alumni/career/jobs';
 ?>
 <a href="<?= site_url('alumni/career') ?>" class="text-sm text-brand-700 hover:underline">← Back to career</a>
-<h2 class="mt-2 mb-6 text-2xl font-bold tracking-tight text-slate-900"><?= esc($title) ?></h2>
+<h2 class="mt-2 mb-6 page-title"><?= esc($title) ?></h2>
 
-<form action="<?= site_url($url) ?>" method="post" class="max-w-3xl space-y-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+<form action="<?= site_url($url) ?>" method="post" class="max-w-3xl space-y-6 card-pad">
     <?= csrf_field() ?>
 
     <div class="grid gap-4 sm:grid-cols-2">
@@ -39,9 +39,9 @@ $url = $r ? "alumni/career/jobs/{$r->id}" : 'alumni/career/jobs';
         <div id="end-date"><?= ui_input('end_date', 'End date', $r->end_date ?? null, ['type' => 'date', 'max' => date('Y-m-d')]) ?></div>
     </div>
 
-    <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
-        <a href="<?= site_url('alumni/career') ?>" class="rounded-lg px-4 py-2.5 text-sm hover:bg-slate-100">Cancel</a>
-        <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 font-medium text-white hover:bg-brand-700">Save</button>
+    <div class="flex justify-end gap-2 border-t border-stone-100 pt-4">
+        <a href="<?= site_url('alumni/career') ?>" class="btn-ghost">Cancel</a>
+        <button type="submit" class="btn-primary">Save</button>
     </div>
 </form>
 
