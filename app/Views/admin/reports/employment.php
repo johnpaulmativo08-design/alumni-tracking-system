@@ -60,8 +60,8 @@ $pct = static fn ($v) => $v === null ? '—' : $v . '%';
     new Chart(document.getElementById('emp-chart'), {
         type: 'bar',
         data: { labels: rows.map(r => r.l), datasets: [
-            { label: 'Employment rate', data: rows.map(r => r.rate), backgroundColor: '#272d3c', borderRadius: 6, maxBarThickness: 28 },
-            { label: 'Course-related', data: rows.map(r => r.rel), backgroundColor: '#c27a48', borderRadius: 6, maxBarThickness: 28 },
+            { label: 'Employment rate', data: rows.map(r => r.rate), backgroundColor: '#102440', borderRadius: 6, maxBarThickness: 28 },
+            { label: 'Course-related', data: rows.map(r => r.rel), backgroundColor: '#b8903c', borderRadius: 6, maxBarThickness: 28 },
         ] },
         options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw ?? '—'}%` } } },
             scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#eceef4' } }, x: { grid: { display: false } } } },

@@ -42,6 +42,10 @@ class Jobs extends BaseController
         $status = ['approve' => 'approved', 'reject' => 'rejected', 'close' => 'closed'][$action];
         db_connect()->table('job_posts')->where('id', $id)->update(['status' => $status, 'reviewed_by' => auth()->id(), 'updated_at' => date('Y-m-d H:i:s')]);
         Audit::log('job.' . $action, 'job_posts', $id);
+        if ($j->posted_by && $action !== 'close') {
+            \App\Libraries\Notify::user((int) $j->posted_by, 'job', $status === 'approved' ? "Your job post \"{$j->title}\" is live" : "Your job post \"{$j->title}\" was not approved",
+                $status === 'approved' ? 'Thank you for opening doors for fellow alumni.' : (trim((string) $this->request->getPost('reason')) ?: null), '/alumni/jobs/mine');
+        }
 
         if ($j->poster_email && $action !== 'close') {
             Mailer::send($j->poster_email, $status === 'approved' ? 'Your job post is live' : 'About your job post', 'job_review',

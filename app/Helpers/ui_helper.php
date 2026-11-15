@@ -176,3 +176,39 @@ if (! function_exists('time_ago')) {
         };
     }
 }
+
+if (! function_exists('campus_img')) {
+    /**
+     * Campus imagery. Uses an official photo when one exists (public/assets/img/campus/<name>.jpg or .webp),
+     * otherwise the illustrated placeholder <name>.svg.
+     */
+    function campus_img(string $name): string
+    {
+        foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
+            if (is_file(FCPATH . "assets/img/campus/{$name}.{$ext}")) {
+                return base_url("assets/img/campus/{$name}.{$ext}");
+            }
+        }
+
+        return base_url("assets/img/campus/{$name}.svg");
+    }
+}
+
+if (! function_exists('is_placeholder_img')) {
+    function is_placeholder_img(string $name): bool
+    {
+        return str_ends_with(campus_img($name), '.svg');
+    }
+}
+
+if (! function_exists('story_img')) {
+    /** Story/feature image: uploaded file, or a campus illustration chosen by id so stories vary. */
+    function story_img(?string $path, int $seed = 0): string
+    {
+        if ($path && is_file(FCPATH . 'uploads/stories/' . basename($path))) {
+            return base_url('uploads/stories/' . basename($path));
+        }
+
+        return campus_img(['graduation', 'hall', 'reunion', 'library'][$seed % 4]);
+    }
+}

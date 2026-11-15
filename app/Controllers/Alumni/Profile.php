@@ -35,6 +35,8 @@ class Profile extends AlumniController
             'country'                   => 'required|max_length[80]',
             'privacy_show_in_directory' => 'permit_empty|in_list[0,1]',
             'privacy_show_contact'      => 'permit_empty|in_list[0,1]',
+            'privacy_public'            => 'permit_empty|in_list[0,1]',
+            'headline'                  => 'permit_empty|max_length[160]',
             'photo'                     => 'permit_empty|is_image[photo]|max_size[photo,2048]|mime_in[photo,image/jpeg,image/png,image/webp]|max_dims[photo,4000,4000]',
         ];
         $messages = ['contact_no' => ['regex_match' => 'Use digits only, e.g. 0917 123 4567.']];
@@ -52,6 +54,8 @@ class Profile extends AlumniController
             'country'                   => trim((string) $this->request->getPost('country')),
             'privacy_show_in_directory' => (int) $this->request->getPost('privacy_show_in_directory'),
             'privacy_show_contact'      => (int) $this->request->getPost('privacy_show_contact'),
+            'privacy_public'            => (int) $this->request->getPost('privacy_public'),
+            'headline'                  => trim((string) $this->request->getPost('headline')) ?: null,
             'updated_at'                => date('Y-m-d H:i:s'),
         ];
 

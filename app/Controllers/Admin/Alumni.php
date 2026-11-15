@@ -165,6 +165,9 @@ class Alumni extends BaseController
             'verified_by' => auth()->id(), 'verified_at' => $now, 'updated_at' => $now,
         ]);
         Audit::log($status === 'verified' ? 'alumni.verify' : 'alumni.reject', 'alumni_profiles', (int) $a->id, $reason ? ['reason' => $reason] : []);
+        \App\Libraries\Notify::user((int) $a->user_id, 'verification',
+            $status === 'verified' ? 'Welcome! Your alumni account is verified.' : 'We couldn\'t verify your alumni account',
+            $status === 'verified' ? 'Surveys, events, the directory and document requests are now open to you.' : $reason, '/alumni');
 
         if ($a->email) {
             Mailer::send($a->email, $status === 'verified' ? 'Your Northbridge alumni account is verified' : 'About your Northbridge alumni account',

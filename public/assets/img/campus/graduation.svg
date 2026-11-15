@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <!-- PLACEHOLDER: illustrated graduation ceremony. Replace with an official commencement photograph (same file name). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102440"/><stop offset="1" stop-color="#2f5283"/></linearGradient>
+    <radialGradient id="light" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#e8d5a6" stop-opacity=".45"/><stop offset="1" stop-color="#e8d5a6" stop-opacity="0"/></radialGradient>
+    <g id="cap"><path d="M-46 0 0-20 46 0 0 20z" fill="#0b1a30"/><path d="M-26 9v22c16 8 36 8 52 0V9L0 20z" fill="#14294a"/><path d="M0 0l30 12v26" stroke="#d9bb74" stroke-width="3" fill="none"/><circle cx="30" cy="40" r="5" fill="#d9bb74"/></g>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#light)"/>
+  <use href="#cap" transform="translate(280 220) rotate(-18)"/><use href="#cap" transform="translate(560 140) rotate(12) scale(1.2)"/>
+  <use href="#cap" transform="translate(860 230) rotate(-8) scale(.9)"/><use href="#cap" transform="translate(420 360) rotate(24) scale(.75)"/>
+  <use href="#cap" transform="translate(980 410) rotate(30) scale(.7)"/><use href="#cap" transform="translate(170 430) rotate(-28) scale(.65)"/>
+  <g fill="#d9bb74" opacity=".8"><rect x="340" y="120" width="10" height="4" transform="rotate(30 340 120)"/><rect x="700" y="260" width="10" height="4" transform="rotate(-20 700 260)"/>
+    <rect x="760" y="110" width="8" height="4" transform="rotate(60 760 110)"/><rect x="480" y="250" width="8" height="4"/><rect x="1040" y="180" width="10" height="4" transform="rotate(45 1040 180)"/>
+    <circle cx="640" cy="330" r="4"/><circle cx="240" cy="320" r="3"/><circle cx="930" cy="330" r="3"/></g>
+  <g fill="#0b1a30">
+    <path d="M0 800V640c40-30 90-30 120 0 30-40 90-40 120 0 30-36 84-36 112 0 34-44 98-44 128 0 30-36 90-36 120 0 34-40 96-40 126 0 30-34 86-34 114 0 34-40 92-40 124 0 32-36 88-36 120 0 34-30 82-30 116 0V800z"/>
+    <path d="M60 640l-2-38M180 640v-44M300 640v-40M430 640v-46M550 640v-40M680 640v-44M800 640v-40M920 640v-46M1040 640v-40M1150 640v-38" stroke="#0b1a30" stroke-width="40" stroke-linecap="round"/>
+  </g>
+  <g fill="#16305a"><circle cx="60" cy="590" r="22"/><circle cx="180" cy="584" r="24"/><circle cx="300" cy="588" r="22"/><circle cx="430" cy="582" r="25"/><circle cx="550" cy="588" r="23"/><circle cx="680" cy="584" r="24"/><circle cx="800" cy="588" r="22"/><circle cx="920" cy="582" r="25"/><circle cx="1040" cy="588" r="22"/><circle cx="1150" cy="590" r="22"/></g>
+</svg>

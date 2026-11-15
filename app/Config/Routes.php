@@ -10,6 +10,20 @@ $routes->get('register', 'Auth\RegisterController::registerView', ['as' => 'regi
 $routes->post('register', 'Auth\RegisterController::registerAction');
 $routes->get('privacy', 'Home::privacy');
 
+// Public alumni website (no login)
+$routes->get('about', 'Site::about');
+$routes->get('stories', 'Site::stories');
+$routes->get('stories/(:segment)', 'Site::story/$1');
+$routes->get('news', 'Site::news');
+$routes->get('news/(:num)', 'Site::newsItem/$1');
+$routes->get('events', 'Site::events');
+$routes->get('events/(:num)', 'Site::event/$1');
+$routes->get('careers', 'Site::careers');
+$routes->get('careers/(:num)', 'Site::career/$1');
+$routes->get('alumni-directory', 'Site::directory');
+$routes->get('contact', 'Site::contact');
+$routes->post('contact', 'Site::sendContact', ['filter' => 'auth-rates']);
+
 // Test mode only (development + app.easyAuth = true): one-click demo logins
 $routes->post('dev/login/(:segment)', 'DevLogin::login/$1');
 
@@ -63,6 +77,19 @@ $routes->group('alumni', ['namespace' => 'App\Controllers\Alumni', 'filter' => [
     $routes->get('directory/(:num)', 'Directory::show/$1');
 
     $routes->get('privacy', 'Privacy::index');
+
+    $routes->get('community', 'Community::index');
+    $routes->post('community', 'Community::post');
+    $routes->post('community/(:num)/report', 'Community::report/$1');
+    $routes->post('community/(:num)/delete', 'Community::delete/$1');
+
+    $routes->get('notifications', 'Notifications::index');
+    $routes->get('notifications/(:num)', 'Notifications::open/$1');
+    $routes->post('notifications/read-all', 'Notifications::readAll');
+
+    $routes->get('documents', 'Documents::index');
+    $routes->post('documents', 'Documents::request');
+    $routes->post('documents/(:num)/cancel', 'Documents::cancel/$1');
     $routes->get('privacy/download', 'Privacy::download');
     $routes->post('privacy/request', 'Privacy::request');
 });
@@ -165,4 +192,30 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['s
         $routes->post('(:num)/(complete|decline)', 'PrivacyRequests::resolve/$1/$2');
     });
     $routes->get('audit', 'Audit::index', ['filter' => 'permission:audit.view']);
+
+    $routes->group('stories', ['filter' => 'permission:content.manage'], static function ($routes) {
+        $routes->get('/', 'Stories::index');
+        $routes->get('new', 'Stories::form');
+        $routes->post('new', 'Stories::save');
+        $routes->get('(:num)/edit', 'Stories::form/$1');
+        $routes->post('(:num)/edit', 'Stories::save/$1');
+        $routes->post('(:num)/delete', 'Stories::delete/$1');
+    });
+    $routes->group('community', ['filter' => 'permission:community.moderate'], static function ($routes) {
+        $routes->get('/', 'Community::index');
+        $routes->post('(:num)/(hide|restore|delete)', 'Community::moderate/$1/$2');
+    });
+    $routes->group('documents', ['filter' => 'permission:documents.manage'], static function ($routes) {
+        $routes->get('/', 'Documents::index');
+        $routes->post('(:num)/status', 'Documents::status/$1');
+    });
+    $routes->group('inbox', ['filter' => 'permission:inbox.manage'], static function ($routes) {
+        $routes->get('/', 'Inbox::index');
+        $routes->get('(:num)', 'Inbox::show/$1');
+        $routes->post('(:num)/status', 'Inbox::status/$1');
+    });
+    $routes->group('notifications', ['filter' => 'permission:notifications.send'], static function ($routes) {
+        $routes->get('/', 'Broadcast::index');
+        $routes->post('/', 'Broadcast::send');
+    });
 });

@@ -72,8 +72,21 @@ class Dashboard extends BaseController
         if ($u->can('events.manage')) {
             $todos[] = ['calendar-event', 'Events this week', $db->table('events')->where('status', 'published')->where('starts_at >=', $now)->where('starts_at <=', date('Y-m-d H:i:s', strtotime('+7 days')))->countAllResults(), 'coming up', 'admin/events', 'Prepare'];
         }
+        if ($u->can('documents.manage')) {
+            $todos[] = ['file-certificate', 'Process document requests', $db->table('document_requests')->whereIn('status', ['pending', 'processing'])->countAllResults(), 'open', 'admin/documents', 'Process'];
+        }
+        if ($u->can('inbox.manage')) {
+            $todos[] = ['inbox', 'Answer contact messages', $db->table('contact_messages')->where('status', 'new')->countAllResults(), 'new', 'admin/inbox', 'Read'];
+        }
+        if ($u->can('community.moderate')) {
+            $todos[] = ['flag', 'Review reported posts', $db->table('community_posts')->where('status', 'visible')->where('report_count >', 0)->countAllResults(), 'reported', 'admin/community', 'Review'];
+        }
+        // Tasks that block alumni come first; "radar" items are informational
+        $urgent = ['Verify new sign-ups', 'Process document requests', 'Answer privacy requests', 'Review reported posts', 'Review job posts', 'Answer contact messages'];
 
         return view('admin/dashboard', [
+            'hideMasthead' => true,
+            'urgentLabels' => $urgent,
             'todos'      => $todos,
             'title'      => 'Dashboard',
             'scopeLabel' => Scope::label(),

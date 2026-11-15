@@ -46,9 +46,12 @@
             <?= ui_input('country', 'Country', $profile->country, ['required' => true]) ?>
         </div>
 
-        <h3 class="pt-2 font-semibold">Privacy</h3>
-        <?= ui_checkbox('privacy_show_in_directory', 'List me in the alumni directory', (bool) $profile->privacy_show_in_directory, 'Other verified alumni can find your name, program, batch and photo.') ?>
-        <?= ui_checkbox('privacy_show_contact', 'Show my email and mobile number in the directory', (bool) $profile->privacy_show_contact) ?>
+        <?= ui_input('headline', 'Professional headline', $profile->headline, ['maxlength' => 160, 'placeholder' => 'e.g. Staff Nurse at The Medical City Clark'], 'A short line shown with your name in the directory.') ?>
+
+        <h3 class="section-title pt-2">Privacy</h3>
+        <?= ui_checkbox('privacy_show_in_directory', 'List me in the members-only alumni directory', (bool) $profile->privacy_show_in_directory, 'Other verified alumni can find your name, program, batch and photo.') ?>
+        <?= ui_checkbox('privacy_show_contact', 'Show my email and mobile number to members', (bool) $profile->privacy_show_contact) ?>
+        <?= ui_checkbox('privacy_public', 'Also show me in the PUBLIC directory on the alumni website', (bool) $profile->privacy_public, 'Anyone can then see your name, program, batch and headline — never your contact details. Off unless you turn it on.') ?>
 
         <div class="flex justify-end pt-2">
             <button type="submit" class="btn-primary">Save profile</button>

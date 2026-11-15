@@ -46,12 +46,19 @@ class AuthGroups extends ShieldAuthGroups
         'reports.view'         => 'Can view reports (own college only unless view-all)',
         'reports.view-all'     => 'Can view reports for every college',
         'reports.export'       => 'Can export reports',
+        'content.manage'       => 'Can publish alumni stories and featured content',
+        'community.moderate'   => 'Can hide or restore community posts',
+        'documents.manage'     => 'Can process alumni document requests',
+        'inbox.manage'         => 'Can read and answer messages from the public contact form',
+        'notifications.send'   => 'Can broadcast notifications to alumni',
     ];
 
     public array $matrix = [
-        'superadmin' => ['admin.*', 'users.*', 'settings.*', 'audit.*', 'alumni.*', 'graduates.*', 'surveys.*', 'events.*', 'announcements.*', 'jobs.*', 'reports.*'],
-        'officer'    => ['admin.access', 'alumni.*', 'surveys.manage', 'events.manage', 'announcements.manage', 'jobs.moderate', 'reports.*'],
-        'registrar'  => ['admin.access', 'alumni.view', 'alumni.verify', 'alumni.edit', 'graduates.manage', 'reports.view', 'reports.view-all', 'reports.export'],
+        'superadmin' => ['admin.*', 'users.*', 'settings.*', 'audit.*', 'alumni.*', 'graduates.*', 'surveys.*', 'events.*', 'announcements.*', 'jobs.*', 'reports.*',
+            'content.*', 'community.*', 'documents.*', 'inbox.*', 'notifications.*'],
+        'officer'    => ['admin.access', 'alumni.*', 'surveys.manage', 'events.manage', 'announcements.manage', 'jobs.moderate', 'reports.*',
+            'content.manage', 'community.moderate', 'documents.manage', 'inbox.manage', 'notifications.send'],
+        'registrar'  => ['admin.access', 'alumni.view', 'alumni.verify', 'alumni.edit', 'graduates.manage', 'reports.view', 'reports.view-all', 'reports.export', 'documents.manage'],
         'dean'       => ['admin.access', 'alumni.view', 'reports.view', 'reports.export'],
         'alumni'     => [],
     ];

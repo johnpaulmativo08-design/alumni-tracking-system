@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <!-- PLACEHOLDER: illustrated university library. Replace with an official campus photograph (same file name). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/><stop offset="1" stop-color="#1c140d"/></linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3b5"/><stop offset="1" stop-color="#d9a965"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <path d="M480 760V300a120 120 0 0 1 240 0v460z" fill="url(#win)" opacity=".9"/>
+  <path d="M600 180v580M480 470h240M480 620h240" stroke="#5c4520" stroke-width="10"/>
+  <g>
+    <rect x="40" y="120" width="380" height="640" fill="#2a1d12"/><rect x="780" y="120" width="380" height="640" fill="#2a1d12"/>
+    <g fill="#5c4520"><rect x="40" y="250" width="380" height="12"/><rect x="40" y="390" width="380" height="12"/><rect x="40" y="530" width="380" height="12"/><rect x="40" y="670" width="380" height="12"/>
+      <rect x="780" y="250" width="380" height="12"/><rect x="780" y="390" width="380" height="12"/><rect x="780" y="530" width="380" height="12"/><rect x="780" y="670" width="380" height="12"/></g>
+    <g id="books">
+      <rect x="60" y="160" width="22" height="90" fill="#7a2e2a"/><rect x="84" y="170" width="18" height="80" fill="#1f3d68"/><rect x="104" y="158" width="26" height="92" fill="#b8903c"/><rect x="132" y="175" width="16" height="75" fill="#3d5a3c"/>
+      <rect x="150" y="165" width="24" height="85" fill="#6b4a2b"/><rect x="176" y="160" width="20" height="90" fill="#1f3d68"/><rect x="198" y="172" width="28" height="78" fill="#7a2e2a"/><rect x="228" y="162" width="18" height="88" fill="#b8903c"/>
+      <rect x="248" y="168" width="24" height="82" fill="#3d5a3c"/><rect x="274" y="158" width="22" height="92" fill="#6b4a2b"/><rect x="298" y="170" width="18" height="80" fill="#1f3d68"/><rect x="318" y="162" width="26" height="88" fill="#7a2e2a"/>
+      <rect x="346" y="168" width="20" height="82" fill="#b8903c"/><rect x="368" y="160" width="24" height="90" fill="#3d5a3c"/><rect x="394" y="172" width="18" height="78" fill="#1f3d68"/>
+    </g>
+    <use href="#books" y="140"/><use href="#books" y="280"/><use href="#books" y="420"/>
+    <use href="#books" x="740"/><use href="#books" x="740" y="140"/><use href="#books" x="740" y="280"/><use href="#books" x="740" y="420"/>
+  </g>
+  <ellipse cx="600" cy="780" rx="520" ry="40" fill="#f7e3b5" opacity=".08"/>
+</svg>
