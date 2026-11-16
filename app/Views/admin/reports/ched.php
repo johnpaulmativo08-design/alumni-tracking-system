@@ -22,7 +22,7 @@ $bars = static function (?array $d, string $color = 'bg-brand-700') {
     $html = '<ul class="space-y-2">';
     foreach ($d['options'] as $o) {
         $html .= '<li><div class="flex justify-between gap-3 text-sm"><span class="' . ($o['n'] === $top ? 'font-medium text-brand-900' : 'text-stone-600') . '">' . esc($o['label']) . '</span><span class="shrink-0 text-stone-500">' . $o['n'] . ' · ' . $o['pct'] . '%</span></div>'
-            . '<div class="mt-1 h-2 rounded-full bg-cream-100"><div class="h-full rounded-full ' . ($o['n'] === $top ? 'bg-gold-500' : $color) . '" style="width:' . min(100, $o['pct']) . '%"></div></div></li>';
+            . '<div class="mt-1 h-2 rounded-full bg-cream-100"><div class="h-full rounded-full ' . ($o['n'] === $top ? 'bg-brand-500' : $color) . '" style="width:' . min(100, $o['pct']) . '%"></div></div></li>';
     }
 
     return $html . '</ul><p class="mt-2 text-xs text-stone-400">n = ' . $d['answered'] . '</p>';

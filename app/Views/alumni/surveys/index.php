@@ -16,7 +16,7 @@
         <div class="grid gap-4 md:grid-cols-2">
             <?php foreach ($open as $s): ?>
                 <article class="card-pad relative overflow-hidden">
-                    <div class="absolute top-0 right-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full bg-gold-100"></div>
+                    <div class="absolute top-0 right-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full bg-brand-50"></div>
                     <div class="relative">
                         <?php if ($s->is_ched_tracer): ?><span class="badge-gold"><?= icon('certificate') ?>CHED tracer study</span><?php endif ?>
                         <h4 class="mt-2 font-serif text-xl font-semibold text-brand-900"><?= esc($s->title) ?></h4>

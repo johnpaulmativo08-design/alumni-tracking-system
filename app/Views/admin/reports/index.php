@@ -13,7 +13,7 @@
         </div>
     </a>
     <a href="<?= site_url('admin/reports/ched') ?>" class="card group flex flex-col p-6 hover:border-brand-200">
-        <span class="grid h-12 w-12 place-items-center rounded-xl bg-gold-500 text-brand-900"><?= icon('certificate', 'text-2xl') ?></span>
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500 text-brand-900"><?= icon('certificate', 'text-2xl') ?></span>
         <h3 class="mt-4 font-serif text-2xl font-semibold text-brand-900 group-hover:underline">CHED graduate employability</h3>
         <p class="mt-1 text-sm text-stone-600">Results of the Graduate Tracer Study in CHED format: employability per program, first-job timing, how jobs were found, starting pay and curriculum relevance.</p>
         <div class="mt-6 grid grid-cols-3 gap-3 border-t border-cream-100 pt-4">

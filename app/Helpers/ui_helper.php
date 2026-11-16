@@ -146,7 +146,7 @@ if (! function_exists('initials_avatar')) {
             return '<img src="' . esc($photoUrl, 'attr') . '" alt="" class="' . esc($size, 'attr') . ' shrink-0 rounded-full object-cover ring-2 ring-white">';
         }
 
-        return '<span class="' . esc($size, 'attr') . ' grid shrink-0 place-items-center rounded-full bg-gold-100 font-semibold text-gold-800 ring-2 ring-white">'
+        return '<span class="' . esc($size, 'attr') . ' grid shrink-0 place-items-center rounded-full bg-brand-700 font-semibold text-white ring-2 ring-white">'
             . esc(mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1))) . '</span>';
     }
 }

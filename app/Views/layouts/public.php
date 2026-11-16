@@ -57,7 +57,7 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
                 <summary class="btn-secondary cursor-pointer list-none" aria-label="Menu"><?= icon('menu-2', 'text-lg') ?>Menu</summary>
                 <div class="absolute right-0 z-40 mt-2 w-64 rounded-xl border border-sand bg-white p-2 shadow-[var(--shadow-pop)]">
                     <?php foreach ($links as [$href, $label]): ?>
-                        <a href="<?= site_url(ltrim($href, '/')) ?>" class="block rounded-lg px-3 py-2 text-sm <?= $on($href) ? 'bg-gold-50 font-semibold text-brand-900' : 'hover:bg-cream' ?>"><?= esc($label) ?></a>
+                        <a href="<?= site_url(ltrim($href, '/')) ?>" class="block rounded-lg px-3 py-2 text-sm <?= $on($href) ? 'bg-brand-50 font-semibold text-brand-900' : 'hover:bg-cream' ?>"><?= esc($label) ?></a>
                     <?php endforeach ?>
                     <a href="<?= site_url(auth()->loggedIn() ? 'dashboard' : 'register') ?>" class="btn-primary mt-2 w-full"><?= auth()->loggedIn() ? 'My portal' : 'Join the network' ?></a>
                 </div>

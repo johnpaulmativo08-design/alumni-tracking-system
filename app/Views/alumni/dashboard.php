@@ -74,13 +74,13 @@ $menus = [
 <section class="mt-6 rounded-xl border border-sand bg-white p-5 sm:p-6" aria-labelledby="steps-title">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div><p class="eyebrow">Getting started</p><h2 id="steps-title" class="section-title mt-1">Your next steps</h2></div>
-        <div class="flex items-center gap-3 text-sm text-[#566173]"><span><?= $done ?> of <?= count($checks) ?> done</span><span class="h-2 w-32 overflow-hidden rounded-full bg-cream-100"><span class="block h-full rounded-full bg-gold-500" style="width: <?= round($done / count($checks) * 100) ?>%"></span></span></div>
+        <div class="flex items-center gap-3 text-sm text-[#566173]"><span><?= $done ?> of <?= count($checks) ?> done</span><span class="h-2 w-32 overflow-hidden rounded-full bg-cream-100"><span class="block h-full rounded-full bg-brand-500" style="width: <?= round($done / count($checks) * 100) ?>%"></span></span></div>
     </div>
     <ol class="mt-4 grid gap-2 md:grid-cols-5">
         <?php foreach ($checks as $i => [$label, $ok, $url, $why, $cta]): ?>
             <?php $isNext = $i === $next; $locked = $i === 2 && ! $verified; ?>
-            <li class="flex flex-col rounded-lg border p-3 <?= $isNext ? 'border-gold-300 bg-gold-50' : ($ok ? 'border-transparent bg-cream/70' : 'border-sand') ?>">
-                <span class="grid h-7 w-7 place-items-center rounded-full text-xs font-bold <?= $ok ? 'bg-[#2f6b4f] text-white' : ($isNext ? 'bg-gold-500 text-white' : 'bg-cream-100 text-[#6b7585]') ?>"><?= $ok ? icon('check') : ($locked ? icon('lock') : $i + 1) ?></span>
+            <li class="flex flex-col rounded-lg border p-3 <?= $isNext ? 'border-gold-300 bg-brand-50' : ($ok ? 'border-transparent bg-cream/70' : 'border-sand') ?>">
+                <span class="grid h-7 w-7 place-items-center rounded-full text-xs font-bold <?= $ok ? 'bg-[#2f6b4f] text-white' : ($isNext ? 'bg-brand-500 text-white' : 'bg-cream-100 text-[#6b7585]') ?>"><?= $ok ? icon('check') : ($locked ? icon('lock') : $i + 1) ?></span>
                 <p class="mt-2 text-sm font-semibold <?= $ok ? 'text-[#6b7585] line-through' : 'text-brand-900' ?>"><?= esc($label) ?></p>
                 <?php if (! $ok): ?><p class="mt-1 flex-1 text-xs text-[#566173]"><?= esc($why) ?></p><?php endif ?>
                 <?php if (! $ok && ! $locked): ?><a href="<?= site_url($url) ?>" class="go mt-2 !text-xs"><?= esc($cta) ?> <?= icon('arrow-right') ?></a><?php endif ?>

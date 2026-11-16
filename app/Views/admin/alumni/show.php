@@ -18,7 +18,7 @@ $return   = previous_url() && str_contains(previous_url(), '/admin/alumni?') ? p
         <?php if ($a->photo_path): ?>
             <img src="<?= site_url('media/photo/' . $a->id) ?>" alt="" class="h-16 w-16 rounded-full object-cover">
         <?php else: ?>
-            <div class="grid h-16 w-16 place-items-center rounded-full bg-gold-100 text-xl font-semibold text-gold-800"><?= esc(mb_substr($a->first_name, 0, 1) . mb_substr($a->last_name, 0, 1)) ?></div>
+            <div class="grid h-16 w-16 place-items-center rounded-full bg-brand-700 text-xl font-semibold text-white"><?= esc(mb_substr($a->first_name, 0, 1) . mb_substr($a->last_name, 0, 1)) ?></div>
         <?php endif ?>
         <div>
             <h2 class="page-title"><?= esc("{$a->first_name} {$a->last_name}") ?></h2>

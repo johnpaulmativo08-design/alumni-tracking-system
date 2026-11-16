@@ -19,7 +19,7 @@
                 </div>
                 <div class="w-40 text-right">
                     <p class="text-sm"><span class="font-serif text-xl font-semibold text-brand-900"><?= (int) $e->going ?></span> <span class="text-stone-500">going<?= $e->capacity ? ' / ' . (int) $e->capacity : '' ?></span></p>
-                    <?php if ($pct !== null): ?><div class="mt-1 h-1.5 rounded-full bg-cream-100"><div class="h-full rounded-full <?= $pct >= 90 ? 'bg-red-500' : 'bg-gold-500' ?>" style="width: <?= $pct ?>%"></div></div><?php endif ?>
+                    <?php if ($pct !== null): ?><div class="mt-1 h-1.5 rounded-full bg-cream-100"><div class="h-full rounded-full <?= $pct >= 90 ? 'bg-red-500' : 'bg-brand-500' ?>" style="width: <?= $pct ?>%"></div></div><?php endif ?>
                     <?php if ($e->maybe): ?><p class="mt-1 text-xs text-stone-400"><?= (int) $e->maybe ?> maybe</p><?php endif ?>
                 </div>
             </a>

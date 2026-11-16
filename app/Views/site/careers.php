@@ -10,7 +10,7 @@
     <?php if (! $rows): ?><?= empty_state('briefcase-off', 'No openings match', 'Try another search, or check back soon.') ?><?php endif ?>
     <div class="divide-y divide-sand overflow-hidden rounded-xl border border-sand bg-white">
         <?php foreach ($rows as $j): ?>
-            <a href="<?= site_url('careers/' . $j->id) ?>" class="group flex flex-wrap items-center gap-4 p-5 transition hover:bg-gold-50/50">
+            <a href="<?= site_url('careers/' . $j->id) ?>" class="group flex flex-wrap items-center gap-4 p-5 transition hover:bg-brand-50">
                 <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-brand-800 font-serif text-lg font-semibold text-gold-300"><?= esc(mb_strtoupper(mb_substr($j->company, 0, 1))) ?></span>
                 <div class="min-w-0 flex-1"><p class="font-semibold text-brand-900 group-hover:underline"><?= esc($j->title) ?></p><p class="text-sm text-[#566173]"><?= esc($j->company) ?> · <?= esc($j->location) ?></p></div>
                 <span class="badge-gray"><?= esc($types[$j->employment_type]) ?></span>

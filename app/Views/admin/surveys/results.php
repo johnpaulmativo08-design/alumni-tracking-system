@@ -8,7 +8,7 @@
 
 <div class="grid gap-4 sm:grid-cols-3">
     <div class="stat !border-brand-800 !bg-brand-800 text-white"><p class="stat-label !text-brand-200"><?= icon('users', 'text-gold-300') ?>Responses</p><p class="stat-value !text-white"><?= number_format($total) ?></p><p class="mt-1 text-xs text-brand-200">of <?= number_format($targeted) ?> targeted alumni</p></div>
-    <div class="stat"><p class="stat-label"><?= icon('percentage', 'text-gold-600') ?>Response rate</p><p class="stat-value"><?= $rate ?>%</p><div class="mt-2 h-2 overflow-hidden rounded-full bg-cream-100"><div class="h-full rounded-full bg-gold-500" style="width: <?= min(100, $rate) ?>%"></div></div></div>
+    <div class="stat"><p class="stat-label"><?= icon('percentage', 'text-gold-600') ?>Response rate</p><p class="stat-value"><?= $rate ?>%</p><div class="mt-2 h-2 overflow-hidden rounded-full bg-cream-100"><div class="h-full rounded-full bg-brand-500" style="width: <?= min(100, $rate) ?>%"></div></div></div>
     <div class="stat"><p class="stat-label"><?= icon('calendar', 'text-gold-600') ?>Window</p><p class="mt-2 font-medium text-brand-900"><?= $survey->opens_at ? esc(date('M j, Y', strtotime($survey->opens_at))) : '—' ?> – <?= $survey->closes_at ? esc(date('M j, Y', strtotime($survey->closes_at))) : 'open' ?></p><p class="mt-1"><?= status_badge($survey->status) ?></p></div>
 </div>
 
@@ -24,7 +24,7 @@
                         <?php foreach ($q->options as $o): $pct = round($o->n / $sum * 100); ?>
                             <li>
                                 <div class="flex justify-between gap-3 text-sm"><span class="<?= $o->n === $top && $top > 0 ? 'font-medium text-brand-900' : 'text-stone-600' ?>"><?= esc($o->label) ?></span><span class="shrink-0 text-stone-500"><?= number_format($o->n) ?> · <?= $pct ?>%</span></div>
-                                <div class="mt-1 h-2 overflow-hidden rounded-full bg-cream-100"><div class="h-full rounded-full <?= $o->n === $top && $top > 0 ? 'bg-gold-500' : 'bg-brand-700' ?>" style="width: <?= $pct ?>%"></div></div>
+                                <div class="mt-1 h-2 overflow-hidden rounded-full bg-cream-100"><div class="h-full rounded-full <?= $o->n === $top && $top > 0 ? 'bg-brand-500' : 'bg-brand-700' ?>" style="width: <?= $pct ?>%"></div></div>
                             </li>
                         <?php endforeach ?>
                     </ul>

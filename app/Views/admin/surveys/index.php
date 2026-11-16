@@ -33,7 +33,7 @@
                 </div>
                 <div class="mt-5">
                     <div class="flex items-baseline justify-between text-sm"><span class="text-stone-500">Responses</span><span><span class="font-serif text-xl font-semibold text-brand-900"><?= number_format($s->responses) ?></span> <span class="text-stone-500">of <?= number_format($s->targeted) ?> · <?= $rate ?>%</span></span></div>
-                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-cream-100"><div class="h-full rounded-full <?= $rate >= 60 ? 'bg-emerald-600' : 'bg-gold-500' ?>" style="width: <?= $rate ?>%"></div></div>
+                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-cream-100"><div class="h-full rounded-full <?= $rate >= 60 ? 'bg-emerald-600' : 'bg-brand-500' ?>" style="width: <?= $rate ?>%"></div></div>
                 </div>
                 <div class="mt-5 flex gap-2">
                     <a href="<?= site_url("admin/surveys/{$s->id}/results") ?>" class="btn-primary btn-sm"><?= icon('chart-pie') ?>Results</a>

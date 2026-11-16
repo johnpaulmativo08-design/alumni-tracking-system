@@ -14,14 +14,14 @@
         <ul class="overflow-hidden rounded-xl border border-sand bg-white">
             <?php foreach ($items as $n): ?>
                 <li class="border-b border-cream-100 last:border-0">
-                    <a href="<?= site_url('alumni/notifications/' . $n->id) ?>" class="flex items-start gap-4 px-5 py-4 transition hover:bg-gold-50/60 <?= $n->read_at ? '' : 'bg-brand-50/50' ?>">
+                    <a href="<?= site_url('alumni/notifications/' . $n->id) ?>" class="flex items-start gap-4 px-5 py-4 transition hover:bg-brand-50 <?= $n->read_at ? '' : 'bg-brand-50/50' ?>">
                         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full <?= $n->read_at ? 'bg-cream-100 text-[#6b7585]' : 'bg-brand-800 text-gold-300' ?>"><?= icon($iconFor[$n->type] ?? 'bell', 'text-lg') ?></span>
                         <span class="min-w-0 flex-1">
                             <span class="block <?= $n->read_at ? 'text-[#3a4455]' : 'font-semibold text-brand-900' ?>"><?= esc($n->title) ?></span>
                             <?php if ($n->body): ?><span class="mt-0.5 block text-sm text-[#566173]"><?= esc($n->body) ?></span><?php endif ?>
                             <span class="mt-1 block text-xs text-[#6b7585]"><?= esc(time_ago($n->created_at)) ?></span>
                         </span>
-                        <?php if (! $n->read_at): ?><span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-gold-500" aria-label="Unread"></span><?php endif ?>
+                        <?php if (! $n->read_at): ?><span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500" aria-label="Unread"></span><?php endif ?>
                     </a>
                 </li>
             <?php endforeach ?>

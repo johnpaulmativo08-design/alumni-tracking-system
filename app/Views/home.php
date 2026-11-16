@@ -30,7 +30,7 @@
             [$facts['rate'] !== null ? $facts['rate'] . '%' : '—', 'of alumni in the workforce are employed', 'briefcase'],
         ] as $i => [$n, $l, $ic]): ?>
             <div class="flex items-center gap-4 p-6 <?= $i ? 'border-t border-cream-100 sm:border-t-0 sm:border-l' : '' ?>">
-                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold-50 text-gold-600"><?= icon($ic, 'text-2xl') ?></span>
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-50 text-gold-600"><?= icon($ic, 'text-2xl') ?></span>
                 <div><p class="font-serif text-3xl leading-none font-semibold text-brand-900"><?= esc($n) ?></p><p class="mt-1 text-sm text-[#566173]"><?= esc($l) ?></p></div>
             </div>
         <?php endforeach ?>

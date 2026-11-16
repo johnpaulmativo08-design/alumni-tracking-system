@@ -25,7 +25,7 @@ $steps = ['pending', 'processing', 'ready', 'released'];
                     <?php if ($r->status !== 'declined'): ?>
                         <ol class="mt-4 grid grid-cols-4 gap-2" aria-label="Progress">
                             <?php foreach ($steps as $i => $s): ?>
-                                <li class="text-center"><span class="block h-1.5 rounded-full <?= $idx !== false && $i <= $idx ? 'bg-gold-500' : 'bg-cream-100' ?>"></span><span class="mt-1.5 block text-[11px] <?= $idx !== false && $i <= $idx ? 'font-semibold text-brand-900' : 'text-[#6b7585]' ?>"><?= esc($status[$s]) ?></span></li>
+                                <li class="text-center"><span class="block h-1.5 rounded-full <?= $idx !== false && $i <= $idx ? 'bg-brand-500' : 'bg-cream-100' ?>"></span><span class="mt-1.5 block text-[11px] <?= $idx !== false && $i <= $idx ? 'font-semibold text-brand-900' : 'text-[#6b7585]' ?>"><?= esc($status[$s]) ?></span></li>
                             <?php endforeach ?>
                         </ol>
                     <?php endif ?>

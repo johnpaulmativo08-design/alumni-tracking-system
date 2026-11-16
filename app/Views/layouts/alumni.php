@@ -44,7 +44,7 @@ if (str_starts_with($path, '/alumni/notifications')) {
 $guide  = page_guide();
 $name   = $me ? $me->first_name . ' ' . $me->last_name : (string) $user->email;
 $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-sm', $me->photo_path ? site_url('media/photo/' . $me->id) : null)
-              : '<span class="grid h-9 w-9 place-items-center rounded-full bg-gold-100 text-gold-800">' . icon('user') . '</span>';
+              : '<span class="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-gold-800">' . icon('user') . '</span>';
 ?>
 <!doctype html>
 <html lang="en">

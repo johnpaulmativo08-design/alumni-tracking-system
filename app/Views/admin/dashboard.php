@@ -38,9 +38,9 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
             <ol class="overflow-hidden rounded-xl border border-sand bg-white">
                 <?php foreach ($now as $i => [$ic, $label, $n, $unit, $url, $cta]): ?>
                     <li class="border-b border-cream-100 last:border-0">
-                        <a href="<?= site_url($url) ?>" class="group relative flex items-center gap-4 py-4 pr-4 pl-5 transition hover:bg-gold-50/60">
+                        <a href="<?= site_url($url) ?>" class="group relative flex items-center gap-4 py-4 pr-4 pl-5 transition hover:bg-brand-50">
                             <span class="absolute inset-y-0 left-0 w-1 <?= $i === 0 ? 'bg-[#9b2c2c]' : 'bg-gold-400' ?>"></span>
-                            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg <?= $i === 0 ? 'bg-[#f8e7e5] text-[#9b2c2c]' : 'bg-gold-50 text-gold-700' ?>"><?= icon($ic, 'text-xl') ?></span>
+                            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg <?= $i === 0 ? 'bg-[#f8e7e5] text-[#9b2c2c]' : 'bg-brand-50 text-gold-700' ?>"><?= icon($ic, 'text-xl') ?></span>
                             <span class="min-w-0 flex-1"><span class="block font-semibold text-brand-900"><?= esc($label) ?></span><span class="text-sm text-[#566173]"><?= number_format($n) ?> <?= esc($unit) ?></span></span>
                             <span class="font-serif text-2xl font-semibold text-brand-900"><?= $n > 999 ? '999+' : number_format($n) ?></span>
                             <span class="btn-primary btn-sm"><?= esc($cta) ?><?= icon('arrow-right', 'transition group-hover:translate-x-0.5') ?></span>

@@ -14,7 +14,7 @@
             <?php if ($profile->photo_path): ?>
                 <img src="<?= site_url('media/photo/' . $profile->id) ?>" alt="" class="h-20 w-20 rounded-full object-cover">
             <?php else: ?>
-                <div class="grid h-20 w-20 place-items-center rounded-full bg-gold-100 text-2xl font-semibold text-gold-800"><?= esc(mb_substr($profile->first_name, 0, 1) . mb_substr($profile->last_name, 0, 1)) ?></div>
+                <div class="grid h-20 w-20 place-items-center rounded-full bg-brand-700 text-2xl font-semibold text-white"><?= esc(mb_substr($profile->first_name, 0, 1) . mb_substr($profile->last_name, 0, 1)) ?></div>
             <?php endif ?>
             <div>
                 <p class="font-semibold"><?= esc("{$profile->first_name} {$profile->middle_name} {$profile->last_name}") ?></p>

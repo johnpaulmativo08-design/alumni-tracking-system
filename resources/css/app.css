@@ -96,7 +96,7 @@
 @utility badge-amber { @apply badge bg-[#fbf1dc] text-[#7a5413] ring-1 ring-[#efd9a8]; }
 @utility badge-red { @apply badge bg-[#f8e7e5] text-[#8a2a24] ring-1 ring-[#efc9c4]; }
 @utility badge-navy { @apply badge bg-brand-50 text-brand-700 ring-1 ring-brand-100; }
-@utility badge-gold { @apply badge bg-gold-50 text-gold-700 ring-1 ring-gold-200; }
+@utility badge-gold { @apply badge bg-brand-50 text-gold-700 ring-1 ring-gold-200; }
 @utility badge-gray { @apply badge bg-[#e9edf2] text-[#4d5869] ring-1 ring-[#e2ddd3]; }
 
 /* ---------- Forms ---------- */
@@ -111,7 +111,7 @@
   & thead { @apply bg-brand-800 text-[11px] tracking-[0.08em] text-brand-100 uppercase; }
   & th { @apply px-4 py-3 font-semibold; }
   & td { @apply px-4 py-3; }
-  & tbody tr { @apply border-b border-cream-100 transition-colors hover:bg-gold-50/60; }
+  & tbody tr { @apply border-b border-cream-100 transition-colors hover:bg-brand-50; }
   & tbody tr:last-child { border-bottom-width: 0; }
 }
 
