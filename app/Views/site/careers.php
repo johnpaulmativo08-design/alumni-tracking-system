@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/public') ?>
 <?= $this->section('content') ?>
 <?php $types = \App\Controllers\Alumni\Jobs::TYPES; ?>
-<?= view('partials/page_hero', ['img' => 'library', 'eyebrow' => 'Career opportunities', 'heading' => 'Opportunities from the Northbridge network', 'text' => 'Openings shared by alumni and partner employers, reviewed by the Alumni Office.']) ?>
+<?= view('partials/page_hero', ['img' => 'careers', 'eyebrow' => 'Career opportunities', 'heading' => 'Opportunities from the Northbridge network', 'text' => 'Openings shared by alumni and partner employers, reviewed by the Alumni Office.']) ?>
 <section class="mx-auto max-w-6xl px-4 py-14">
     <form method="get" class="mb-8 flex gap-2">
         <div class="relative flex-1"><?= icon('search', 'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#8a8378]') ?><input type="search" name="q" value="<?= esc($q, 'attr') ?>" placeholder="Job title, company or city" class="input !pl-10" aria-label="Search jobs"></div>

@@ -209,6 +209,6 @@ if (! function_exists('story_img')) {
             return base_url('uploads/stories/' . basename($path));
         }
 
-        return campus_img(['graduation', 'hall', 'reunion', 'library'][$seed % 4]);
+        return campus_img(['graduation', 'hall', 'reunion', 'library', 'careers', 'interview'][$seed % 6]);
     }
 }

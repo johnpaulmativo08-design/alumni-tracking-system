@@ -1,6 +1,6 @@
 <?= $this->extend('layouts/public') ?>
 <?= $this->section('content') ?>
-<?= view('partials/page_hero', ['img' => 'hall', 'eyebrow' => 'Contact and support', 'heading' => 'We are here to help', 'text' => 'Questions about your account, records, events or partnerships — the Office of Alumni Affairs replies within 2 working days.']) ?>
+<?= view('partials/page_hero', ['img' => 'registrar', 'eyebrow' => 'Contact and support', 'heading' => 'We are here to help', 'text' => 'Questions about your account, records, events or partnerships — the Office of Alumni Affairs replies within 2 working days.']) ?>
 <section class="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1fr_22rem]">
     <form method="post" action="<?= site_url('contact') ?>" class="card-pad space-y-4">
         <?= csrf_field() ?>
