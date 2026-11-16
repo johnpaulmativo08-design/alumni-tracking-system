@@ -13,7 +13,7 @@
     .kpis td { border: 1px solid #e3e6ee; text-align: center; padding: 8px; }
     .kpis b { display: block; font-family: "DejaVu Serif", serif; font-size: 16px; color: #102440; }
     h2 { font-family: "DejaVu Serif", serif; color: #102440; font-size: 12px; margin: 14px 0 4px; }
-    .note { color: #78716c; font-size: 8px; margin-top: 8px; }
+    .note { color: #64748b; font-size: 8px; margin-top: 8px; }
     .bar { background: #b8903c; height: 6px; }
     .foot { position: fixed; bottom: -14px; left: 0; right: 0; font-size: 7.5px; color: #a8a29e; text-align: center; }
 </style>

@@ -19,11 +19,11 @@ $open   = (int) (($counts['pending'] ?? 0) + ($counts['processing'] ?? 0) + ($co
             <tbody>
                 <?php foreach ($rows as $r): ?>
                     <tr class="align-top">
-                        <td><a href="<?= site_url('admin/alumni/' . $r->alumni_id) ?>" class="font-medium hover:underline"><?= esc("{$r->last_name}, {$r->first_name}") ?></a><span class="block text-xs text-[#8a8378]"><?= esc($r->student_no) ?> · <?= esc($r->program) ?> <?= esc($r->batch_year) ?></span></td>
+                        <td><a href="<?= site_url('admin/alumni/' . $r->alumni_id) ?>" class="font-medium hover:underline"><?= esc("{$r->last_name}, {$r->first_name}") ?></a><span class="block text-xs text-[#6b7585]"><?= esc($r->student_no) ?> · <?= esc($r->program) ?> <?= esc($r->batch_year) ?></span></td>
                         <td><?= esc($types[$r->document_type][0]) ?></td>
-                        <td class="text-sm"><?= (int) $r->copies ?>× · <?= esc(\App\Controllers\Alumni\Documents::DELIVERY[$r->delivery]) ?><span class="block text-xs text-[#8a8378]"><?= esc($r->purpose) ?></span></td>
+                        <td class="text-sm"><?= (int) $r->copies ?>× · <?= esc(\App\Controllers\Alumni\Documents::DELIVERY[$r->delivery]) ?><span class="block text-xs text-[#6b7585]"><?= esc($r->purpose) ?></span></td>
                         <td><span class="badge-navy"><?= esc($labels[$r->status]) ?></span></td>
-                        <td class="text-[#6b6458]"><?= esc(time_ago($r->created_at)) ?></td>
+                        <td class="text-[#566173]"><?= esc(time_ago($r->created_at)) ?></td>
                         <td>
                             <?php if (isset($next[$r->status])): ?>
                                 <form method="post" action="<?= site_url("admin/documents/{$r->id}/status") ?>" class="flex flex-wrap items-center gap-1.5">
@@ -32,7 +32,7 @@ $open   = (int) (($counts['pending'] ?? 0) + ($counts['processing'] ?? 0) + ($co
                                     <button name="status" value="<?= $next[$r->status] ?>" class="btn-primary btn-sm">Mark <?= esc(strtolower($labels[$next[$r->status]])) ?></button>
                                     <?php if ($r->status === 'pending'): ?><button name="status" value="declined" class="btn-ghost btn-sm !text-[#8a2a24]">Decline</button><?php endif ?>
                                 </form>
-                            <?php else: ?><span class="text-xs text-[#8a8378]"><?= esc($r->staff_note ?? '—') ?></span><?php endif ?>
+                            <?php else: ?><span class="text-xs text-[#6b7585]"><?= esc($r->staff_note ?? '—') ?></span><?php endif ?>
                         </td>
                     </tr>
                 <?php endforeach ?>

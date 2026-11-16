@@ -13,7 +13,7 @@
                 <div class="widget-body">
                     <p class="text-xs font-semibold tracking-wide text-gold-700 uppercase"><?= esc($s->program ?? 'Alumni') ?><?= $s->batch_year ? ' · ' . esc($s->batch_year) : '' ?></p>
                     <p class="mt-1 font-serif text-lg leading-snug font-semibold text-brand-900"><?= esc($s->title) ?></p>
-                    <p class="mt-1 line-clamp-2 text-sm text-[#5f594e]"><?= esc($s->excerpt) ?></p>
+                    <p class="mt-1 line-clamp-2 text-sm text-[#4d5869]"><?= esc($s->excerpt) ?></p>
                 </div>
                 <div class="widget-foot">
                     <a href="<?= site_url("admin/stories/{$s->id}/edit") ?>" class="btn-primary btn-sm"><?= icon('pencil') ?>Edit</a>

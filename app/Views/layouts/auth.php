@@ -28,7 +28,7 @@
             <div class="enter mx-auto w-full max-w-md">
                 <?= $this->renderSection('main') ?>
             </div>
-            <p class="mt-10 text-center text-xs text-[#8a8378]"><a href="<?= site_url('/') ?>" class="hover:text-brand-800">← Back to the alumni website</a></p>
+            <p class="mt-10 text-center text-xs text-[#6b7585]"><a href="<?= site_url('/') ?>" class="hover:text-brand-800">← Back to the alumni website</a></p>
         </main>
     </div>
 </body>

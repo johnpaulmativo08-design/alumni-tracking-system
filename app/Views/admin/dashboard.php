@@ -33,7 +33,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
 <?php if ($todos): ?>
 <section class="mt-8 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
     <div>
-        <div class="mb-3 flex items-end justify-between"><div><p class="eyebrow">Start here</p><h2 class="section-title mt-1"><?= $now ? 'Needs action now' : 'You\'re all caught up' ?></h2></div><?php if ($now): ?><span class="text-sm text-[#6b6458]"><?= count($now) ?> task<?= count($now) > 1 ? 's' : '' ?> waiting on you</span><?php endif ?></div>
+        <div class="mb-3 flex items-end justify-between"><div><p class="eyebrow">Start here</p><h2 class="section-title mt-1"><?= $now ? 'Needs action now' : 'You\'re all caught up' ?></h2></div><?php if ($now): ?><span class="text-sm text-[#566173]"><?= count($now) ?> task<?= count($now) > 1 ? 's' : '' ?> waiting on you</span><?php endif ?></div>
         <?php if ($now): ?>
             <ol class="overflow-hidden rounded-xl border border-sand bg-white">
                 <?php foreach ($now as $i => [$ic, $label, $n, $unit, $url, $cta]): ?>
@@ -41,7 +41,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
                         <a href="<?= site_url($url) ?>" class="group relative flex items-center gap-4 py-4 pr-4 pl-5 transition hover:bg-gold-50/60">
                             <span class="absolute inset-y-0 left-0 w-1 <?= $i === 0 ? 'bg-[#9b2c2c]' : 'bg-gold-400' ?>"></span>
                             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg <?= $i === 0 ? 'bg-[#f8e7e5] text-[#9b2c2c]' : 'bg-gold-50 text-gold-700' ?>"><?= icon($ic, 'text-xl') ?></span>
-                            <span class="min-w-0 flex-1"><span class="block font-semibold text-brand-900"><?= esc($label) ?></span><span class="text-sm text-[#6b6458]"><?= number_format($n) ?> <?= esc($unit) ?></span></span>
+                            <span class="min-w-0 flex-1"><span class="block font-semibold text-brand-900"><?= esc($label) ?></span><span class="text-sm text-[#566173]"><?= number_format($n) ?> <?= esc($unit) ?></span></span>
                             <span class="font-serif text-2xl font-semibold text-brand-900"><?= $n > 999 ? '999+' : number_format($n) ?></span>
                             <span class="btn-primary btn-sm"><?= esc($cta) ?><?= icon('arrow-right', 'transition group-hover:translate-x-0.5') ?></span>
                         </a>
@@ -58,7 +58,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
             <?php foreach ($radar as [$ic, $label, $n, $unit, $url]): ?>
                 <li><a href="<?= site_url($url) ?>" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition hover:bg-white">
                     <?= icon($n ? $ic : 'circle-check', 'text-lg ' . ($n ? 'text-brand-600' : 'text-[#2f6b4f]')) ?>
-                    <span class="flex-1 text-[#2f2a22]"><?= esc($label) ?></span>
+                    <span class="flex-1 text-[#1e2735]"><?= esc($label) ?></span>
                     <span class="<?= $n ? 'badge-navy' : 'badge-gray' ?>"><?= $n ? number_format($n) . ' ' . esc($unit) : 'None' ?></span>
                 </a></li>
             <?php endforeach ?>
@@ -77,9 +77,9 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
         </div>
         <?php foreach ([$s0, $s1, $s3] as [$ic, $label, $value, $hint]): ?>
             <div class="border-t border-cream-100 p-6 lg:border-t-0 lg:border-l">
-                <p class="text-xs font-semibold tracking-[0.12em] text-[#8a8378] uppercase"><?= esc($label) ?></p>
+                <p class="text-xs font-semibold tracking-[0.12em] text-[#6b7585] uppercase"><?= esc($label) ?></p>
                 <p class="mt-2 font-serif text-4xl font-semibold text-brand-900"><?= esc($value) ?></p>
-                <p class="mt-1 text-sm text-[#6b6458]"><?= esc($hint) ?></p>
+                <p class="mt-1 text-sm text-[#566173]"><?= esc($hint) ?></p>
             </div>
         <?php endforeach ?>
     </div>
@@ -88,7 +88,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
 <!-- Charts -->
 <div class="mt-8 grid gap-6 xl:grid-cols-3">
     <section class="widget xl:col-span-2">
-        <div class="widget-head"><div><h2 class="widget-title">Employment rate by program</h2><p class="text-xs text-[#8a8378]">Verified alumni · current status · top three highlighted in gold</p></div></div>
+        <div class="widget-head"><div><h2 class="widget-title">Employment rate by program</h2><p class="text-xs text-[#6b7585]">Verified alumni · current status · top three highlighted in gold</p></div></div>
         <div class="widget-body"><div class="chart-box h-72"><canvas id="chart-programs" aria-label="Employment rate by program" role="img"></canvas></div></div>
         <?php if ($user->can('reports.view')): ?><div class="widget-foot"><a href="<?= site_url('admin/reports/employment') ?>" class="btn-secondary btn-sm">Full employment report</a></div><?php endif ?>
     </section>
@@ -96,7 +96,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
         <div class="widget-head"><h2 class="widget-title">Current status of alumni</h2></div>
         <div class="widget-body">
             <div class="chart-box relative mx-auto h-52 max-w-[14rem]"><canvas id="chart-status" aria-label="Current status of verified alumni" role="img"></canvas>
-                <div class="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><p class="font-serif text-2xl font-semibold text-brand-900"><?= number_format(array_sum($statusMix)) ?></p><p class="text-xs text-[#8a8378]">alumni</p></div></div></div>
+                <div class="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><p class="font-serif text-2xl font-semibold text-brand-900"><?= number_format(array_sum($statusMix)) ?></p><p class="text-xs text-[#6b7585]">alumni</p></div></div></div>
             <ul id="status-legend" class="mt-4 space-y-1.5 text-sm"></ul>
         </div>
     </section>
@@ -104,7 +104,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
 
 <div class="mt-6 grid gap-6 xl:grid-cols-3">
     <section class="widget xl:col-span-2">
-        <div class="widget-head"><div><h2 class="widget-title">New registrations</h2><p class="text-xs text-[#8a8378]">Alumni sign-ups per month, last 12 months</p></div></div>
+        <div class="widget-head"><div><h2 class="widget-title">New registrations</h2><p class="text-xs text-[#6b7585]">Alumni sign-ups per month, last 12 months</p></div></div>
         <div class="widget-body"><div class="chart-box h-56"><canvas id="chart-signups" aria-label="Sign-ups per month" role="img"></canvas></div></div>
     </section>
     <section class="widget">
@@ -115,20 +115,20 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
                     <?php foreach ($recentPending as $p): ?>
                         <li><a href="<?= site_url('admin/alumni/' . $p->id) ?>" class="group flex items-center gap-3 py-2.5">
                             <?= initials_avatar($p->first_name, $p->last_name, 'h-9 w-9 text-xs') ?>
-                            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium group-hover:underline"><?= esc("{$p->first_name} {$p->last_name}") ?></span><span class="block text-xs text-[#8a8378]"><?= esc($p->code) ?> · <?= esc(time_ago($p->created_at)) ?></span></span>
+                            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium group-hover:underline"><?= esc("{$p->first_name} {$p->last_name}") ?></span><span class="block text-xs text-[#6b7585]"><?= esc($p->code) ?> · <?= esc(time_ago($p->created_at)) ?></span></span>
                             <span class="btn-secondary btn-sm">Review</span>
                         </a></li>
                     <?php endforeach ?>
                 </ul>
             <?php else: ?>
-                <p class="py-4 text-sm text-[#6b6458]">No registrations waiting.</p>
+                <p class="py-4 text-sm text-[#566173]">No registrations waiting.</p>
             <?php endif ?>
         </div>
         <?php if ($upcoming): ?>
             <div class="widget-foot !block">
-                <p class="mb-2 text-xs font-semibold tracking-wide text-[#8a8378] uppercase">Upcoming events</p>
+                <p class="mb-2 text-xs font-semibold tracking-wide text-[#6b7585] uppercase">Upcoming events</p>
                 <?php foreach ($upcoming as $ev): ?>
-                    <a href="<?= site_url('admin/events/' . $ev->id) ?>" class="flex items-center gap-2 py-1 text-sm hover:underline"><?= icon('calendar-event', 'text-gold-600') ?><span class="w-14 shrink-0 text-[#8a8378]"><?= date('M j', strtotime($ev->starts_at)) ?></span><span class="truncate"><?= esc($ev->title) ?></span></a>
+                    <a href="<?= site_url('admin/events/' . $ev->id) ?>" class="flex items-center gap-2 py-1 text-sm hover:underline"><?= icon('calendar-event', 'text-gold-600') ?><span class="w-14 shrink-0 text-[#6b7585]"><?= date('M j', strtotime($ev->starts_at)) ?></span><span class="truncate"><?= esc($ev->title) ?></span></a>
                 <?php endforeach ?>
             </div>
         <?php endif ?>
@@ -140,10 +140,10 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 (() => {
-    const navy = '#102440', navy2 = '#4f71a0', gold = '#b8903c', grid = '#efe9de';
+    const navy = '#102440', navy2 = '#4f71a0', gold = '#b8903c', grid = '#e8ecf2';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-    Chart.defaults.color = '#6b6458';
+    Chart.defaults.color = '#566173';
     Chart.defaults.animation = reduce ? false : { duration: 900, easing: 'easeOutQuart' };
     Object.assign(Chart.defaults.plugins.tooltip, { backgroundColor: '#0b1a30', titleFont: { family: 'Source Serif 4', size: 14, weight: '600' }, bodyFont: { size: 12 }, padding: 12, cornerRadius: 8, displayColors: false, caretSize: 6 });
     const ready = (id) => document.getElementById(id).closest('.chart-box').classList.add('is-ready');
@@ -154,7 +154,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
         type: 'bar',
         data: { labels: programs.map(p => p.code), datasets: [{ data: programs.map(p => p.rate), backgroundColor: programs.map((p, i) => i < 3 ? gold : navy), hoverBackgroundColor: programs.map((p, i) => i < 3 ? '#cba453' : navy2), borderRadius: 5, maxBarThickness: 30 }] },
         options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: (c) => c[0].label, label: (c) => `${c.raw}% employed · ${programs[c.dataIndex].n} alumni` } } },
-            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', stepSize: 25 }, grid: { color: grid }, border: { display: false } }, x: { grid: { display: false }, border: { color: '#e2d9c8' } } } },
+            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', stepSize: 25 }, grid: { color: grid }, border: { display: false } }, x: { grid: { display: false }, border: { color: '#d6dce5' } } } },
     });
     ready('chart-programs');
 
@@ -163,7 +163,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
         type: 'line',
         data: { labels: Object.keys(months).map(m => new Date(m + '-01').toLocaleString('en', { month: 'short', year: '2-digit' })), datasets: [{ data: Object.values(months), borderColor: navy, borderWidth: 2.5, backgroundColor: 'rgba(184,144,60,.14)', fill: true, tension: .35, pointBackgroundColor: '#fff', pointBorderColor: gold, pointBorderWidth: 2, pointRadius: 3.5, pointHoverRadius: 6 }] },
         options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.raw} new registration${c.raw === 1 ? '' : 's'}` } } },
-            scales: { y: { beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { precision: 0 } }, x: { grid: { display: false }, border: { color: '#e2d9c8' } } } },
+            scales: { y: { beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { precision: 0 } }, x: { grid: { display: false }, border: { color: '#d6dce5' } } } },
     });
     ready('chart-signups');
 
@@ -179,7 +179,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
     });
     ready('chart-status');
     document.getElementById('status-legend').innerHTML = keys.map(k =>
-        `<li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-sm" style="background:${colors[k]}"></span><span class="flex-1 text-[#4a4438]">${labels[k]}</span><span class="font-semibold text-[#102440]">${Math.round(mix[k] / total * 100)}%</span><span class="w-12 text-right text-xs text-[#8a8378]">${mix[k]}</span></li>`).join('');
+        `<li class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-sm" style="background:${colors[k]}"></span><span class="flex-1 text-[#3a4455]">${labels[k]}</span><span class="font-semibold text-[#102440]">${Math.round(mix[k] / total * 100)}%</span><span class="w-12 text-right text-xs text-[#6b7585]">${mix[k]}</span></li>`).join('');
 })();
 </script>
 <?= $this->endSection() ?>

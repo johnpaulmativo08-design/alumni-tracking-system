@@ -74,15 +74,15 @@ $menus = [
 <section class="mt-6 rounded-xl border border-sand bg-white p-5 sm:p-6" aria-labelledby="steps-title">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div><p class="eyebrow">Getting started</p><h2 id="steps-title" class="section-title mt-1">Your next steps</h2></div>
-        <div class="flex items-center gap-3 text-sm text-[#6b6458]"><span><?= $done ?> of <?= count($checks) ?> done</span><span class="h-2 w-32 overflow-hidden rounded-full bg-cream-100"><span class="block h-full rounded-full bg-gold-500" style="width: <?= round($done / count($checks) * 100) ?>%"></span></span></div>
+        <div class="flex items-center gap-3 text-sm text-[#566173]"><span><?= $done ?> of <?= count($checks) ?> done</span><span class="h-2 w-32 overflow-hidden rounded-full bg-cream-100"><span class="block h-full rounded-full bg-gold-500" style="width: <?= round($done / count($checks) * 100) ?>%"></span></span></div>
     </div>
     <ol class="mt-4 grid gap-2 md:grid-cols-5">
         <?php foreach ($checks as $i => [$label, $ok, $url, $why, $cta]): ?>
             <?php $isNext = $i === $next; $locked = $i === 2 && ! $verified; ?>
             <li class="flex flex-col rounded-lg border p-3 <?= $isNext ? 'border-gold-300 bg-gold-50' : ($ok ? 'border-transparent bg-cream/70' : 'border-sand') ?>">
-                <span class="grid h-7 w-7 place-items-center rounded-full text-xs font-bold <?= $ok ? 'bg-[#2f6b4f] text-white' : ($isNext ? 'bg-gold-500 text-white' : 'bg-cream-100 text-[#8a8378]') ?>"><?= $ok ? icon('check') : ($locked ? icon('lock') : $i + 1) ?></span>
-                <p class="mt-2 text-sm font-semibold <?= $ok ? 'text-[#8a8378] line-through' : 'text-brand-900' ?>"><?= esc($label) ?></p>
-                <?php if (! $ok): ?><p class="mt-1 flex-1 text-xs text-[#6b6458]"><?= esc($why) ?></p><?php endif ?>
+                <span class="grid h-7 w-7 place-items-center rounded-full text-xs font-bold <?= $ok ? 'bg-[#2f6b4f] text-white' : ($isNext ? 'bg-gold-500 text-white' : 'bg-cream-100 text-[#6b7585]') ?>"><?= $ok ? icon('check') : ($locked ? icon('lock') : $i + 1) ?></span>
+                <p class="mt-2 text-sm font-semibold <?= $ok ? 'text-[#6b7585] line-through' : 'text-brand-900' ?>"><?= esc($label) ?></p>
+                <?php if (! $ok): ?><p class="mt-1 flex-1 text-xs text-[#566173]"><?= esc($why) ?></p><?php endif ?>
                 <?php if (! $ok && ! $locked): ?><a href="<?= site_url($url) ?>" class="go mt-2 !text-xs"><?= esc($cta) ?> <?= icon('arrow-right') ?></a><?php endif ?>
             </li>
         <?php endforeach ?>
@@ -97,12 +97,12 @@ $menus = [
         <div class="widget-head"><h3 class="widget-title">Career status</h3><?= icon('briefcase-2', 'text-xl text-gold-600') ?></div>
         <div class="widget-body">
             <?php if ($job): ?>
-                <p class="text-xs font-semibold tracking-wide text-[#8a8378] uppercase"><?= esc(ui_label('employmentStatus', $job->employment_status)) ?></p>
+                <p class="text-xs font-semibold tracking-wide text-[#6b7585] uppercase"><?= esc(ui_label('employmentStatus', $job->employment_status)) ?></p>
                 <p class="mt-1 font-serif text-xl font-semibold text-brand-900"><?= esc($job->position ?: ui_label('employmentStatus', $job->employment_status)) ?></p>
-                <?php if ($job->employer_name): ?><p class="text-[#4a4438]"><?= esc($job->employer_name) ?></p><?php endif ?>
-                <p class="mt-2 text-sm text-[#8a8378]">Since <?= esc(date('F Y', strtotime($job->start_date))) ?><?= $job->location_type === 'abroad' ? ' · ' . esc($job->country) : '' ?></p>
+                <?php if ($job->employer_name): ?><p class="text-[#3a4455]"><?= esc($job->employer_name) ?></p><?php endif ?>
+                <p class="mt-2 text-sm text-[#6b7585]">Since <?= esc(date('F Y', strtotime($job->start_date))) ?><?= $job->location_type === 'abroad' ? ' · ' . esc($job->country) : '' ?></p>
             <?php else: ?>
-                <p class="text-[#5f594e]">You haven't told us what you're doing now. It takes a minute and helps the tracer study.</p>
+                <p class="text-[#4d5869]">You haven't told us what you're doing now. It takes a minute and helps the tracer study.</p>
             <?php endif ?>
         </div>
         <div class="widget-foot"><a href="<?= site_url($job ? 'alumni/career/jobs/' . $job->id . '/edit' : 'alumni/career/jobs/new') ?>" class="btn-primary btn-sm"><?= $job ? 'Update status' : 'Add status' ?></a><a href="<?= site_url('alumni/career') ?>" class="btn-secondary btn-sm">Career history</a></div>
@@ -114,11 +114,11 @@ $menus = [
             <?php if ($openSurveys): $s = $openSurveys[0]; ?>
                 <span class="badge-gold"><?= icon('clock') ?><?= $s->closes_at ? 'Closes ' . esc(date('M j', strtotime($s->closes_at))) : 'Open now' ?></span>
                 <p class="mt-2 font-serif text-xl font-semibold text-brand-900"><?= esc($s->title) ?></p>
-                <p class="mt-1 text-sm text-[#5f594e]">About five minutes. Your answers shape curriculum reviews and CHED accreditation.</p>
+                <p class="mt-1 text-sm text-[#4d5869]">About five minutes. Your answers shape curriculum reviews and CHED accreditation.</p>
             <?php elseif (! $verified): ?>
-                <p class="text-[#5f594e]">Tracer surveys open once your account is verified.</p>
+                <p class="text-[#4d5869]">Tracer surveys open once your account is verified.</p>
             <?php else: ?>
-                <p class="font-serif text-xl font-semibold text-brand-900">You're all caught up.</p><p class="mt-1 text-sm text-[#5f594e]">Thank you for answering — new surveys will appear here.</p>
+                <p class="font-serif text-xl font-semibold text-brand-900">You're all caught up.</p><p class="mt-1 text-sm text-[#4d5869]">Thank you for answering — new surveys will appear here.</p>
             <?php endif ?>
         </div>
         <div class="widget-foot"><?php if ($openSurveys): ?><a href="<?= site_url('alumni/surveys/' . $openSurveys[0]->id) ?>" class="btn-gold btn-sm">Answer now</a><?php endif ?><a href="<?= site_url('alumni/surveys') ?>" class="btn-secondary btn-sm">All surveys</a></div>
@@ -130,10 +130,10 @@ $menus = [
             <?php foreach ($events as $ev): ?>
                 <a href="<?= site_url('alumni/events/' . $ev->id) ?>" class="group flex items-center gap-3">
                     <?= view('partials/date_tile', ['date' => $ev->starts_at]) ?>
-                    <span class="min-w-0"><span class="block truncate text-sm font-semibold text-brand-900 group-hover:underline"><?= esc($ev->title) ?></span><span class="block truncate text-xs text-[#8a8378]"><?= esc($ev->venue) ?></span></span>
+                    <span class="min-w-0"><span class="block truncate text-sm font-semibold text-brand-900 group-hover:underline"><?= esc($ev->title) ?></span><span class="block truncate text-xs text-[#6b7585]"><?= esc($ev->venue) ?></span></span>
                 </a>
             <?php endforeach ?>
-            <?php if (! $events): ?><p class="text-[#5f594e]">New events will be announced soon.</p><?php endif ?>
+            <?php if (! $events): ?><p class="text-[#4d5869]">New events will be announced soon.</p><?php endif ?>
         </div>
         <div class="widget-foot"><a href="<?= site_url('alumni/events') ?>" class="btn-primary btn-sm">RSVP to events</a></div>
     </section>
@@ -144,11 +144,11 @@ $menus = [
             <?php if ($documents): ?>
                 <ul class="space-y-3">
                     <?php foreach ($documents as $d): ?>
-                        <li class="flex items-center justify-between gap-3 text-sm"><span class="text-[#2f2a22]"><?= esc(\App\Controllers\Alumni\Documents::TYPES[$d->document_type][0]) ?></span><span class="badge-navy"><?= esc(\App\Controllers\Alumni\Documents::STATUS[$d->status]) ?></span></li>
+                        <li class="flex items-center justify-between gap-3 text-sm"><span class="text-[#1e2735]"><?= esc(\App\Controllers\Alumni\Documents::TYPES[$d->document_type][0]) ?></span><span class="badge-navy"><?= esc(\App\Controllers\Alumni\Documents::STATUS[$d->status]) ?></span></li>
                     <?php endforeach ?>
                 </ul>
             <?php else: ?>
-                <p class="text-[#5f594e]">Need an alumni certificate, good moral, or a copy of your records? Request it here.</p>
+                <p class="text-[#4d5869]">Need an alumni certificate, good moral, or a copy of your records? Request it here.</p>
             <?php endif ?>
         </div>
         <div class="widget-foot"><a href="<?= site_url('alumni/documents') ?>" class="btn-primary btn-sm"><?= $documents ? 'Track requests' : 'Request a document' ?></a></div>
@@ -160,10 +160,10 @@ $menus = [
             <?php foreach ($posts as $p): ?>
                 <div class="flex gap-3">
                     <?= initials_avatar($p->first_name, $p->last_name, 'h-9 w-9 text-xs', $p->photo_path ? site_url('media/photo/' . $p->author_id) : null) ?>
-                    <div class="min-w-0"><p class="text-sm"><span class="font-semibold text-brand-900"><?= esc("{$p->first_name} {$p->last_name}") ?></span> <span class="text-xs text-[#8a8378]">· <?= esc($p->batch_year) ?></span></p><p class="line-clamp-2 text-sm text-[#5f594e]"><?= esc($p->body) ?></p></div>
+                    <div class="min-w-0"><p class="text-sm"><span class="font-semibold text-brand-900"><?= esc("{$p->first_name} {$p->last_name}") ?></span> <span class="text-xs text-[#6b7585]">· <?= esc($p->batch_year) ?></span></p><p class="line-clamp-2 text-sm text-[#4d5869]"><?= esc($p->body) ?></p></div>
                 </div>
             <?php endforeach ?>
-            <?php if (! $posts): ?><p class="text-[#5f594e]">Be the first to share news with fellow alumni.</p><?php endif ?>
+            <?php if (! $posts): ?><p class="text-[#4d5869]">Be the first to share news with fellow alumni.</p><?php endif ?>
         </div>
         <div class="widget-foot"><a href="<?= site_url('alumni/community') ?>" class="btn-primary btn-sm">Open community</a></div>
     </section>
@@ -171,7 +171,7 @@ $menus = [
     <?php if ($story): ?>
         <a href="<?= site_url('stories/' . $story->slug) ?>" class="widget group">
             <div class="photo photo-shade h-36"><img src="<?= story_img($story->image_path, (int) $story->id) ?>" alt=""><span class="absolute top-3 left-3 z-[1] badge-gold"><?= icon('award') ?>Alumni spotlight</span></div>
-            <div class="widget-body"><p class="font-serif text-lg leading-snug font-semibold text-brand-900 group-hover:underline"><?= esc($story->title) ?></p><p class="mt-1 line-clamp-2 text-sm text-[#5f594e]"><?= esc($story->excerpt) ?></p></div>
+            <div class="widget-body"><p class="font-serif text-lg leading-snug font-semibold text-brand-900 group-hover:underline"><?= esc($story->title) ?></p><p class="mt-1 line-clamp-2 text-sm text-[#4d5869]"><?= esc($story->excerpt) ?></p></div>
             <div class="widget-foot"><span class="go">Read the story <?= icon('arrow-right') ?></span></div>
         </a>
     <?php endif ?>
@@ -198,7 +198,7 @@ $menus = [
             <div class="p-6">
                 <p class="text-sm font-semibold text-gold-700"><?= $lead->is_pinned ? 'Featured · ' : '' ?><?= esc(date('F j, Y', strtotime($lead->published_at))) ?></p>
                 <h3 class="mt-2 font-serif text-2xl leading-snug font-semibold text-brand-900 group-hover:underline"><?= esc($lead->title) ?></h3>
-                <p class="mt-2 line-clamp-3 text-[#5f594e]"><?= esc($lead->body) ?></p>
+                <p class="mt-2 line-clamp-3 text-[#4d5869]"><?= esc($lead->body) ?></p>
             </div>
         </a>
         <div class="divide-y divide-sand border-y border-sand">
@@ -206,7 +206,7 @@ $menus = [
                 <a href="<?= site_url('alumni/announcements/' . $a->id) ?>" class="group block py-4">
                     <p class="text-xs font-semibold text-gold-700"><?= esc(date('M j, Y', strtotime($a->published_at))) ?></p>
                     <p class="mt-1 font-serif text-lg leading-snug font-semibold text-brand-900 group-hover:underline"><?= esc($a->title) ?></p>
-                    <p class="mt-1 line-clamp-2 text-sm text-[#5f594e]"><?= esc($a->body) ?></p>
+                    <p class="mt-1 line-clamp-2 text-sm text-[#4d5869]"><?= esc($a->body) ?></p>
                 </a>
             <?php endforeach ?>
         </div>

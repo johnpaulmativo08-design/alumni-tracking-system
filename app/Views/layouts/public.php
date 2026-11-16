@@ -44,7 +44,7 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
             <nav class="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main">
                 <?php foreach ($links as [$href, $label]): ?>
                     <a href="<?= site_url(ltrim($href, '/')) ?>" <?= $on($href) ? 'aria-current="page"' : '' ?>
-                       class="relative px-3 py-2 text-[14px] font-medium whitespace-nowrap transition-colors <?= $on($href) ? 'text-brand-900' : 'text-[#5f594e] hover:text-brand-900' ?>">
+                       class="relative px-3 py-2 text-[14px] font-medium whitespace-nowrap transition-colors <?= $on($href) ? 'text-brand-900' : 'text-[#4d5869] hover:text-brand-900' ?>">
                         <?= esc($label) ?>
                         <span class="absolute inset-x-3 -bottom-[13px] h-[3px] rounded-t bg-gold-400 transition-transform duration-300 <?= $on($href) ? 'scale-x-100' : 'scale-x-0' ?>"></span>
                     </a>

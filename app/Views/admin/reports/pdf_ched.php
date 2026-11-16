@@ -7,7 +7,7 @@ $section = static function (string $title, ?array $d) {
     if (! $d || ! $d['answered']) {
         return '';
     }
-    $h = '<h2>' . esc($title) . ' <span style="font-weight:normal;color:#78716c;font-size:8px">(n = ' . $d['answered'] . ')</span></h2><table><tbody>';
+    $h = '<h2>' . esc($title) . ' <span style="font-weight:normal;color:#64748b;font-size:8px">(n = ' . $d['answered'] . ')</span></h2><table><tbody>';
     foreach ($d['options'] as $o) {
         $h .= '<tr><td style="width:55%">' . esc($o['label']) . '</td><td style="width:10%">' . $o['n'] . '</td><td style="width:10%">' . $o['pct'] . '%</td><td style="width:25%;text-align:left"><div class="bar" style="width:' . max(1, min(100, $o['pct'])) . '%"></div></td></tr>';
     }

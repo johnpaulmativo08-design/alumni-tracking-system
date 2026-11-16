@@ -10,7 +10,7 @@
                 <div class="p-8">
                     <p class="text-sm font-semibold text-gold-700"><?= $n->is_pinned ? 'Featured · ' : '' ?><?= esc(date('F j, Y', strtotime($n->published_at))) ?></p>
                     <h2 class="mt-2 font-serif text-3xl leading-tight font-semibold text-brand-900 group-hover:underline"><?= esc($n->title) ?></h2>
-                    <p class="mt-3 line-clamp-4 text-[#5f594e]"><?= esc($n->body) ?></p>
+                    <p class="mt-3 line-clamp-4 text-[#4d5869]"><?= esc($n->body) ?></p>
                     <span class="go mt-4">Read more <?= icon('arrow-right') ?></span>
                 </div>
             </a>
@@ -18,7 +18,7 @@
         <?php else: ?>
             <a href="<?= site_url('news/' . $n->id) ?>" class="group grid gap-1 py-6 sm:grid-cols-[9rem_1fr]">
                 <p class="text-sm font-semibold text-gold-700"><?= esc(date('M j, Y', strtotime($n->published_at))) ?></p>
-                <div><p class="font-serif text-xl font-semibold text-brand-900 group-hover:underline"><?= esc($n->title) ?></p><p class="mt-1 line-clamp-2 text-sm text-[#5f594e]"><?= esc($n->body) ?></p></div>
+                <div><p class="font-serif text-xl font-semibold text-brand-900 group-hover:underline"><?= esc($n->title) ?></p><p class="mt-1 line-clamp-2 text-sm text-[#4d5869]"><?= esc($n->body) ?></p></div>
             </a>
         <?php endif ?>
     <?php endforeach ?>

@@ -14,8 +14,8 @@
             <li class="border-b border-cream-100 last:border-0">
                 <a href="<?= site_url('admin/inbox/' . $m->id) ?>" class="flex items-start gap-4 px-5 py-4 transition hover:bg-gold-50/60">
                     <span class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full <?= $m->status === 'new' ? 'bg-gold-500' : 'bg-transparent' ?>"></span>
-                    <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center gap-2"><span class="<?= $m->status === 'new' ? 'font-semibold' : '' ?> text-brand-900"><?= esc($m->name) ?></span><span class="badge-gray"><?= esc($topics[$m->topic]) ?></span><?= $m->status === 'replied' ? '<span class="badge-green">Replied</span>' : '' ?></span><span class="mt-0.5 block truncate text-sm text-[#6b6458]"><?= esc($m->message) ?></span></span>
-                    <span class="shrink-0 text-xs text-[#8a8378]"><?= esc(time_ago($m->created_at)) ?></span>
+                    <span class="min-w-0 flex-1"><span class="flex flex-wrap items-center gap-2"><span class="<?= $m->status === 'new' ? 'font-semibold' : '' ?> text-brand-900"><?= esc($m->name) ?></span><span class="badge-gray"><?= esc($topics[$m->topic]) ?></span><?= $m->status === 'replied' ? '<span class="badge-green">Replied</span>' : '' ?></span><span class="mt-0.5 block truncate text-sm text-[#566173]"><?= esc($m->message) ?></span></span>
+                    <span class="shrink-0 text-xs text-[#6b7585]"><?= esc(time_ago($m->created_at)) ?></span>
                 </a>
             </li>
         <?php endforeach ?>

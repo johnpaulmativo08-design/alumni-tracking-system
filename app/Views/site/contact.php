@@ -14,8 +14,8 @@
         <button class="btn-primary btn-lg"><?= icon('send') ?>Send message</button>
     </form>
     <aside class="space-y-5">
-        <div class="panel"><p class="font-serif text-lg font-semibold text-brand-900">Office of Alumni Affairs</p><p class="mt-2 text-sm leading-relaxed text-[#5f594e]">Administration Building, 2nd floor<br>McArthur Highway, Dau, Mabalacat City, Pampanga</p></div>
-        <div class="panel text-sm"><p class="font-semibold text-brand-900">Office hours</p><p class="mt-1 text-[#5f594e]">Monday to Friday, 8:00 AM – 5:00 PM</p><p class="mt-3"><?= icon('mail') ?> alumni@northbridge.test</p><p><?= icon('phone') ?> (045) 000 1952</p></div>
+        <div class="panel"><p class="font-serif text-lg font-semibold text-brand-900">Office of Alumni Affairs</p><p class="mt-2 text-sm leading-relaxed text-[#4d5869]">Administration Building, 2nd floor<br>McArthur Highway, Dau, Mabalacat City, Pampanga</p></div>
+        <div class="panel text-sm"><p class="font-semibold text-brand-900">Office hours</p><p class="mt-1 text-[#4d5869]">Monday to Friday, 8:00 AM – 5:00 PM</p><p class="mt-3"><?= icon('mail') ?> alumni@northbridge.test</p><p><?= icon('phone') ?> (045) 000 1952</p></div>
     </aside>
 </section>
 <?= $this->endSection() ?>

@@ -118,7 +118,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
                 <button id="sidebar-toggle" type="button" class="btn-secondary !px-2.5 lg:hidden" aria-label="Open menu" aria-controls="sidebar"><?= icon('menu-2', 'text-lg') ?></button>
                 <?php if ($user->can('alumni.view')): ?>
                     <form action="<?= site_url('admin/alumni') ?>" method="get" class="relative max-w-md flex-1" role="search">
-                        <?= icon('search', 'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#8a8378]') ?>
+                        <?= icon('search', 'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#6b7585]') ?>
                         <input type="search" name="q" placeholder="Find an alumnus by name, student no. or email" aria-label="Search alumni records" class="input !rounded-full !bg-white !pl-10">
                     </form>
                 <?php endif ?>
@@ -128,7 +128,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
 
         <?php if (empty($hideMasthead)): ?>
             <div class="border-b border-sand bg-white px-4 pt-5 pb-5 sm:px-8">
-                <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#8a8378]">
+                <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#6b7585]">
                     <?php foreach ($crumbs as $i => $c): ?>
                         <?php if ($i > 0): ?><?= icon('chevron-right', 'text-[12px]') ?><?php endif ?>
                         <?php if ($i === 0): ?><a href="<?= site_url('admin') ?>" class="hover:text-brand-800"><?= esc($c) ?></a><?php else: ?><span><?= esc($c) ?></span><?php endif ?>
@@ -137,7 +137,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
                 <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
                     <div class="min-w-0">
                         <h1 class="page-title"><?= esc($title ?? 'Dashboard') ?></h1>
-                        <?php if ($guide): ?><p class="mt-1.5 max-w-3xl text-sm text-[#5f594e]"><?= esc($guide[1]) ?></p><?php endif ?>
+                        <?php if ($guide): ?><p class="mt-1.5 max-w-3xl text-sm text-[#4d5869]"><?= esc($guide[1]) ?></p><?php endif ?>
                     </div>
                     <div class="flex flex-wrap items-center gap-2"><?= $this->renderSection('actions') ?></div>
                 </div>

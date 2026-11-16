@@ -11,7 +11,7 @@
                     <div class="photo <?= $i === 0 ? 'aspect-[16/8]' : 'aspect-[4/3]' ?> rounded-xl"><img src="<?= story_img($s->image_path, (int) $s->id) ?>" alt=""></div>
                     <p class="mt-4 text-xs font-semibold tracking-[0.14em] text-gold-600 uppercase"><?= esc($s->program ?? 'Alumni') ?><?= $s->batch_year ? ' · Batch ' . esc($s->batch_year) : '' ?></p>
                     <h2 class="mt-1 font-serif <?= $i === 0 ? 'text-3xl' : 'text-xl' ?> leading-snug font-semibold text-brand-900 group-hover:underline"><?= esc($s->title) ?></h2>
-                    <p class="mt-2 line-clamp-3 text-[#5f594e]"><?= esc($s->excerpt) ?></p>
+                    <p class="mt-2 line-clamp-3 text-[#4d5869]"><?= esc($s->excerpt) ?></p>
                     <span class="go mt-3">Read story <?= icon('arrow-right') ?></span>
                 </a>
             <?php endforeach ?>

@@ -104,7 +104,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
             <div class="flex items-center gap-3 px-4 py-3 sm:px-8">
                 <button id="sidebar-toggle" type="button" class="btn-secondary !px-2.5 lg:hidden" aria-label="Open menu" aria-controls="sidebar"><?= icon('menu-2', 'text-lg') ?></button>
                 <form action="<?= site_url('alumni/directory') ?>" method="get" class="relative max-w-md flex-1" role="search">
-                    <?= icon('search', 'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#8a8378]') ?>
+                    <?= icon('search', 'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#6b7585]') ?>
                     <input type="search" name="q" placeholder="Search alumni by name, company or role" aria-label="Search alumni" class="input !rounded-full !bg-white !pl-10">
                 </form>
                 <a href="<?= site_url('alumni/notifications') ?>" class="relative ml-auto grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-brand-800 transition hover:border-gold-300 hover:text-gold-700" aria-label="Notifications<?= $unread ? " ({$unread} unread)" : '' ?>">
@@ -117,14 +117,14 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
 
         <?php if ($path !== '/alumni'): ?>
             <div class="border-b border-sand bg-white/60 px-4 py-3 sm:px-8">
-                <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#8a8378]">
+                <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#6b7585]">
                     <?php foreach ($crumbs as $i => $c): ?>
                         <?php if ($i > 0): ?><?= icon('chevron-right', 'text-[12px]') ?><?php endif ?>
                         <?php if ($i === 0): ?><a href="<?= site_url('alumni') ?>" class="hover:text-brand-800"><?= esc($c) ?></a>
                         <?php else: ?><span class="<?= $i === count($crumbs) - 1 ? 'font-semibold text-brand-900' : '' ?>"><?= esc($c) ?></span><?php endif ?>
                     <?php endforeach ?>
                 </nav>
-                <?php if ($guide): ?><p class="mt-1 flex items-start gap-2 text-sm text-[#5f594e]"><?= icon($guide[0], 'mt-0.5 text-gold-600') ?><?= esc($guide[1]) ?></p><?php endif ?>
+                <?php if ($guide): ?><p class="mt-1 flex items-start gap-2 text-sm text-[#4d5869]"><?= icon($guide[0], 'mt-0.5 text-gold-600') ?><?= esc($guide[1]) ?></p><?php endif ?>
             </div>
         <?php endif ?>
 
@@ -138,7 +138,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
         <div class="grid grid-cols-5">
             <?php foreach ([['/alumni', 'Home', 'home'], ['/alumni/career', 'Career', 'briefcase-2'], ['/alumni/surveys', 'Surveys', 'clipboard-check'], ['/alumni/events', 'Events', 'calendar-event'], ['/alumni/community', 'Community', 'messages']] as [$href, $label, $ic]): ?>
                 <?php $on = $active($href); ?>
-                <a href="<?= site_url(ltrim($href, '/')) ?>" class="relative flex flex-col items-center gap-0.5 py-2 text-[11px] <?= $on ? 'font-semibold text-brand-900' : 'text-[#8a8378]' ?>">
+                <a href="<?= site_url(ltrim($href, '/')) ?>" class="relative flex flex-col items-center gap-0.5 py-2 text-[11px] <?= $on ? 'font-semibold text-brand-900' : 'text-[#6b7585]' ?>">
                     <?php if ($on): ?><span class="absolute top-0 h-[3px] w-8 rounded-b bg-gold-400"></span><?php endif ?>
                     <?= icon($ic, 'text-[22px] ' . ($on ? 'text-brand-800' : '')) ?><?= esc($label) ?>
                 </a>

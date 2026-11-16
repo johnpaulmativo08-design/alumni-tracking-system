@@ -12,8 +12,8 @@
                 </div>
                 <div class="p-5">
                     <p class="font-serif text-xl font-semibold text-brand-900 <?= $e->status === 'cancelled' ? 'line-through opacity-60' : '' ?>"><?= esc($e->title) ?></p>
-                    <p class="mt-1 text-sm text-[#6b6458]"><?= icon('clock') ?> <?= esc(date('g:i A', strtotime($e->starts_at))) ?> · <?= icon('map-pin') ?> <?= esc($e->venue) ?></p>
-                    <div class="mt-4 flex items-center justify-between"><span class="text-sm text-[#6b6458]"><?= (int) $e->going ?> alumni going</span><span class="go">Details <?= icon('arrow-right') ?></span></div>
+                    <p class="mt-1 text-sm text-[#566173]"><?= icon('clock') ?> <?= esc(date('g:i A', strtotime($e->starts_at))) ?> · <?= icon('map-pin') ?> <?= esc($e->venue) ?></p>
+                    <div class="mt-4 flex items-center justify-between"><span class="text-sm text-[#566173]"><?= (int) $e->going ?> alumni going</span><span class="go">Details <?= icon('arrow-right') ?></span></div>
                 </div>
             </a>
         <?php endforeach ?>
@@ -22,7 +22,7 @@
         <h2 class="section-title mt-14 mb-5">Recent events</h2>
         <div class="divide-y divide-sand border-y border-sand">
             <?php foreach ($past as $e): ?>
-                <div class="flex items-center gap-4 py-4"><?= view('partials/date_tile', ['date' => $e->starts_at, 'dark' => false]) ?><div><p class="font-semibold text-brand-900"><?= esc($e->title) ?></p><p class="text-sm text-[#6b6458]"><?= (int) $e->going ?> attended · <?= esc($e->venue) ?></p></div></div>
+                <div class="flex items-center gap-4 py-4"><?= view('partials/date_tile', ['date' => $e->starts_at, 'dark' => false]) ?><div><p class="font-semibold text-brand-900"><?= esc($e->title) ?></p><p class="text-sm text-[#566173]"><?= (int) $e->going ?> attended · <?= esc($e->venue) ?></p></div></div>
             <?php endforeach ?>
         </div>
     <?php endif ?>

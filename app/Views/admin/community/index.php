@@ -15,8 +15,8 @@
                 <div class="flex flex-wrap items-start gap-3">
                     <?= initials_avatar($p->first_name, $p->last_name, 'h-10 w-10 text-sm') ?>
                     <div class="min-w-0 flex-1">
-                        <p class="font-semibold text-brand-900"><a href="<?= site_url('admin/alumni/' . $p->author_id) ?>" class="hover:underline"><?= esc("{$p->first_name} {$p->last_name}") ?></a> <span class="text-sm font-normal text-[#8a8378]">· <?= esc($p->program) ?> <?= esc($p->batch_year) ?> · <?= esc(time_ago($p->created_at)) ?></span></p>
-                        <p class="mt-2 whitespace-pre-line text-[#2f2a22]"><?= esc($p->body) ?></p>
+                        <p class="font-semibold text-brand-900"><a href="<?= site_url('admin/alumni/' . $p->author_id) ?>" class="hover:underline"><?= esc("{$p->first_name} {$p->last_name}") ?></a> <span class="text-sm font-normal text-[#6b7585]">· <?= esc($p->program) ?> <?= esc($p->batch_year) ?> · <?= esc(time_ago($p->created_at)) ?></span></p>
+                        <p class="mt-2 whitespace-pre-line text-[#1e2735]"><?= esc($p->body) ?></p>
                         <?php if ($p->report_count): ?><p class="mt-2 text-sm text-[#8a2a24]"><?= icon('flag') ?> Reported <?= (int) $p->report_count ?>×<?= $p->reasons ? ': ' . esc($p->reasons) : '' ?></p><?php endif ?>
                     </div>
                     <span class="badge-gray"><?= icon($kinds[$p->kind][1]) ?><?= $kinds[$p->kind][0] ?></span>

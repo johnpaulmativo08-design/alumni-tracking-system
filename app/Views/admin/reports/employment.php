@@ -56,7 +56,7 @@ $pct = static fn ($v) => $v === null ? '—' : $v . '%';
 <script>
 (() => {
     const rows = <?= json_encode(array_map(static fn ($x) => ['l' => (string) $x['label'], 'rate' => $x['rate'], 'rel' => $x['related_pct']], $r['rows'])) ?>;
-    Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; Chart.defaults.color = '#78716c';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; Chart.defaults.color = '#64748b';
     new Chart(document.getElementById('emp-chart'), {
         type: 'bar',
         data: { labels: rows.map(r => r.l), datasets: [

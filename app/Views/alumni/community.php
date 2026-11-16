@@ -41,18 +41,18 @@
                         <?= initials_avatar($post->first_name, $post->last_name, 'h-10 w-10 text-sm', $post->photo_path ? site_url('media/photo/' . $post->author_id) : null) ?>
                         <div class="min-w-0 flex-1">
                             <p class="font-semibold text-brand-900"><?= esc("{$post->first_name} {$post->last_name}") ?></p>
-                            <p class="text-xs text-[#8a8378]"><?= esc($post->program) ?> · Batch <?= esc($post->batch_year) ?> · <?= esc(time_ago($post->created_at)) ?></p>
+                            <p class="text-xs text-[#6b7585]"><?= esc($post->program) ?> · Batch <?= esc($post->batch_year) ?> · <?= esc(time_ago($post->created_at)) ?></p>
                         </div>
                         <span class="<?= $post->kind === 'achievement' ? 'badge-gold' : ($post->kind === 'opportunity' ? 'badge-green' : 'badge-gray') ?>"><?= icon($kinds[$post->kind][1]) ?><?= $kinds[$post->kind][0] ?></span>
                     </header>
-                    <p class="mt-3 leading-relaxed whitespace-pre-line text-[#2f2a22]"><?= esc($post->body) ?></p>
+                    <p class="mt-3 leading-relaxed whitespace-pre-line text-[#1e2735]"><?= esc($post->body) ?></p>
                     <footer class="mt-3 flex justify-end gap-1 text-sm">
                         <?php if ((int) $post->author_id === (int) $me->id): ?>
                             <form method="post" action="<?= site_url("alumni/community/{$post->id}/delete") ?>"><?= csrf_field() ?><button class="btn-ghost btn-sm !text-[#8a2a24]" data-confirm="Delete your post?"><?= icon('trash') ?>Delete</button></form>
                         <?php elseif ($post->i_reported): ?>
-                            <span class="px-2 text-xs text-[#8a8378]"><?= icon('flag') ?> Reported</span>
+                            <span class="px-2 text-xs text-[#6b7585]"><?= icon('flag') ?> Reported</span>
                         <?php else: ?>
-                            <form method="post" action="<?= site_url("alumni/community/{$post->id}/report") ?>"><?= csrf_field() ?><input type="hidden" name="reason" value="Inappropriate content"><button class="btn-ghost btn-sm !text-[#8a8378]" data-confirm="Report this post to the Alumni Office?"><?= icon('flag') ?>Report</button></form>
+                            <form method="post" action="<?= site_url("alumni/community/{$post->id}/report") ?>"><?= csrf_field() ?><input type="hidden" name="reason" value="Inappropriate content"><button class="btn-ghost btn-sm !text-[#6b7585]" data-confirm="Report this post to the Alumni Office?"><?= icon('flag') ?>Report</button></form>
                         <?php endif ?>
                     </footer>
                 </article>
@@ -65,7 +65,7 @@
             <div class="absolute inset-x-0 bottom-0 z-[1] p-4 text-white"><p class="text-xs text-gold-300">Your batch</p><p class="font-serif text-xl font-semibold"><?= esc($me->program_code) ?> · <?= esc($me->batch_year) ?></p><p class="text-sm text-brand-100"><?= $batchCount ?> classmates on Northbridge</p></div>
         </div>
         <a href="<?= site_url('alumni/directory?batch=' . $me->batch_year . '&program=' . $me->program_id) ?>" class="btn-secondary w-full"><?= icon('users') ?>Find my batchmates</a>
-        <div class="panel text-sm"><p class="font-semibold text-brand-900">Community guidelines</p><ul class="mt-2 list-disc space-y-1 pl-5 text-[#5f594e]"><li>Be kind and respectful.</li><li>No spam, fees or selling.</li><li>Keep personal data private.</li></ul></div>
+        <div class="panel text-sm"><p class="font-semibold text-brand-900">Community guidelines</p><ul class="mt-2 list-disc space-y-1 pl-5 text-[#4d5869]"><li>Be kind and respectful.</li><li>No spam, fees or selling.</li><li>Keep personal data private.</li></ul></div>
     </aside>
 </div>
 <?= $this->endSection() ?>

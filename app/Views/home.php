@@ -31,7 +31,7 @@
         ] as $i => [$n, $l, $ic]): ?>
             <div class="flex items-center gap-4 p-6 <?= $i ? 'border-t border-cream-100 sm:border-t-0 sm:border-l' : '' ?>">
                 <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold-50 text-gold-600"><?= icon($ic, 'text-2xl') ?></span>
-                <div><p class="font-serif text-3xl leading-none font-semibold text-brand-900"><?= esc($n) ?></p><p class="mt-1 text-sm text-[#6b6458]"><?= esc($l) ?></p></div>
+                <div><p class="font-serif text-3xl leading-none font-semibold text-brand-900"><?= esc($n) ?></p><p class="mt-1 text-sm text-[#566173]"><?= esc($l) ?></p></div>
             </div>
         <?php endforeach ?>
     </div>
@@ -50,7 +50,7 @@
             <a href="<?= site_url($url) ?>" class="card group flex flex-col p-6">
                 <span class="grid h-12 w-12 place-items-center rounded-lg bg-brand-800 text-gold-300 transition group-hover:bg-gold-400 group-hover:text-brand-900"><?= icon($ic, 'text-2xl') ?></span>
                 <p class="mt-5 font-serif text-xl font-semibold text-brand-900"><?= esc($t) ?></p>
-                <p class="mt-1 flex-1 text-sm text-[#5f594e]"><?= esc($d) ?></p>
+                <p class="mt-1 flex-1 text-sm text-[#4d5869]"><?= esc($d) ?></p>
                 <span class="go mt-4">Open <?= icon('arrow-right') ?></span>
             </a>
         <?php endforeach ?>
@@ -97,7 +97,7 @@
                         <p class="text-sm font-semibold text-gold-700"><?= esc(date('M j, Y', strtotime($n->published_at))) ?></p>
                         <div>
                             <p class="font-serif text-xl font-semibold text-brand-900 group-hover:underline"><?= esc($n->title) ?></p>
-                            <p class="mt-1 line-clamp-2 text-sm text-[#5f594e]"><?= esc($n->body) ?></p>
+                            <p class="mt-1 line-clamp-2 text-sm text-[#4d5869]"><?= esc($n->body) ?></p>
                         </div>
                     </a>
                 <?php endforeach ?>
@@ -109,7 +109,7 @@
                 <?php foreach ($events as $e): ?>
                     <a href="<?= site_url('events/' . $e->id) ?>" class="card group flex items-center gap-4 p-4">
                         <?= view('partials/date_tile', ['date' => $e->starts_at]) ?>
-                        <div class="min-w-0"><p class="font-semibold text-brand-900"><?= esc($e->title) ?></p><p class="truncate text-sm text-[#6b6458]"><?= esc(date('D, g:i A', strtotime($e->starts_at))) ?> · <?= esc($e->venue) ?></p></div>
+                        <div class="min-w-0"><p class="font-semibold text-brand-900"><?= esc($e->title) ?></p><p class="truncate text-sm text-[#566173]"><?= esc(date('D, g:i A', strtotime($e->starts_at))) ?> · <?= esc($e->venue) ?></p></div>
                         <?= icon('chevron-right', 'ml-auto text-[#b5ad9f] transition group-hover:translate-x-1') ?>
                     </a>
                 <?php endforeach ?>

@@ -31,9 +31,9 @@
   --color-gold-700: #7a5c27;
   --color-gold-800: #5c4520;
 
-  --color-cream: #f7f4ee;
-  --color-cream-100: #efe9de;
-  --color-sand: #e2d9c8;
+  --color-cream: #f3f5f8;
+  --color-cream-100: #e8ecf2;
+  --color-sand: #d6dce5;
   --color-ink: #1b2433;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -71,8 +71,8 @@
 @utility page-title { @apply font-serif text-[1.75rem] leading-tight font-semibold text-brand-900 sm:text-[2rem]; }
 @utility section-title { @apply font-serif text-xl font-semibold text-brand-900; }
 @utility eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-gold-600 uppercase; &::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; } }
-@utility muted { @apply text-sm text-[#6b6458]; }
-@utility lead { @apply text-lg leading-relaxed text-[#4a4438]; }
+@utility muted { @apply text-sm text-[#566173]; }
+@utility lead { @apply text-lg leading-relaxed text-[#3a4455]; }
 
 /* ---------- Surfaces ---------- */
 /* card = an object you can act on; panel = information only (flat, never lifts) */
@@ -80,7 +80,7 @@
 @utility card-pad { @apply card p-5 sm:p-6; }
 @utility panel { @apply rounded-xl bg-cream-100/70 p-5; }
 @utility stat { @apply card p-5; }
-@utility stat-label { @apply flex items-center gap-2 text-[13px] font-medium text-[#6b6458]; }
+@utility stat-label { @apply flex items-center gap-2 text-[13px] font-medium text-[#566173]; }
 @utility stat-value { @apply mt-1 font-serif text-[2.1rem] leading-none font-semibold text-brand-900; }
 
 /* Widget = card with a titled header and an action footer (portal pattern) */
@@ -97,7 +97,7 @@
 @utility badge-red { @apply badge bg-[#f8e7e5] text-[#8a2a24] ring-1 ring-[#efc9c4]; }
 @utility badge-navy { @apply badge bg-brand-50 text-brand-700 ring-1 ring-brand-100; }
 @utility badge-gold { @apply badge bg-gold-50 text-gold-700 ring-1 ring-gold-200; }
-@utility badge-gray { @apply badge bg-[#f0ede7] text-[#5f594e] ring-1 ring-[#e2ddd3]; }
+@utility badge-gray { @apply badge bg-[#e9edf2] text-[#4d5869] ring-1 ring-[#e2ddd3]; }
 
 /* ---------- Forms ---------- */
 @utility input { @apply w-full rounded-lg border border-sand bg-white px-3.5 py-2.5 text-sm text-ink transition placeholder:text-[#a49d90] focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none; }
@@ -116,7 +116,7 @@
 }
 
 /* ---------- Tabs, nav, empty ---------- */
-@utility tab { @apply relative -mb-px inline-flex items-center gap-1.5 px-3 py-2.5 text-sm text-[#6b6458] transition-colors hover:text-brand-800; &::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: -1px; height: 2px; background: var(--color-gold-500); transform: scaleX(0); transition: transform .3s var(--ease-fluid); } }
+@utility tab { @apply relative -mb-px inline-flex items-center gap-1.5 px-3 py-2.5 text-sm text-[#566173] transition-colors hover:text-brand-800; &::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: -1px; height: 2px; background: var(--color-gold-500); transform: scaleX(0); transition: transform .3s var(--ease-fluid); } }
 @utility tab-active { @apply font-semibold text-brand-900; &::after { transform: scaleX(1); } }
 @utility empty { @apply flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-sand bg-white/70 px-6 py-12 text-center; }
 @utility nav-link { @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] text-brand-100 transition-colors hover:bg-white/8 hover:text-white; }
@@ -185,7 +185,7 @@ details[data-menu] > div { transform-origin: top right; }
 .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6), transparent); animation: shimmer 1.4s infinite; }
 @keyframes shimmer { to { transform: translateX(100%); } }
 .chart-box { position: relative; }
-.chart-box:not(.is-ready)::before { content: ""; position: absolute; inset: 0; border-radius: .5rem; background: linear-gradient(90deg, var(--color-cream-100) 25%, #f8f4ec 50%, var(--color-cream-100) 75%); background-size: 200% 100%; animation: sheen 1.4s infinite linear; }
+.chart-box:not(.is-ready)::before { content: ""; position: absolute; inset: 0; border-radius: .5rem; background: linear-gradient(90deg, var(--color-cream-100) 25%, #f1f4f8 50%, var(--color-cream-100) 75%); background-size: 200% 100%; animation: sheen 1.4s infinite linear; }
 @keyframes sheen { to { background-position: -200% 0; } }
 
 /* Loading state for submit buttons (set by app.js) */
@@ -205,7 +205,7 @@ details[data-menu] > div { transform-origin: top right; }
   .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
   .data-table tbody tr { margin: .75rem; width: auto; border: 1px solid var(--color-sand) !important; border-radius: .75rem; background: #fff; padding: .5rem .25rem; box-shadow: var(--shadow-card); }
   .data-table td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .35rem .75rem !important; text-align: right !important; min-height: 2rem; }
-  .data-table td::before { content: attr(data-label); flex-shrink: 0; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8a8378; text-align: left; }
+  .data-table td::before { content: attr(data-label); flex-shrink: 0; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6b7585; text-align: left; }
   .data-table td[data-label=""]::before, .data-table td:not([data-label])::before { content: none; }
   .table-wrap { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 }
