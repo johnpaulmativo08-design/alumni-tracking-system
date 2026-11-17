@@ -1,0 +1,48 @@
+{
+  // Terminal → Run Task → "Start site" starts the database and the web server (http://localhost:8080).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start database",
+      "type": "shell",
+      "command": "C:\\xampp\\mysql\\bin\\mysqld.exe --defaults-file=C:\\xampp\\mysql\\bin\\my.ini --standalone",
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^__never__$" }, "background": { "activesBegin": ".", "beginsPattern": ".", "endsPattern": "." } },
+      "presentation": { "panel": "dedicated", "reveal": "silent" }
+    },
+    {
+      "label": "Web server",
+      "type": "shell",
+      "command": "C:\\xampp\\php\\php.exe spark serve --port 8080",
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^__never__$" }, "background": { "activesBegin": ".", "beginsPattern": ".", "endsPattern": "development server started" } },
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "Start site",
+      "dependsOn": ["Start database", "Web server"],
+      "dependsOrder": "sequence",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build CSS",
+      "type": "shell",
+      "command": "npm run css:build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": "C:\\xampp\\php\\php.exe vendor\\bin\\phpunit",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Reset demo data",
+      "type": "shell",
+      "command": "C:\\xampp\\php\\php.exe spark demo:reset --yes",
+      "problemMatcher": []
+    }
+  ]
+}
