@@ -200,5 +200,18 @@ class Database extends Config
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
+
+        // Hosted MySQL (Aiven) needs TLS. DB_CA_CERT holds the provider's CA certificate (PEM text);
+        // it is written to writable/ so mysqli can verify the server. DB_SSL=true without a CA encrypts without verifying.
+        $ca = (string) env('DB_CA_CERT', '');
+        if ($ca !== '') {
+            $file = WRITEPATH . 'db-ca.pem';
+            if (! is_file($file)) {
+                file_put_contents($file, str_replace('\n', "\n", $ca));
+            }
+            $this->default['encrypt'] = ['ssl_ca' => $file, 'ssl_verify' => true];
+        } elseif (filter_var(env('DB_SSL', false), FILTER_VALIDATE_BOOLEAN)) {
+            $this->default['encrypt'] = ['ssl_verify' => false];
+        }
     }
 }
