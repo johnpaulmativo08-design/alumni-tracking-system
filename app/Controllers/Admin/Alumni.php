@@ -25,15 +25,21 @@ class Alumni extends BaseController
             'program' => (int) $this->request->getGet('program'),
             'batch'   => (int) $this->request->getGet('batch'),
             'q'       => trim((string) $this->request->getGet('q')),
+            'sort'    => in_array($s = (string) $this->request->getGet('sort'), ['recent', 'name', 'oldest'], true) ? $s : '',
         ];
         $page = max(1, (int) $this->request->getGet('page'));
 
+        // Default order: oldest sign-ups first in the pending queue, A–Z elsewhere.
+        $sort  = $f['sort'] ?: ($f['status'] === 'pending' ? 'oldest' : 'name');
         $total = $this->filtered($f)->countAllResults();
-        $rows  = $this->filtered($f)
-            ->select('ap.id, ap.student_no, ap.first_name, ap.last_name, ap.batch_year, ap.verification_status, ap.created_at, ap.graduate_record_id, p.code AS program, ai.secret AS email')
-            ->orderBy($f['status'] === 'pending' ? 'ap.created_at' : 'ap.last_name', 'ASC')
-            ->limit(self::PER_PAGE, ($page - 1) * self::PER_PAGE)
-            ->get()->getResult();
+        $b     = $this->filtered($f)
+            ->select('ap.id, ap.student_no, ap.first_name, ap.last_name, ap.batch_year, ap.verification_status, ap.created_at, ap.graduate_record_id, p.code AS program, ai.secret AS email');
+        match ($sort) {
+            'recent' => $b->orderBy('ap.created_at', 'DESC')->orderBy('ap.id', 'DESC'),
+            'oldest' => $b->orderBy('ap.created_at', 'ASC')->orderBy('ap.id', 'ASC'),
+            default  => $b->orderBy('ap.last_name', 'ASC')->orderBy('ap.first_name', 'ASC'),
+        };
+        $rows = $b->limit(self::PER_PAGE, ($page - 1) * self::PER_PAGE)->get()->getResult();
 
         $db     = db_connect();
         $counts = Scope::apply($db->table('alumni_profiles ap')->join('programs p', 'p.id = ap.program_id')->where('ap.deleted_at', null))

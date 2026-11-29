@@ -28,6 +28,12 @@ $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
         <option value="">All batches</option>
         <?php foreach (range((int) date('Y'), 2018) as $y): ?><option value="<?= $y ?>" <?= $filters['batch'] === $y ? 'selected' : '' ?>><?= $y ?></option><?php endforeach ?>
     </select>
+    <select name="sort" class="input w-auto" aria-label="Sort by" onchange="this.form.submit()">
+        <?php $current = $filters['sort'] ?: ($filters['status'] === 'pending' ? 'oldest' : 'name'); ?>
+        <?php foreach (['recent' => 'Recently added', 'name' => 'Name (A–Z)', 'oldest' => 'Oldest sign-ups first'] as $k => $l): ?>
+            <option value="<?= $k ?>" <?= $current === $k ? 'selected' : '' ?>><?= $l ?></option>
+        <?php endforeach ?>
+    </select>
     <button class="btn-primary">Filter</button>
     <?php if ($filters['q'] || $filters['program'] || $filters['batch']): ?>
         <a href="<?= esc($qs(['q' => null, 'program' => null, 'batch' => null, 'page' => null]), 'attr') ?>" class="px-2 py-2 text-sm text-stone-500 hover:underline">Clear</a>
