@@ -13,7 +13,7 @@
             <?= ui_input('closes_at', 'Closes on', isset($s->closes_at) ? substr($s->closes_at, 0, 10) : null, ['type' => 'date'], 'Leave blank to keep it open.') ?>
         </div>
         <?php if (! $s): ?>
-            <fieldset class="rounded-xl border border-sand bg-cream p-4">
+            <fieldset class="rounded-xl border-[1.5px] border-sand bg-cream p-4">
                 <legend class="px-1 text-sm font-medium">Start with</legend>
                 <label class="mt-1 flex items-start gap-3 text-sm"><input type="radio" name="use_template" value="ched" checked class="mt-1 accent-brand-800"><span><span class="font-medium">CHED Graduate Tracer Study template</span><span class="block text-xs text-stone-500">18 questions on education, training, employment and curriculum feedback.</span></span></label>
                 <label class="mt-3 flex items-start gap-3 text-sm"><input type="radio" name="use_template" value="blank" class="mt-1 accent-brand-800"><span><span class="font-medium">Blank survey</span><span class="block text-xs text-stone-500">Add your own questions.</span></span></label>

@@ -8,7 +8,7 @@
         <button class="btn-primary">Search</button>
     </form>
     <?php if (! $rows): ?><?= empty_state('briefcase-off', 'No openings match', 'Try another search, or check back soon.') ?><?php endif ?>
-    <div class="divide-y divide-sand overflow-hidden rounded-xl border border-sand bg-white">
+    <div class="divide-y-[1.5px] divide-sand overflow-hidden rounded-xl border-[1.5px] border-sand bg-white">
         <?php foreach ($rows as $j): ?>
             <a href="<?= site_url('careers/' . $j->id) ?>" class="group flex flex-wrap items-center gap-4 p-5 transition hover:bg-brand-50">
                 <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-brand-800 font-serif text-lg font-semibold text-gold-300"><?= esc(mb_strtoupper(mb_substr($j->company, 0, 1))) ?></span>

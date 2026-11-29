@@ -17,7 +17,7 @@ $steps = ['pending', 'processing', 'ready', 'released'];
         <div class="space-y-4">
             <?php foreach ($rows as $r): ?>
                 <?php $idx = array_search($r->status, $steps, true); ?>
-                <article class="rounded-xl border border-sand bg-white p-5">
+                <article class="rounded-xl border-[1.5px] border-sand bg-white p-5">
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <div><p class="font-semibold text-brand-900"><?= esc($types[$r->document_type][0]) ?></p><p class="text-sm text-[#566173]"><?= (int) $r->copies ?> cop<?= $r->copies > 1 ? 'ies' : 'y' ?> · <?= esc(\App\Controllers\Alumni\Documents::DELIVERY[$r->delivery]) ?> · requested <?= esc(date('M j, Y', strtotime($r->created_at))) ?></p></div>
                         <?= status_badge($r->status === 'declined' ? 'rejected' : ($r->status === 'released' ? 'approved' : ($r->status === 'ready' ? 'open' : 'pending')), $status[$r->status]) ?>
@@ -44,7 +44,7 @@ $steps = ['pending', 'processing', 'ready', 'released'];
             <fieldset class="space-y-2">
                 <legend class="label">Document</legend>
                 <?php foreach ($types as $k => [$label, $hint]): ?>
-                    <label class="flex cursor-pointer gap-3 rounded-lg border border-sand p-3 text-sm transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
+                    <label class="flex cursor-pointer gap-3 rounded-lg border-[1.5px] border-sand p-3 text-sm transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                         <input type="radio" name="document_type" value="<?= $k ?>" required <?= old('document_type') === $k ? 'checked' : '' ?> class="mt-0.5 accent-brand-800">
                         <span><span class="block font-medium text-brand-900"><?= esc($label) ?></span><span class="text-xs text-[#566173]"><?= esc($hint) ?></span></span>
                     </label>

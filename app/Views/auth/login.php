@@ -9,7 +9,7 @@
 <div class="mt-6"><?= view('partials/flash') ?></div>
 
 <?php if (\App\Libraries\EasyMode::on()): ?>
-    <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+    <div class="mb-6 rounded-2xl border-[1.5px] border-amber-200 bg-amber-50 p-4">
         <p class="flex items-center gap-2 text-sm font-medium text-amber-900"><?= icon('flask') ?>Test mode — sign in with one click</p>
         <div class="mt-3 grid grid-cols-2 gap-2">
             <?php foreach (\App\Controllers\DevLogin::ACCOUNTS as $key => [$label, , $ic]): ?>

@@ -61,7 +61,7 @@
     </div>
     <p class="-mt-2 text-xs text-stone-500">At least 8 characters. Avoid common passwords and your name.</p>
 
-    <label class="flex items-start gap-3 rounded-xl border border-sand bg-cream p-3 text-sm">
+    <label class="flex items-start gap-3 rounded-xl border-[1.5px] border-sand bg-cream p-3 text-sm">
         <input type="checkbox" name="consent" value="1" required class="mt-0.5 h-4 w-4 rounded border-sand accent-brand-800" <?= old('consent') ? 'checked' : '' ?>>
         <span>I have read the <a href="<?= site_url('privacy') ?>" target="_blank" class="font-medium text-brand-700 underline-offset-2 hover:underline">Data Privacy Notice</a> and allow Northbridge State University to process my personal data for alumni tracking, in line with the Data Privacy Act of 2012 (RA 10173).</span>
     </label>

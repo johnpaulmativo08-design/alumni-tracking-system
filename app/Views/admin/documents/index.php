@@ -6,7 +6,7 @@ $labels = \App\Controllers\Alumni\Documents::STATUS;
 $next   = ['pending' => 'processing', 'processing' => 'ready', 'ready' => 'released'];
 $open   = (int) (($counts['pending'] ?? 0) + ($counts['processing'] ?? 0) + ($counts['ready'] ?? 0));
 ?>
-<div class="mb-5 flex flex-wrap gap-1 border-b border-sand">
+<div class="mb-5 flex flex-wrap gap-1 border-b-[1.5px] border-sand">
     <a href="<?= site_url('admin/documents') ?>" class="tab <?= $status === 'open' ? 'tab-active' : '' ?>">Open <span class="badge-gray ml-1 !px-1.5"><?= $open ?></span></a>
     <?php foreach (['released', 'declined'] as $s): ?><a href="<?= site_url('admin/documents?status=' . $s) ?>" class="tab <?= $status === $s ? 'tab-active' : '' ?>"><?= $labels[$s] ?> <span class="badge-gray ml-1 !px-1.5"><?= (int) ($counts[$s] ?? 0) ?></span></a><?php endforeach ?>
 </div>

@@ -80,14 +80,14 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
                 </div>
             <?php endforeach ?>
         </nav>
-        <div class="border-t border-white/20 p-3">
+        <div class="border-t-[1.5px] border-white/20 p-3">
             <details data-menu class="relative">
                 <summary class="flex cursor-pointer list-none items-center gap-3 rounded-lg px-2 py-2 hover:bg-white/5">
                     <?= $avatar ?>
                     <span class="min-w-0 flex-1 leading-tight"><span class="block truncate text-sm font-medium"><?= esc($name) ?></span><span class="block truncate text-xs text-brand-300"><?= $me ? esc($me->program_code . ' · Batch ' . $me->batch_year) : 'Alumni' ?></span></span>
                     <?= icon('selector', 'text-brand-300') ?>
                 </summary>
-                <div class="absolute bottom-full left-0 z-50 mb-2 w-full overflow-hidden rounded-xl border border-sand bg-white py-1 text-sm text-ink shadow-[var(--shadow-pop)]" style="transform-origin: bottom left">
+                <div class="absolute bottom-full left-0 z-50 mb-2 w-full overflow-hidden rounded-xl border-[1.5px] border-sand bg-white py-1 text-sm text-ink shadow-[var(--shadow-pop)]" style="transform-origin: bottom left">
                     <a href="<?= site_url('alumni/profile') ?>" class="flex items-center gap-2 px-4 py-2 hover:bg-cream"><?= icon('user-circle', 'text-brand-600') ?>My profile</a>
                     <a href="<?= site_url('alumni/privacy') ?>" class="flex items-center gap-2 px-4 py-2 hover:bg-cream"><?= icon('shield-lock', 'text-brand-600') ?>Privacy and my data</a>
                     <a href="<?= site_url('account/password') ?>" class="flex items-center gap-2 px-4 py-2 hover:bg-cream"><?= icon('key', 'text-brand-600') ?>Change password</a>
@@ -100,14 +100,14 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
     </aside>
 
     <div class="lg:pl-[17rem]">
-        <header class="sticky top-0 z-20 border-b border-sand bg-cream/90 backdrop-blur">
+        <header class="sticky top-0 z-20 border-b-[1.5px] border-sand bg-cream/90 backdrop-blur">
             <div class="flex items-center gap-3 px-4 py-3 sm:px-8">
                 <button id="sidebar-toggle" type="button" class="btn-secondary !px-2.5 lg:hidden" aria-label="Open menu" aria-controls="sidebar"><?= icon('menu-2', 'text-lg') ?></button>
                 <form action="<?= site_url('alumni/directory') ?>" method="get" class="relative max-w-md flex-1" role="search">
                     <?= icon('search', 'pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#6b7585]') ?>
                     <input type="search" name="q" placeholder="Search alumni by name, company or role" aria-label="Search alumni" class="input !rounded-full !bg-white !pl-10">
                 </form>
-                <a href="<?= site_url('alumni/notifications') ?>" class="relative ml-auto grid h-10 w-10 place-items-center rounded-full border border-sand bg-white text-brand-800 transition hover:border-gold-300 hover:text-gold-700" aria-label="Notifications<?= $unread ? " ({$unread} unread)" : '' ?>">
+                <a href="<?= site_url('alumni/notifications') ?>" class="relative ml-auto grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-sand bg-white text-brand-800 transition hover:border-gold-300 hover:text-gold-700" aria-label="Notifications<?= $unread ? " ({$unread} unread)" : '' ?>">
                     <?= icon('bell', 'text-lg') ?>
                     <?php if ($unread): ?><span class="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#9b2c2c] px-1 text-[10px] font-bold text-white ring-2 ring-cream"><?= $unread > 9 ? '9+' : $unread ?></span><?php endif ?>
                 </a>
@@ -116,7 +116,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
         </header>
 
         <?php if ($path !== '/alumni'): ?>
-            <div class="border-b border-sand bg-white/60 px-4 py-3 sm:px-8">
+            <div class="border-b-[1.5px] border-sand bg-white/60 px-4 py-3 sm:px-8">
                 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#6b7585]">
                     <?php foreach ($crumbs as $i => $c): ?>
                         <?php if ($i > 0): ?><?= icon('chevron-right', 'text-[12px]') ?><?php endif ?>
@@ -134,7 +134,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
         </main>
     </div>
 
-    <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-white/95 backdrop-blur lg:hidden" style="padding-bottom: env(safe-area-inset-bottom)" aria-label="Alumni (mobile)">
+    <nav class="fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-sand bg-white/95 backdrop-blur lg:hidden" style="padding-bottom: env(safe-area-inset-bottom)" aria-label="Alumni (mobile)">
         <div class="grid grid-cols-5">
             <?php foreach ([['/alumni', 'Home', 'home'], ['/alumni/career', 'Career', 'briefcase-2'], ['/alumni/surveys', 'Surveys', 'clipboard-check'], ['/alumni/events', 'Events', 'calendar-event'], ['/alumni/community', 'Community', 'messages']] as [$href, $label, $ic]): ?>
                 <?php $on = $active($href); ?>

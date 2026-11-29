@@ -32,7 +32,7 @@
 
 <?php if ($answered): ?>
     <h3 class="section-title mt-8 mb-3">Answered</h3>
-    <ul class="card divide-y divide-sand">
+    <ul class="card divide-y-[1.5px] divide-sand">
         <?php foreach ($answered as $a): ?>
             <li><a href="<?= site_url('alumni/surveys/' . $a->id) ?>" class="flex items-center gap-3 px-4 py-3 hover:bg-cream/60">
                 <span class="grid h-9 w-9 place-items-center rounded-full bg-emerald-50 text-emerald-700"><?= icon('check') ?></span>

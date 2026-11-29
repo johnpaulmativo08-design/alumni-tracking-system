@@ -59,11 +59,11 @@
 @utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .55rem 1.05rem; font-size: .875rem; line-height: 1.25rem; font-weight: 600; white-space: nowrap; transition: background-color .2s var(--ease-fluid), color .2s, border-color .2s, transform .15s var(--ease-fluid), box-shadow .2s; &:active { transform: translateY(1px); } &:disabled { cursor: not-allowed; opacity: .55; } }
 @utility btn-primary { @apply btn bg-brand-800 text-white shadow-[0_1px_0_rgb(255_255_255/.08)_inset] hover:bg-brand-700; }
 @utility btn-gold { @apply btn bg-gold-400 text-brand-900 hover:bg-gold-300; }
-@utility btn-secondary { @apply btn border border-sand bg-white text-brand-800 hover:border-brand-200 hover:bg-brand-50; }
+@utility btn-secondary { @apply btn border-[1.5px] border-sand bg-white text-brand-800 hover:border-brand-200 hover:bg-brand-50; }
 @utility btn-ghost { @apply btn text-brand-700 hover:bg-brand-50; }
 @utility btn-danger { @apply btn bg-[#9b2c2c] text-white hover:bg-[#822424]; }
 @utility btn-success { @apply btn bg-[#2f6b4f] text-white hover:bg-[#275a42]; }
-@utility btn-light { @apply btn border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20; }
+@utility btn-light { @apply btn border-[1.5px] border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20; }
 @utility btn-sm { padding: .375rem .75rem; font-size: .75rem; line-height: 1rem; }
 @utility btn-lg { padding: .8rem 1.5rem; font-size: 1rem; line-height: 1.5rem; }
 
@@ -76,7 +76,7 @@
 
 /* ---------- Surfaces ---------- */
 /* card = an object you can act on; panel = information only (flat, never lifts) */
-@utility card { @apply rounded-xl border border-sand bg-white shadow-[var(--shadow-card)]; }
+@utility card { @apply rounded-xl border-[1.5px] border-sand bg-white shadow-[var(--shadow-card)]; }
 @utility card-pad { @apply card p-5 sm:p-6; }
 @utility panel { @apply rounded-xl bg-cream-100/70 p-5; }
 @utility stat { @apply card p-5; }
@@ -85,10 +85,10 @@
 
 /* Widget = card with a titled header and an action footer (portal pattern) */
 @utility widget { @apply card flex flex-col overflow-hidden; }
-@utility widget-head { @apply flex items-center justify-between gap-3 border-b border-sand px-5 py-4; }
+@utility widget-head { @apply flex items-center justify-between gap-3 border-b-[1.5px] border-sand px-5 py-4; }
 @utility widget-title { @apply font-serif text-lg font-semibold text-brand-900; }
 @utility widget-body { @apply flex-1 px-5 py-4; }
-@utility widget-foot { @apply flex flex-wrap gap-2 border-t border-sand bg-cream/60 px-5 py-3; }
+@utility widget-foot { @apply flex flex-wrap gap-2 border-t-[1.5px] border-sand bg-cream/60 px-5 py-3; }
 
 /* ---------- Badges ---------- */
 @utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap; }
@@ -100,25 +100,25 @@
 @utility badge-gray { @apply badge bg-[#e9edf2] text-[#4d5869] ring-1 ring-[#e2ddd3]; }
 
 /* ---------- Forms ---------- */
-@utility input { @apply w-full rounded-lg border border-sand bg-white px-3.5 py-2.5 text-sm text-ink transition placeholder:text-[#a49d90] focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none; }
+@utility input { @apply w-full rounded-lg border-[1.5px] border-sand bg-white px-3.5 py-2.5 text-sm text-ink transition placeholder:text-[#a49d90] focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none; }
 @utility input-error { @apply border-[#c9645a] focus:border-[#b4483e] focus:ring-[#f6dcd8]; }
 @utility label { @apply mb-1.5 block text-sm font-medium text-[#3f3a31]; }
 
 /* ---------- Tables ---------- */
-@utility table-wrap { @apply overflow-hidden rounded-xl border border-sand bg-white shadow-[var(--shadow-card)]; }
+@utility table-wrap { @apply overflow-hidden rounded-xl border-[1.5px] border-sand bg-white shadow-[var(--shadow-card)]; }
 @utility data-table {
   @apply w-full text-left text-sm;
   & thead { @apply bg-brand-800 text-[11px] tracking-[0.08em] text-brand-100 uppercase; }
   & th { @apply px-4 py-3 font-semibold; }
   & td { @apply px-4 py-3; }
-  & tbody tr { @apply border-b border-sand transition-colors hover:bg-brand-50; }
+  & tbody tr { @apply border-b-[1.5px] border-sand transition-colors hover:bg-brand-50; }
   & tbody tr:last-child { border-bottom-width: 0; }
 }
 
 /* ---------- Tabs, nav, empty ---------- */
 @utility tab { @apply relative -mb-px inline-flex items-center gap-1.5 px-3 py-2.5 text-sm text-[#566173] transition-colors hover:text-brand-800; &::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: -1px; height: 2px; background: var(--color-gold-500); transform: scaleX(0); transition: transform .3s var(--ease-fluid); } }
 @utility tab-active { @apply font-semibold text-brand-900; &::after { transform: scaleX(1); } }
-@utility empty { @apply flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-sand bg-white/70 px-6 py-12 text-center; }
+@utility empty { @apply flex flex-col items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-sand bg-white/70 px-6 py-12 text-center; }
 @utility nav-link { @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] text-brand-100 transition-colors hover:bg-white/8 hover:text-white; }
 @utility nav-link-active { @apply bg-gold-400/15 font-semibold text-white; &::before { content: ""; position: absolute; left: -.75rem; top: .45rem; bottom: .45rem; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-gold-400); } }
 
@@ -203,7 +203,7 @@ details[data-menu] > div { transform-origin: top right; }
 @media (max-width: 639px) {
   .data-table thead { display: none; }
   .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
-  .data-table tbody tr { margin: .75rem; width: auto; border: 1px solid var(--color-sand) !important; border-radius: .75rem; background: #fff; padding: .5rem .25rem; box-shadow: var(--shadow-card); }
+  .data-table tbody tr { margin: .75rem; width: auto; border: 1.5px solid var(--color-sand) !important; border-radius: .75rem; background: #fff; padding: .5rem .25rem; box-shadow: var(--shadow-card); }
   .data-table td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .35rem .75rem !important; text-align: right !important; min-height: 2rem; }
   .data-table td::before { content: attr(data-label); flex-shrink: 0; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6b7585; text-align: left; }
   .data-table td[data-label=""]::before, .data-table td:not([data-label])::before { content: none; }

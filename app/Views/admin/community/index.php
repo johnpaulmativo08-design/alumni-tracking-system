@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
 <?php $kinds = \App\Controllers\Alumni\Community::KINDS; ?>
-<div class="mb-5 flex flex-wrap gap-1 border-b border-sand">
+<div class="mb-5 flex flex-wrap gap-1 border-b-[1.5px] border-sand">
     <?php foreach (['reported' => ['Reported', 'flag'], 'all' => ['All visible', 'messages'], 'hidden' => ['Hidden', 'eye-off']] as $k => [$l, $ic]): ?>
         <a href="<?= site_url('admin/community?view=' . $k) ?>" class="tab <?= $view === $k ? 'tab-active' : '' ?>"><?= icon($ic) ?><?= $l ?> <span class="badge-gray ml-1 !px-1.5"><?= (int) $counts[$k] ?></span></a>
     <?php endforeach ?>
@@ -11,7 +11,7 @@
 <?php else: ?>
     <div class="space-y-3">
         <?php foreach ($rows as $p): ?>
-            <article class="rounded-xl border bg-white p-5 <?= $p->report_count ? 'border-[#efc9c4]' : 'border-sand' ?>">
+            <article class="rounded-xl border-[1.5px] bg-white p-5 <?= $p->report_count ? 'border-[#efc9c4]' : 'border-sand' ?>">
                 <div class="flex flex-wrap items-start gap-3">
                     <?= initials_avatar($p->first_name, $p->last_name, 'h-10 w-10 text-sm') ?>
                     <div class="min-w-0 flex-1">

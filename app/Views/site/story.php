@@ -13,7 +13,7 @@
     <p class="mx-auto max-w-2xl px-4 text-sm text-[#6b7585]">Published <?= esc(date('F j, Y', strtotime($s->published_at))) ?> by the Office of Alumni Affairs</p>
 </article>
 <?php if ($more): ?>
-<section class="mx-auto mt-16 max-w-7xl border-t border-sand px-4 pt-12">
+<section class="mx-auto mt-16 max-w-7xl border-t-[1.5px] border-sand px-4 pt-12">
     <p class="eyebrow">More stories</p>
     <div class="mt-6 grid gap-6 md:grid-cols-3">
         <?php foreach ($more as $m): ?>

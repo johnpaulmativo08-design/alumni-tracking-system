@@ -32,7 +32,7 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
     </div>
 
     <!-- Main header -->
-    <header class="sticky top-0 z-30 border-b border-sand/80 bg-white/95 backdrop-blur">
+    <header class="sticky top-0 z-30 border-b-[1.5px] border-sand/80 bg-white/95 backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
             <a href="<?= site_url('/') ?>" class="flex items-center gap-3">
                 <?= view('partials/logo', ['size' => 'h-12 w-11']) ?>
@@ -55,7 +55,7 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
             <?php endif ?>
             <details data-menu class="relative ml-auto lg:hidden">
                 <summary class="btn-secondary cursor-pointer list-none" aria-label="Menu"><?= icon('menu-2', 'text-lg') ?>Menu</summary>
-                <div class="absolute right-0 z-40 mt-2 w-64 rounded-xl border border-sand bg-white p-2 shadow-[var(--shadow-pop)]">
+                <div class="absolute right-0 z-40 mt-2 w-64 rounded-xl border-[1.5px] border-sand bg-white p-2 shadow-[var(--shadow-pop)]">
                     <?php foreach ($links as [$href, $label]): ?>
                         <a href="<?= site_url(ltrim($href, '/')) ?>" class="block rounded-lg px-3 py-2 text-sm <?= $on($href) ? 'bg-brand-50 font-semibold text-brand-900' : 'hover:bg-cream' ?>"><?= esc($label) ?></a>
                     <?php endforeach ?>
@@ -93,7 +93,7 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
                 <ul class="space-y-2"><li><a class="hover:text-gold-300" href="<?= site_url('contact') ?>">Contact and support</a></li><li><a class="hover:text-gold-300" href="<?= site_url('privacy') ?>">Data Privacy Notice</a></li><li><a class="hover:text-gold-300" href="<?= site_url('login') ?>">Staff log in</a></li></ul>
             </div>
         </div>
-        <div class="border-t border-white/20">
+        <div class="border-t-[1.5px] border-white/20">
             <p class="mx-auto max-w-7xl px-4 py-5 text-xs text-brand-300">© <?= date('Y') ?> Northbridge State University Alumni Association. Demo project — fictional institution and data; illustrations are placeholders for official photography.</p>
         </div>
     </footer>

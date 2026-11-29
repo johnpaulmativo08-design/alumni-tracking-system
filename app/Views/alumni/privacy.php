@@ -19,14 +19,14 @@
             <form method="post" action="<?= site_url('alumni/privacy/request') ?>" class="mt-4 space-y-3">
                 <?= csrf_field() ?>
                 <div class="grid gap-2 sm:grid-cols-2">
-                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-sand p-3 text-sm has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50"><input type="radio" name="type" value="correction" checked class="mt-0.5 accent-brand-800"><span><span class="font-medium">Correct my records</span><span class="block text-xs text-stone-500">e.g. misspelled name, wrong birthdate</span></span></label>
-                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-sand p-3 text-sm has-[:checked]:border-red-400 has-[:checked]:bg-red-50"><input type="radio" name="type" value="deletion" class="mt-0.5 accent-red-700"><span><span class="font-medium">Delete my account</span><span class="block text-xs text-stone-500">Removes your profile; survey totals stay anonymous</span></span></label>
+                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] border-sand p-3 text-sm has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50"><input type="radio" name="type" value="correction" checked class="mt-0.5 accent-brand-800"><span><span class="font-medium">Correct my records</span><span class="block text-xs text-stone-500">e.g. misspelled name, wrong birthdate</span></span></label>
+                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] border-sand p-3 text-sm has-[:checked]:border-red-400 has-[:checked]:bg-red-50"><input type="radio" name="type" value="deletion" class="mt-0.5 accent-red-700"><span><span class="font-medium">Delete my account</span><span class="block text-xs text-stone-500">Removes your profile; survey totals stay anonymous</span></span></label>
                 </div>
                 <textarea name="details" rows="3" maxlength="2000" class="input" placeholder="Details (what should be corrected, or why you're leaving — optional for deletion)"><?= esc(old('details') ?? '') ?></textarea>
                 <button class="btn-secondary"><?= icon('send') ?>Send request</button>
             </form>
             <?php if ($requests): ?>
-                <ul class="mt-5 divide-y divide-sand border-t border-sand">
+                <ul class="mt-5 divide-y-[1.5px] divide-sand border-t-[1.5px] border-sand">
                     <?php foreach ($requests as $r): ?>
                         <li class="flex flex-wrap items-center gap-3 py-3 text-sm">
                             <span class="font-medium"><?= $r->type === 'deletion' ? 'Account deletion' : 'Correction' ?></span>

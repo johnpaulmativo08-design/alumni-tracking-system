@@ -35,7 +35,7 @@ $select = $canInvite;
 <?php endif ?>
 <div class="table-wrap">
     <?php if ($select): ?>
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-cream px-4 py-2 text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-sand bg-cream px-4 py-2 text-sm">
             <span class="text-stone-500">Invite = create a verified account and email a link to set a password. <?= number_format($invitable) ?> graduate(s) in this filter can be invited.</span>
             <div class="flex gap-2">
                 <button name="scope" value="selected" class="btn-secondary btn-sm" onclick="return confirm('Create accounts and send invites to the selected graduates?')">Invite selected</button>

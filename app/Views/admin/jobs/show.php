@@ -29,7 +29,7 @@
             <form method="post" action="<?= site_url("admin/jobs/{$j->id}/reject") ?>" class="space-y-2">
                 <?= csrf_field() ?>
                 <textarea name="reason" rows="2" maxlength="255" class="input text-sm" placeholder="Reason (emailed to the poster)"></textarea>
-                <button class="btn w-full border border-red-200 bg-white text-red-700 hover:bg-red-50"><?= icon('circle-x') ?>Reject</button>
+                <button class="btn w-full border-[1.5px] border-red-200 bg-white text-red-700 hover:bg-red-50"><?= icon('circle-x') ?>Reject</button>
             </form>
         <?php endif ?>
         <?php if ($j->status === 'approved'): ?>

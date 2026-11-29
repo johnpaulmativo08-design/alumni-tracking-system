@@ -6,7 +6,7 @@ $badge = ['verified' => 'bg-emerald-50 text-emerald-700', 'pending' => 'bg-amber
 $qs    = static fn (array $over) => site_url('admin/alumni') . '?' . http_build_query(array_filter($over + $filters));
 $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
 ?>
-<div class="mb-5 flex flex-wrap gap-1 border-b border-sand">
+<div class="mb-5 flex flex-wrap gap-1 border-b-[1.5px] border-sand">
     <?php foreach ($tabs as $key => $label): ?>
         <?php $n = $key === '' ? array_sum($counts) : ($counts[$key] ?? 0); $on = $filters['status'] === $key; ?>
         <a href="<?= esc($qs(['status' => $key, 'page' => null]), 'attr') ?>"
@@ -40,7 +40,7 @@ $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
 <?php if ($bulk): ?><form method="post" action="<?= site_url('admin/alumni/bulk-approve') ?>" id="bulk-form"><?= csrf_field() ?><?php endif ?>
 <div class="table-wrap">
     <?php if ($bulk): ?>
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-cream px-4 py-2 text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-sand bg-cream px-4 py-2 text-sm">
             <span class="text-stone-500">Bulk-approve only verifies accounts matched to the Registrar's list.</span>
             <button class="btn-success" onclick="return confirm('Verify the selected accounts?')">Approve selected</button>
         </div>

@@ -13,7 +13,7 @@
     <?php else: ?>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <?php foreach ($rows as $r): ?>
-                <div class="flex items-center gap-4 rounded-xl border border-sand bg-white p-4">
+                <div class="flex items-center gap-4 rounded-xl border-[1.5px] border-sand bg-white p-4">
                     <?= initials_avatar($r->first_name, $r->last_name, 'h-12 w-12 text-sm') ?>
                     <div class="min-w-0"><p class="font-semibold text-brand-900"><?= esc("{$r->first_name} {$r->last_name}") ?></p><p class="text-xs text-gold-700"><?= esc($r->program) ?> · Batch <?= esc($r->batch_year) ?></p><?php if ($r->headline): ?><p class="truncate text-sm text-[#566173]"><?= esc($r->headline) ?></p><?php endif ?></div>
                 </div>

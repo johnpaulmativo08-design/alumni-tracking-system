@@ -35,7 +35,7 @@ $return   = previous_url() && str_contains(previous_url(), '/admin/alumni?') ? p
             </form>
             <?php if ($a->verification_status === 'pending'): ?>
                 <details class="relative">
-                    <summary class="btn cursor-pointer list-none border border-red-200 bg-white text-red-700 hover:bg-red-50">Reject…</summary>
+                    <summary class="btn cursor-pointer list-none border-[1.5px] border-red-200 bg-white text-red-700 hover:bg-red-50">Reject…</summary>
                     <form method="post" action="<?= site_url("admin/alumni/{$a->id}/reject") ?>" class="absolute right-0 z-10 mt-2 w-80 space-y-2 card p-4 shadow-lg">
                         <?= csrf_field() ?><input type="hidden" name="return" value="<?= esc($return, 'attr') ?>">
                         <label for="reason" class="block text-sm font-medium">Reason (shown to the alumnus)</label>
@@ -67,7 +67,7 @@ $return   = previous_url() && str_contains(previous_url(), '/admin/alumni?') ? p
                     <tbody>
                         <?php foreach ($cmp as $label => [$mine, $theirs]): ?>
                             <?php $same = (string) $mine === (string) $theirs; ?>
-                            <tr class="border-t border-sand">
+                            <tr class="border-t-[1.5px] border-sand">
                                 <td class="py-2 text-stone-500"><?= esc($label) ?></td>
                                 <td class="py-2 <?= $same ? '' : 'font-medium text-amber-700' ?>"><?= esc($label === 'Program' ? $a->program_code : $mine) ?></td>
                                 <td class="py-2"><?= esc($label === 'Program' ? $a->program_code : $theirs) ?><?= $grad->honors && $label === 'Batch' ? ' · ' . esc($grad->honors) : '' ?></td>

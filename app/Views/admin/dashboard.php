@@ -35,9 +35,9 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
     <div>
         <div class="mb-3 flex items-end justify-between"><div><p class="eyebrow">Start here</p><h2 class="section-title mt-1"><?= $now ? 'Needs action now' : 'You\'re all caught up' ?></h2></div><?php if ($now): ?><span class="text-sm text-[#566173]"><?= count($now) ?> task<?= count($now) > 1 ? 's' : '' ?> waiting on you</span><?php endif ?></div>
         <?php if ($now): ?>
-            <ol class="overflow-hidden rounded-xl border border-sand bg-white">
+            <ol class="overflow-hidden rounded-xl border-[1.5px] border-sand bg-white">
                 <?php foreach ($now as $i => [$ic, $label, $n, $unit, $url, $cta]): ?>
-                    <li class="border-b border-sand last:border-0">
+                    <li class="border-b-[1.5px] border-sand last:border-0">
                         <a href="<?= site_url($url) ?>" class="group relative flex items-center gap-4 py-4 pr-4 pl-5 transition hover:bg-brand-50">
                             <span class="absolute inset-y-0 left-0 w-1 <?= $i === 0 ? 'bg-[#9b2c2c]' : 'bg-gold-400' ?>"></span>
                             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg <?= $i === 0 ? 'bg-[#f8e7e5] text-[#9b2c2c]' : 'bg-brand-50 text-gold-700' ?>"><?= icon($ic, 'text-xl') ?></span>
@@ -68,7 +68,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
 <?php endif ?>
 
 <!-- Institutional analytics band -->
-<section class="mt-8 overflow-hidden rounded-xl border border-sand bg-white">
+<section class="mt-8 overflow-hidden rounded-xl border-[1.5px] border-sand bg-white">
     <div class="grid lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div class="pattern-navy p-6 text-white">
             <p class="text-xs font-semibold tracking-[0.16em] text-gold-300 uppercase">Graduate employment rate</p>
@@ -76,7 +76,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
             <p class="mt-1 text-sm text-brand-200">of verified alumni are employed or self-employed</p>
         </div>
         <?php foreach ([$s0, $s1, $s3] as [$ic, $label, $value, $hint]): ?>
-            <div class="border-t border-sand p-6 lg:border-t-0 lg:border-l">
+            <div class="border-t-[1.5px] border-sand p-6 lg:border-t-0 lg:border-l">
                 <p class="text-xs font-semibold tracking-[0.12em] text-[#6b7585] uppercase"><?= esc($label) ?></p>
                 <p class="mt-2 font-serif text-4xl font-semibold text-brand-900"><?= esc($value) ?></p>
                 <p class="mt-1 text-sm text-[#566173]"><?= esc($hint) ?></p>
@@ -111,7 +111,7 @@ usort($now, static fn ($a, $b) => array_search($a[1], $urgentLabels, true) <=> a
         <div class="widget-head"><h2 class="widget-title">Latest registrations</h2><?php if ($recentPending): ?><a href="<?= site_url('admin/alumni?status=pending') ?>" class="go !text-xs">All <?= icon('arrow-right') ?></a><?php endif ?></div>
         <div class="widget-body !py-2">
             <?php if ($recentPending): ?>
-                <ul class="divide-y divide-sand">
+                <ul class="divide-y-[1.5px] divide-sand">
                     <?php foreach ($recentPending as $p): ?>
                         <li><a href="<?= site_url('admin/alumni/' . $p->id) ?>" class="group flex items-center gap-3 py-2.5">
                             <?= initials_avatar($p->first_name, $p->last_name, 'h-9 w-9 text-xs') ?>

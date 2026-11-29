@@ -5,7 +5,7 @@
     <?php if (! $items): ?><?= empty_state('news', 'No news yet') ?><?php endif ?>
     <?php foreach ($items as $i => $n): ?>
         <?php if ($i === 0): ?>
-            <a href="<?= site_url('news/' . $n->id) ?>" class="group mb-10 grid overflow-hidden rounded-xl border border-sand bg-white md:grid-cols-2">
+            <a href="<?= site_url('news/' . $n->id) ?>" class="group mb-10 grid overflow-hidden rounded-xl border-[1.5px] border-sand bg-white md:grid-cols-2">
                 <div class="photo aspect-[16/10] md:aspect-auto"><img src="<?= campus_img(['hall', 'graduation', 'reunion', 'library'][$n->id % 4]) ?>" alt=""></div>
                 <div class="p-8">
                     <p class="text-sm font-semibold text-gold-700"><?= $n->is_pinned ? 'Featured · ' : '' ?><?= esc(date('F j, Y', strtotime($n->published_at))) ?></p>
@@ -14,7 +14,7 @@
                     <span class="go mt-4">Read more <?= icon('arrow-right') ?></span>
                 </div>
             </a>
-            <div class="divide-y divide-sand border-y border-sand">
+            <div class="divide-y-[1.5px] divide-sand border-y-[1.5px] border-sand">
         <?php else: ?>
             <a href="<?= site_url('news/' . $n->id) ?>" class="group grid gap-1 py-6 sm:grid-cols-[9rem_1fr]">
                 <p class="text-sm font-semibold text-gold-700"><?= esc(date('M j, Y', strtotime($n->published_at))) ?></p>

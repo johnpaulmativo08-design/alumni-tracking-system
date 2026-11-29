@@ -3,7 +3,7 @@
 <?php
 $t     = $r['total'];
 $group = $r['group'];
-$after = '<div><span class="label">Group by</span><div class="flex rounded-xl border border-sand bg-white p-0.5 text-sm">'
+$after = '<div><span class="label">Group by</span><div class="flex rounded-xl border-[1.5px] border-sand bg-white p-0.5 text-sm">'
     . '<label class="cursor-pointer"><input type="radio" name="group" value="program" class="peer sr-only" ' . ($group === 'program' ? 'checked' : '') . '><span class="block rounded-lg px-3 py-1.5 peer-checked:bg-brand-800 peer-checked:text-white">Program</span></label>'
     . '<label class="cursor-pointer"><input type="radio" name="group" value="batch" class="peer sr-only" ' . ($group === 'batch' ? 'checked' : '') . '><span class="block rounded-lg px-3 py-1.5 peer-checked:bg-brand-800 peer-checked:text-white">Batch</span></label></div></div>';
 $pct = static fn ($v) => $v === null ? '—' : $v . '%';

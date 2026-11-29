@@ -9,12 +9,12 @@
         <p class="mt-1"><span class="badge-gold"><?= icon('school') ?>Batch <?= esc($a->batch_year) ?></span></p>
         <?php if ($a->city): ?><p class="mt-3 text-sm text-stone-500"><?= icon('map-pin') ?> <?= esc($a->city) ?><?= $a->province ? ', ' . esc($a->province) : '' ?></p><?php endif ?>
         <?php if ($a->privacy_show_contact): ?>
-            <div class="mt-4 space-y-2 border-t border-sand pt-4 text-left text-sm">
+            <div class="mt-4 space-y-2 border-t-[1.5px] border-sand pt-4 text-left text-sm">
                 <?php if ($a->email): ?><a href="mailto:<?= esc($a->email, 'attr') ?>" class="flex items-center gap-2 text-brand-700 hover:underline"><?= icon('mail') ?><span class="truncate"><?= esc($a->email) ?></span></a><?php endif ?>
                 <?php if ($a->contact_no): ?><p class="flex items-center gap-2"><?= icon('phone') ?><?= esc($a->contact_no) ?></p><?php endif ?>
             </div>
         <?php else: ?>
-            <p class="mt-4 border-t border-sand pt-4 text-xs text-stone-400"><?= icon('lock') ?> Contact details are private.</p>
+            <p class="mt-4 border-t-[1.5px] border-sand pt-4 text-xs text-stone-400"><?= icon('lock') ?> Contact details are private.</p>
         <?php endif ?>
     </aside>
     <section class="space-y-4">

@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('actions') ?><a href="<?= site_url('admin/events/new') ?>" class="btn-primary"><?= icon('plus') ?>New event</a><?= $this->endSection() ?>
 <?= $this->section('content') ?>
-<div class="mb-5 flex gap-1 border-b border-sand">
+<div class="mb-5 flex gap-1 border-b-[1.5px] border-sand">
     <a href="<?= site_url('admin/events') ?>" class="tab <?= $when === 'upcoming' ? 'tab-active' : '' ?>"><?= icon('calendar-event') ?>Upcoming</a>
     <a href="<?= site_url('admin/events?when=past') ?>" class="tab <?= $when === 'past' ? 'tab-active' : '' ?>"><?= icon('history') ?>Past</a>
 </div>

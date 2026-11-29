@@ -41,7 +41,7 @@ $val      = static function ($q) use ($old, $mine, $readonly) {
                         <div class="grid gap-2 sm:grid-cols-2">
                             <?php foreach ($q->options as $o): ?>
                                 <?php $on = in_array((string) $o->id, array_map('strval', $v), true); ?>
-                                <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 text-sm transition has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50 <?= $readonly ? 'cursor-default' : 'hover:border-brand-300' ?> border-sand">
+                                <label class="flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] px-3 py-2.5 text-sm transition has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50 <?= $readonly ? 'cursor-default' : 'hover:border-brand-300' ?> border-sand">
                                     <input type="<?= $q->type === 'single' ? 'radio' : 'checkbox' ?>" name="q[<?= $q->id ?>]<?= $q->type === 'multiple' ? '[]' : '' ?>" value="<?= $o->id ?>" <?= $on ? 'checked' : '' ?> <?= $readonly ? 'disabled' : '' ?> class="mt-0.5 accent-brand-800">
                                     <span><?= esc($o->label) ?></span>
                                 </label>
@@ -52,7 +52,7 @@ $val      = static function ($q) use ($old, $mine, $readonly) {
                             <?php foreach ([1 => 'Very dissatisfied', 2 => '', 3 => 'Neutral', 4 => '', 5 => 'Very satisfied'] as $n => $hint): ?>
                                 <label class="flex cursor-pointer flex-col items-center gap-1">
                                     <input type="radio" name="q[<?= $q->id ?>]" value="<?= $n ?>" <?= in_array((string) $n, array_map('strval', $v), true) ? 'checked' : '' ?> <?= $readonly ? 'disabled' : '' ?> class="peer sr-only">
-                                    <span class="grid h-12 w-12 place-items-center rounded-full border border-sand bg-white font-serif text-lg font-semibold text-brand-800 transition peer-checked:border-gold-500 peer-checked:bg-gold-400 peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500"><?= $n ?></span>
+                                    <span class="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-sand bg-white font-serif text-lg font-semibold text-brand-800 transition peer-checked:border-gold-500 peer-checked:bg-gold-400 peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500"><?= $n ?></span>
                                     <span class="h-4 text-[11px] text-stone-500"><?= esc($hint) ?></span>
                                 </label>
                             <?php endforeach ?>
@@ -68,7 +68,7 @@ $val      = static function ($q) use ($old, $mine, $readonly) {
         <?php endforeach ?>
 
         <?php if (! $readonly): ?>
-            <div class="sticky bottom-20 z-10 flex items-center justify-between gap-3 rounded-2xl border border-sand bg-white/95 p-4 shadow-[var(--shadow-pop)] backdrop-blur md:bottom-4">
+            <div class="sticky bottom-20 z-10 flex items-center justify-between gap-3 rounded-2xl border-[1.5px] border-sand bg-white/95 p-4 shadow-[var(--shadow-pop)] backdrop-blur md:bottom-4">
                 <p class="text-sm text-stone-500">You can only submit once.</p>
                 <button class="btn-primary"><?= icon('send') ?>Submit answers</button>
             </div>

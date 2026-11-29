@@ -27,7 +27,7 @@
             <div class="panel mt-6 text-sm"><?= icon('lock') ?> You can read the community now; posting opens once your account is verified.</div>
         <?php endif ?>
 
-        <div class="mt-6 mb-4 flex flex-wrap gap-1 border-b border-sand">
+        <div class="mt-6 mb-4 flex flex-wrap gap-1 border-b-[1.5px] border-sand">
             <a href="<?= site_url('alumni/community') ?>" class="tab <?= ! $kind && ! $mine ? 'tab-active' : '' ?>">All posts</a>
             <?php foreach ($kinds as $k => [$label, $ic]): ?><a href="<?= site_url('alumni/community?kind=' . $k) ?>" class="tab <?= $kind === $k ? 'tab-active' : '' ?>"><?= icon($ic) ?><?= $label ?>s</a><?php endforeach ?>
             <a href="<?= site_url('alumni/community?show=mine') ?>" class="tab <?= $mine ? 'tab-active' : '' ?>">My posts</a>
@@ -36,7 +36,7 @@
         <?php if (! $posts): ?><?= empty_state('messages', 'No posts here yet', 'Be the first to share something with your fellow alumni.') ?><?php endif ?>
         <div class="space-y-4">
             <?php foreach ($posts as $post): ?>
-                <article class="rounded-xl border border-sand bg-white p-5 shadow-[var(--shadow-card)]">
+                <article class="rounded-xl border-[1.5px] border-sand bg-white p-5 shadow-[var(--shadow-card)]">
                     <header class="flex items-start gap-3">
                         <?= initials_avatar($post->first_name, $post->last_name, 'h-10 w-10 text-sm', $post->photo_path ? site_url('media/photo/' . $post->author_id) : null) ?>
                         <div class="min-w-0 flex-1">

@@ -10,7 +10,7 @@
                     <span class="flex-1"><span class="block font-serif text-lg font-semibold text-brand-900"><?= esc($c->name) ?></span><span class="text-xs text-stone-500"><?= count($byCollege[$c->id] ?? []) ?> programs</span></span>
                     <?= icon('chevron-down', 'text-stone-400 transition group-open:rotate-180') ?>
                 </summary>
-                <div class="border-t border-sand">
+                <div class="border-t-[1.5px] border-sand">
                     <form method="post" action="<?= site_url('admin/programs/colleges/' . $c->id) ?>" class="flex flex-wrap items-end gap-2 bg-cream/50 px-4 py-3">
                         <?= csrf_field() ?>
                         <div><label class="label text-xs">Code</label><input name="code" value="<?= esc($c->code) ?>" class="input w-24 !py-1.5"></div>
@@ -29,7 +29,7 @@
                                     <td class="text-right">
                                         <details data-menu class="relative inline-block text-left">
                                             <summary class="btn-ghost btn-sm cursor-pointer list-none">Edit</summary>
-                                            <form method="post" action="<?= site_url('admin/programs/' . $p->id) ?>" class="absolute right-0 z-10 mt-1 w-80 space-y-2 rounded-2xl border border-sand bg-white p-4 shadow-[var(--shadow-pop)]">
+                                            <form method="post" action="<?= site_url('admin/programs/' . $p->id) ?>" class="absolute right-0 z-10 mt-1 w-80 space-y-2 rounded-2xl border-[1.5px] border-sand bg-white p-4 shadow-[var(--shadow-pop)]">
                                                 <?= csrf_field() ?><input type="hidden" name="college_id" value="<?= $c->id ?>">
                                                 <input name="code" value="<?= esc($p->code) ?>" class="input" aria-label="Code">
                                                 <input name="name" value="<?= esc($p->name) ?>" class="input" aria-label="Name">

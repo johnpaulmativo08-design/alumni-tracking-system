@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
 <?php $types = \App\Controllers\Alumni\Jobs::TYPES; ?>
-<div class="mb-5 flex flex-wrap gap-1 border-b border-sand">
+<div class="mb-5 flex flex-wrap gap-1 border-b-[1.5px] border-sand">
     <?php foreach (['pending' => ['In review', 'clock'], 'approved' => ['Live', 'circle-check'], 'rejected' => ['Rejected', 'circle-x'], 'closed' => ['Closed', 'lock']] as $k => [$l, $ic]): ?>
         <a href="<?= site_url('admin/jobs?status=' . $k) ?>" class="tab <?= $status === $k ? 'tab-active' : '' ?>"><?= icon($ic) ?><?= $l ?> <span class="ml-1 rounded-full bg-cream-100 px-1.5 text-xs"><?= (int) ($counts[$k] ?? 0) ?></span></a>
     <?php endforeach ?>

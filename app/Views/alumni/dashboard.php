@@ -39,7 +39,7 @@ $menus = [
             <h1 class="mt-1 font-serif text-3xl leading-tight font-semibold sm:text-[2.6rem]">Welcome back, <?= esc($profile->first_name) ?>.</h1>
             <p class="mt-2 text-brand-100"><?= esc($profile->program_name) ?></p>
             <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-gold-300/50 bg-gold-400/15 px-3 py-1 text-gold-200"><?= icon('school') ?>Class of <?= esc($profile->batch_year) ?></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-gold-300/50 bg-gold-400/15 px-3 py-1 text-gold-200"><?= icon('school') ?>Class of <?= esc($profile->batch_year) ?></span>
                 <?= status_badge($profile->verification_status) ?>
             </div>
         </div>
@@ -54,7 +54,7 @@ $menus = [
     <?php foreach ($menus as $label => $items): ?>
         <details data-menu class="relative">
             <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"><?= esc($label) ?><?= icon('chevron-down', 'text-brand-300') ?></summary>
-            <div class="absolute left-0 z-30 mt-2 w-64 rounded-xl border border-sand bg-white p-1.5 shadow-[var(--shadow-pop)]" style="transform-origin: top left">
+            <div class="absolute left-0 z-30 mt-2 w-64 rounded-xl border-[1.5px] border-sand bg-white p-1.5 shadow-[var(--shadow-pop)]" style="transform-origin: top left">
                 <?php foreach ($items as [$url, $text, $ic]): ?>
                     <a href="<?= site_url($url) ?>" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-cream"><?= icon($ic, 'text-lg text-gold-600') ?><?= esc($text) ?></a>
                 <?php endforeach ?>
@@ -64,14 +64,14 @@ $menus = [
 </nav>
 
 <?php if ($profile->verification_status === 'pending'): ?>
-    <div class="mt-5 flex items-start gap-3 rounded-xl border border-[#efd9a8] bg-[#fbf1dc] p-4 text-sm text-[#6b4a12]"><?= icon('hourglass', 'mt-0.5 text-lg') ?><div><p class="font-semibold">Your account is waiting for verification.</p><p>The Alumni Office checks new accounts against the Registrar's records, usually within 2–3 working days. Meanwhile, complete your profile and career details.</p></div></div>
+    <div class="mt-5 flex items-start gap-3 rounded-xl border-[1.5px] border-[#efd9a8] bg-[#fbf1dc] p-4 text-sm text-[#6b4a12]"><?= icon('hourglass', 'mt-0.5 text-lg') ?><div><p class="font-semibold">Your account is waiting for verification.</p><p>The Alumni Office checks new accounts against the Registrar's records, usually within 2–3 working days. Meanwhile, complete your profile and career details.</p></div></div>
 <?php elseif ($profile->verification_status === 'rejected'): ?>
-    <div class="mt-5 flex items-start gap-3 rounded-xl border border-[#efc9c4] bg-[#f8e7e5] p-4 text-sm text-[#7a2520]"><?= icon('alert-triangle', 'mt-0.5 text-lg') ?><div><p class="font-semibold">We couldn't verify your account.</p><p><?= esc($profile->rejection_reason ?: 'Please contact the Alumni Office.') ?></p></div></div>
+    <div class="mt-5 flex items-start gap-3 rounded-xl border-[1.5px] border-[#efc9c4] bg-[#f8e7e5] p-4 text-sm text-[#7a2520]"><?= icon('alert-triangle', 'mt-0.5 text-lg') ?><div><p class="font-semibold">We couldn't verify your account.</p><p><?= esc($profile->rejection_reason ?: 'Please contact the Alumni Office.') ?></p></div></div>
 <?php endif ?>
 
 <!-- Getting started -->
 <?php if ($done < count($checks)): ?>
-<section class="mt-6 rounded-xl border border-sand bg-white p-5 sm:p-6" aria-labelledby="steps-title">
+<section class="mt-6 rounded-xl border-[1.5px] border-sand bg-white p-5 sm:p-6" aria-labelledby="steps-title">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div><p class="eyebrow">Getting started</p><h2 id="steps-title" class="section-title mt-1">Your next steps</h2></div>
         <div class="flex items-center gap-3 text-sm text-[#566173]"><span><?= $done ?> of <?= count($checks) ?> done</span><span class="h-2 w-32 overflow-hidden rounded-full bg-cream-100"><span class="block h-full rounded-full bg-brand-500" style="width: <?= round($done / count($checks) * 100) ?>%"></span></span></div>
@@ -79,7 +79,7 @@ $menus = [
     <ol class="mt-4 grid gap-2 md:grid-cols-5">
         <?php foreach ($checks as $i => [$label, $ok, $url, $why, $cta]): ?>
             <?php $isNext = $i === $next; $locked = $i === 2 && ! $verified; ?>
-            <li class="flex flex-col rounded-lg border p-3 <?= $isNext ? 'border-gold-300 bg-brand-50' : ($ok ? 'border-transparent bg-cream/70' : 'border-sand') ?>">
+            <li class="flex flex-col rounded-lg border-[1.5px] p-3 <?= $isNext ? 'border-gold-300 bg-brand-50' : ($ok ? 'border-transparent bg-cream/70' : 'border-sand') ?>">
                 <span class="grid h-7 w-7 place-items-center rounded-full text-xs font-bold <?= $ok ? 'bg-[#2f6b4f] text-white' : ($isNext ? 'bg-brand-500 text-white' : 'bg-cream-100 text-[#6b7585]') ?>"><?= $ok ? icon('check') : ($locked ? icon('lock') : $i + 1) ?></span>
                 <p class="mt-2 text-sm font-semibold <?= $ok ? 'text-[#6b7585] line-through' : 'text-brand-900' ?>"><?= esc($label) ?></p>
                 <?php if (! $ok): ?><p class="mt-1 flex-1 text-xs text-[#566173]"><?= esc($why) ?></p><?php endif ?>
@@ -193,7 +193,7 @@ $menus = [
 <section class="mt-10">
     <div class="mb-5 flex items-end justify-between"><div><p class="eyebrow">From the Alumni Office</p><h2 class="section-title mt-1">News and announcements</h2></div><a href="<?= site_url('news') ?>" class="go">All news <?= icon('arrow-right') ?></a></div>
     <div class="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <a href="<?= site_url('alumni/announcements/' . $lead->id) ?>" class="group overflow-hidden rounded-xl border border-sand bg-white">
+        <a href="<?= site_url('alumni/announcements/' . $lead->id) ?>" class="group overflow-hidden rounded-xl border-[1.5px] border-sand bg-white">
             <div class="photo h-52"><img src="<?= campus_img('reunion') ?>" alt=""></div>
             <div class="p-6">
                 <p class="text-sm font-semibold text-gold-700"><?= $lead->is_pinned ? 'Featured · ' : '' ?><?= esc(date('F j, Y', strtotime($lead->published_at))) ?></p>
@@ -201,7 +201,7 @@ $menus = [
                 <p class="mt-2 line-clamp-3 text-[#4d5869]"><?= esc($lead->body) ?></p>
             </div>
         </a>
-        <div class="divide-y divide-sand border-y border-sand">
+        <div class="divide-y-[1.5px] divide-sand border-y-[1.5px] border-sand">
             <?php foreach (array_slice($announcements, 1) as $a): ?>
                 <a href="<?= site_url('alumni/announcements/' . $a->id) ?>" class="group block py-4">
                     <p class="text-xs font-semibold text-gold-700"><?= esc(date('M j, Y', strtotime($a->published_at))) ?></p>

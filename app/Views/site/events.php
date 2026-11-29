@@ -20,7 +20,7 @@
     </div>
     <?php if ($past): ?>
         <h2 class="section-title mt-14 mb-5">Recent events</h2>
-        <div class="divide-y divide-sand border-y border-sand">
+        <div class="divide-y-[1.5px] divide-sand border-y-[1.5px] border-sand">
             <?php foreach ($past as $e): ?>
                 <div class="flex items-center gap-4 py-4"><?= view('partials/date_tile', ['date' => $e->starts_at, 'dark' => false]) ?><div><p class="font-semibold text-brand-900"><?= esc($e->title) ?></p><p class="text-sm text-[#566173]"><?= (int) $e->going ?> attended · <?= esc($e->venue) ?></p></div></div>
             <?php endforeach ?>

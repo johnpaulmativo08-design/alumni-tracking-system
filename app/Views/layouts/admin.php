@@ -102,7 +102,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
                 </div>
             <?php endforeach ?>
         </nav>
-        <div class="border-t border-white/20 p-3">
+        <div class="border-t-[1.5px] border-white/20 p-3">
             <div class="flex items-center gap-3 rounded-lg px-2 py-2">
                 <span class="grid h-9 w-9 place-items-center rounded-full bg-gold-400 text-sm font-bold text-brand-900"><?= esc(mb_strtoupper(mb_substr($name, 0, 1))) ?></span>
                 <span class="min-w-0 flex-1 leading-tight"><span class="block truncate text-sm font-medium"><?= esc($name) ?></span><span class="block truncate text-xs text-brand-300"><?= esc($roleTitle) ?></span></span>
@@ -113,7 +113,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
     </aside>
 
     <div class="lg:pl-[17rem]">
-        <header class="sticky top-0 z-20 border-b border-sand bg-cream/90 backdrop-blur">
+        <header class="sticky top-0 z-20 border-b-[1.5px] border-sand bg-cream/90 backdrop-blur">
             <div class="flex items-center gap-3 px-4 py-3 sm:px-8">
                 <button id="sidebar-toggle" type="button" class="btn-secondary !px-2.5 lg:hidden" aria-label="Open menu" aria-controls="sidebar"><?= icon('menu-2', 'text-lg') ?></button>
                 <?php if ($user->can('alumni.view')): ?>
@@ -127,7 +127,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
         </header>
 
         <?php if (empty($hideMasthead)): ?>
-            <div class="border-b border-sand bg-white px-4 pt-5 pb-5 sm:px-8">
+            <div class="border-b-[1.5px] border-sand bg-white px-4 pt-5 pb-5 sm:px-8">
                 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#6b7585]">
                     <?php foreach ($crumbs as $i => $c): ?>
                         <?php if ($i > 0): ?><?= icon('chevron-right', 'text-[12px]') ?><?php endif ?>

@@ -29,7 +29,7 @@
             [(string) $facts['programs'], 'degree programs in ' . $facts['colleges'] . ' colleges', 'books'],
             [$facts['rate'] !== null ? $facts['rate'] . '%' : '—', 'of alumni in the workforce are employed', 'briefcase'],
         ] as $i => [$n, $l, $ic]): ?>
-            <div class="flex items-center gap-4 p-6 <?= $i ? 'border-t border-sand sm:border-t-0 sm:border-l' : '' ?>">
+            <div class="flex items-center gap-4 p-6 <?= $i ? 'border-t-[1.5px] border-sand sm:border-t-0 sm:border-l' : '' ?>">
                 <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-50 text-gold-600"><?= icon($ic, 'text-2xl') ?></span>
                 <div><p class="font-serif text-3xl leading-none font-semibold text-brand-900"><?= esc($n) ?></p><p class="mt-1 text-sm text-[#566173]"><?= esc($l) ?></p></div>
             </div>
@@ -91,7 +91,7 @@
     <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div>
             <?= view('partials/section_head', ['eyebrow' => 'From the Alumni Office', 'heading' => 'News and announcements', 'link' => 'news', 'linkLabel' => 'All news']) ?>
-            <div class="divide-y divide-sand border-y border-sand">
+            <div class="divide-y-[1.5px] divide-sand border-y-[1.5px] border-sand">
                 <?php foreach ($news as $n): ?>
                     <a href="<?= site_url('news/' . $n->id) ?>" class="group grid gap-1 py-5 sm:grid-cols-[7rem_1fr]">
                         <p class="text-sm font-semibold text-gold-700"><?= esc(date('M j, Y', strtotime($n->published_at))) ?></p>
@@ -131,7 +131,7 @@
                 <p class="mt-3 max-w-lg text-brand-100">Each year, graduates tell us where their degree has taken them. The answers guide curriculum reviews and CHED accreditation — and it takes about five minutes.</p>
                 <a href="<?= site_url(auth()->loggedIn() ? 'alumni/surveys' : 'register') ?>" class="btn-gold mt-6"><?= auth()->loggedIn() ? 'Answer the tracer study' : 'Join to take part' ?> <?= icon('arrow-right') ?></a>
             </div>
-            <div class="self-end rounded-xl border border-white/15 bg-white/10 p-6 backdrop-blur">
+            <div class="self-end rounded-xl border-[1.5px] border-white/15 bg-white/10 p-6 backdrop-blur">
                 <p class="text-sm text-brand-100">How joining works</p>
                 <ol class="mt-3 space-y-3 text-sm">
                     <?php foreach (['Sign up with your student number and birthdate.', 'The Alumni Office verifies your record.', 'Your alumni portal, events and services open up.'] as $i => $s): ?>

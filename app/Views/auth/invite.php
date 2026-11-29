@@ -19,7 +19,7 @@
         <label for="password_confirm" class="label">Confirm password</label>
         <input type="password" id="password_confirm" name="password_confirm" autocomplete="new-password" required class="<?= $input ?>">
     </div>
-    <label class="flex items-start gap-3 rounded-xl border border-sand bg-cream p-3 text-sm">
+    <label class="flex items-start gap-3 rounded-xl border-[1.5px] border-sand bg-cream p-3 text-sm">
         <input type="checkbox" name="consent" value="1" required class="mt-0.5 h-4 w-4 rounded border-sand accent-brand-800">
         <span>I have read the <a href="<?= site_url('privacy') ?>" target="_blank" class="font-medium text-brand-700 underline-offset-2 hover:underline">Data Privacy Notice</a> and allow Northbridge State University to process my personal data for alumni tracking (RA 10173).</span>
     </label>

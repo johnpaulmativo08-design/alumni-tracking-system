@@ -30,7 +30,7 @@ $url = 'alumni/career/' . $type . ($r ? "/{$r->id}" : '');
             <?= ui_input('rating', 'Rating % (optional)', $r->rating ?? null, ['type' => 'number', 'step' => '0.01', 'min' => 0, 'max' => 100, 'inputmode' => 'decimal']) ?>
         </div>
     <?php endif ?>
-    <div class="flex justify-end gap-2 border-t border-sand pt-4">
+    <div class="flex justify-end gap-2 border-t-[1.5px] border-sand pt-4">
         <a href="<?= site_url('alumni/career') ?>" class="btn-ghost">Cancel</a>
         <button type="submit" class="btn-primary">Save</button>
     </div>

@@ -23,7 +23,7 @@
                     </div>
                     <details data-menu class="relative">
                         <summary class="btn-ghost btn-sm cursor-pointer list-none" aria-label="More actions"><?= icon('dots') ?></summary>
-                        <div class="absolute right-0 z-10 mt-1 w-48 rounded-xl border border-sand bg-white py-1 text-sm shadow-[var(--shadow-pop)]">
+                        <div class="absolute right-0 z-10 mt-1 w-48 rounded-xl border-[1.5px] border-sand bg-white py-1 text-sm shadow-[var(--shadow-pop)]">
                             <a href="<?= site_url("admin/surveys/{$s->id}/edit") ?>" class="flex items-center gap-2 px-3 py-2 hover:bg-cream"><?= icon('settings') ?>Settings</a>
                             <a href="<?= site_url("admin/surveys/{$s->id}") ?>" class="flex items-center gap-2 px-3 py-2 hover:bg-cream"><?= icon('list-details') ?>Questions</a>
                             <a href="<?= site_url("admin/surveys/{$s->id}/export") ?>" class="flex items-center gap-2 px-3 py-2 hover:bg-cream"><?= icon('download') ?>Export CSV</a>

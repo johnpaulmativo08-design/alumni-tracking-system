@@ -64,7 +64,7 @@ if (! function_exists('page_guide_bar')) {
             return '';
         }
 
-        return '<div class="mb-6 flex items-start gap-3 rounded-xl border border-sand bg-white px-4 py-3 text-sm text-stone-600 shadow-[var(--shadow-card)]">'
+        return '<div class="mb-6 flex items-start gap-3 rounded-xl border-[1.5px] border-sand bg-white px-4 py-3 text-sm text-stone-600 shadow-[var(--shadow-card)]">'
             . '<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gold-50 text-gold-600">' . icon($g[0], 'text-lg') . '</span>'
             . '<p class="pt-1.5">' . esc($g[1]) . '</p></div>';
     }
