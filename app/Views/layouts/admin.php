@@ -102,7 +102,7 @@ $name  = $user->username ?? strstr((string) $user->email, '@', true);
                 </div>
             <?php endforeach ?>
         </nav>
-        <div class="border-t border-white/10 p-3">
+        <div class="border-t border-white/20 p-3">
             <div class="flex items-center gap-3 rounded-lg px-2 py-2">
                 <span class="grid h-9 w-9 place-items-center rounded-full bg-gold-400 text-sm font-bold text-brand-900"><?= esc(mb_strtoupper(mb_substr($name, 0, 1))) ?></span>
                 <span class="min-w-0 flex-1 leading-tight"><span class="block truncate text-sm font-medium"><?= esc($name) ?></span><span class="block truncate text-xs text-brand-300"><?= esc($roleTitle) ?></span></span>

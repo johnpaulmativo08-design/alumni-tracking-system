@@ -80,7 +80,7 @@ $avatar = $me ? initials_avatar($me->first_name, $me->last_name, 'h-9 w-9 text-s
                 </div>
             <?php endforeach ?>
         </nav>
-        <div class="border-t border-white/10 p-3">
+        <div class="border-t border-white/20 p-3">
             <details data-menu class="relative">
                 <summary class="flex cursor-pointer list-none items-center gap-3 rounded-lg px-2 py-2 hover:bg-white/5">
                     <?= $avatar ?>

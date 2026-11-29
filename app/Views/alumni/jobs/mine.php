@@ -5,7 +5,7 @@
 <?php if (! $rows): ?>
     <?= empty_state('building-store', 'Hiring at your company?', 'Share openings with fellow Northbridgers. The Alumni Office reviews each post first.', '<a href="' . site_url('alumni/jobs/new') . '" class="btn-primary">Post a job</a>') ?>
 <?php else: ?>
-    <ul class="card divide-y divide-cream-100">
+    <ul class="card divide-y divide-sand">
         <?php foreach ($rows as $j): ?>
             <li class="flex flex-wrap items-center gap-3 p-4">
                 <div class="min-w-0 flex-1"><a href="<?= site_url('alumni/jobs/' . $j->id) ?>" class="font-medium hover:underline"><?= esc($j->title) ?></a><p class="text-sm text-stone-500"><?= esc($j->company) ?> · <?= esc(time_ago($j->created_at)) ?></p></div>

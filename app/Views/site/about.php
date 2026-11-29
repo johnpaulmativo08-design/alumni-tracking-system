@@ -36,7 +36,7 @@
                 ['heart-handshake', 'Giving back', 'The Alumni Scholarship Fund supports deserving students every school year.'],
                 ['award', 'Recognition', 'The Outstanding Alumni Awards honor graduates who made their mark in their profession and community.'],
             ] as [$ic, $t, $d]): ?>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-6">
+                <div class="rounded-xl border border-white/20 bg-white/5 p-6">
                     <?= icon($ic, 'text-3xl text-gold-300') ?>
                     <p class="mt-4 font-serif text-xl font-semibold text-white"><?= esc($t) ?></p>
                     <p class="mt-2 text-sm leading-relaxed text-brand-200"><?= esc($d) ?></p>

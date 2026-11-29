@@ -39,7 +39,7 @@ $url = $r ? "alumni/career/jobs/{$r->id}" : 'alumni/career/jobs';
         <div id="end-date"><?= ui_input('end_date', 'End date', $r->end_date ?? null, ['type' => 'date', 'max' => date('Y-m-d')]) ?></div>
     </div>
 
-    <div class="flex justify-end gap-2 border-t border-stone-100 pt-4">
+    <div class="flex justify-end gap-2 border-t border-sand pt-4">
         <a href="<?= site_url('alumni/career') ?>" class="btn-ghost">Cancel</a>
         <button type="submit" class="btn-primary">Save</button>
     </div>

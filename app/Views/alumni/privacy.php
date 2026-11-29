@@ -26,7 +26,7 @@
                 <button class="btn-secondary"><?= icon('send') ?>Send request</button>
             </form>
             <?php if ($requests): ?>
-                <ul class="mt-5 divide-y divide-cream-100 border-t border-cream-100">
+                <ul class="mt-5 divide-y divide-sand border-t border-sand">
                     <?php foreach ($requests as $r): ?>
                         <li class="flex flex-wrap items-center gap-3 py-3 text-sm">
                             <span class="font-medium"><?= $r->type === 'deletion' ? 'Account deletion' : 'Correction' ?></span>

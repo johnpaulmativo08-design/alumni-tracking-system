@@ -10,7 +10,7 @@
                     <span class="flex-1"><span class="block font-serif text-lg font-semibold text-brand-900"><?= esc($c->name) ?></span><span class="text-xs text-stone-500"><?= count($byCollege[$c->id] ?? []) ?> programs</span></span>
                     <?= icon('chevron-down', 'text-stone-400 transition group-open:rotate-180') ?>
                 </summary>
-                <div class="border-t border-cream-100">
+                <div class="border-t border-sand">
                     <form method="post" action="<?= site_url('admin/programs/colleges/' . $c->id) ?>" class="flex flex-wrap items-end gap-2 bg-cream/50 px-4 py-3">
                         <?= csrf_field() ?>
                         <div><label class="label text-xs">Code</label><input name="code" value="<?= esc($c->code) ?>" class="input w-24 !py-1.5"></div>

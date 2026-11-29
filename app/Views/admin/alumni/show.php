@@ -67,7 +67,7 @@ $return   = previous_url() && str_contains(previous_url(), '/admin/alumni?') ? p
                     <tbody>
                         <?php foreach ($cmp as $label => [$mine, $theirs]): ?>
                             <?php $same = (string) $mine === (string) $theirs; ?>
-                            <tr class="border-t border-stone-100">
+                            <tr class="border-t border-sand">
                                 <td class="py-2 text-stone-500"><?= esc($label) ?></td>
                                 <td class="py-2 <?= $same ? '' : 'font-medium text-amber-700' ?>"><?= esc($label === 'Program' ? $a->program_code : $mine) ?></td>
                                 <td class="py-2"><?= esc($label === 'Program' ? $a->program_code : $theirs) ?><?= $grad->honors && $label === 'Batch' ? ' · ' . esc($grad->honors) : '' ?></td>
@@ -85,7 +85,7 @@ $return   = previous_url() && str_contains(previous_url(), '/admin/alumni?') ? p
             <?php if (! $jobs): ?><p class="text-sm text-stone-500">Nothing recorded.</p><?php endif ?>
             <ol class="space-y-3">
                 <?php foreach ($jobs as $j): ?>
-                    <li class="border-l-2 <?= $j->is_current ? 'border-brand-500' : 'border-stone-200' ?> pl-3 text-sm">
+                    <li class="border-l-2 <?= $j->is_current ? 'border-brand-500' : 'border-sand' ?> pl-3 text-sm">
                         <p class="font-medium"><?= esc($j->position ?: ui_label('employmentStatus', $j->employment_status)) ?><?= $j->is_current ? ' <span class="ml-1 text-xs text-brand-700">Current</span>' : '' ?></p>
                         <?php if ($j->employer_name): ?><p class="text-stone-600"><?= esc($j->employer_name) ?> · <?= esc($j->industry) ?> · <?= esc($j->location_type === 'abroad' ? $j->country : 'Philippines') ?></p><?php endif ?>
                         <p class="text-xs text-stone-400"><?= esc($j->start_date ? date('M Y', strtotime($j->start_date)) : '') ?> – <?= esc($j->is_current ? 'Present' : ($j->end_date ? date('M Y', strtotime($j->end_date)) : '—')) ?></p>

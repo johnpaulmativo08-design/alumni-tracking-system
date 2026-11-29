@@ -93,7 +93,7 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
                 <ul class="space-y-2"><li><a class="hover:text-gold-300" href="<?= site_url('contact') ?>">Contact and support</a></li><li><a class="hover:text-gold-300" href="<?= site_url('privacy') ?>">Data Privacy Notice</a></li><li><a class="hover:text-gold-300" href="<?= site_url('login') ?>">Staff log in</a></li></ul>
             </div>
         </div>
-        <div class="border-t border-white/10">
+        <div class="border-t border-white/20">
             <p class="mx-auto max-w-7xl px-4 py-5 text-xs text-brand-300">© <?= date('Y') ?> Northbridge State University Alumni Association. Demo project — fictional institution and data; illustrations are placeholders for official photography.</p>
         </div>
     </footer>

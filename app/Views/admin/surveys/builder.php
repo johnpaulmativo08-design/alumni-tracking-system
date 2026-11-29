@@ -46,7 +46,7 @@ $section = null;
                     <?php endif ?>
                     <?= icon('chevron-down', 'mt-1.5 text-stone-400 transition group-open:rotate-180') ?>
                 </summary>
-                <div class="border-t border-cream-100 p-4">
+                <div class="border-t border-sand p-4">
                     <?php if ($q->options): ?>
                         <ul class="mb-4 space-y-1 text-sm text-stone-600"><?php foreach ($q->options as $o): ?><li class="flex items-center gap-2"><?= icon($q->type === 'multiple' ? 'square' : 'circle', 'text-stone-300') ?><?= esc($o->label) ?></li><?php endforeach ?></ul>
                     <?php endif ?>
@@ -65,7 +65,7 @@ $section = null;
                 <h3 class="section-title mb-4">Add a question</h3>
                 <?= view('admin/surveys/_question_form', ['survey' => $survey, 'q' => null, 'types' => $types]) ?>
                 <?php if ($questions): ?>
-                    <form method="post" action="<?= site_url("admin/surveys/{$survey->id}/template") ?>" class="mt-4 border-t border-cream-100 pt-4"><?= csrf_field() ?><button class="btn-secondary btn-sm w-full" data-confirm="Append the 18 CHED tracer questions?"><?= icon('certificate') ?>Append CHED template</button></form>
+                    <form method="post" action="<?= site_url("admin/surveys/{$survey->id}/template") ?>" class="mt-4 border-t border-sand pt-4"><?= csrf_field() ?><button class="btn-secondary btn-sm w-full" data-confirm="Append the 18 CHED tracer questions?"><?= icon('certificate') ?>Append CHED template</button></form>
                 <?php endif ?>
             </div>
         </aside>

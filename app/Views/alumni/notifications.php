@@ -13,7 +13,7 @@
     <?php else: ?>
         <ul class="overflow-hidden rounded-xl border border-sand bg-white">
             <?php foreach ($items as $n): ?>
-                <li class="border-b border-cream-100 last:border-0">
+                <li class="border-b border-sand last:border-0">
                     <a href="<?= site_url('alumni/notifications/' . $n->id) ?>" class="flex items-start gap-4 px-5 py-4 transition hover:bg-brand-50 <?= $n->read_at ? '' : 'bg-brand-50/50' ?>">
                         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full <?= $n->read_at ? 'bg-cream-100 text-[#6b7585]' : 'bg-brand-800 text-gold-300' ?>"><?= icon($iconFor[$n->type] ?? 'bell', 'text-lg') ?></span>
                         <span class="min-w-0 flex-1">

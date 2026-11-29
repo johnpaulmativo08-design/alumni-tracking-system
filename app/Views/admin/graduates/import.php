@@ -72,7 +72,7 @@
                 <?php if (! $show): ?><tr><td colspan="5" class="px-4 py-8 text-center text-stone-500">Every row already matches the list — nothing to import.</td></tr><?php endif ?>
             </tbody>
         </table>
-        <?php if (count($show) > 300): ?><p class="border-t border-stone-100 px-4 py-2 text-xs text-stone-500">Showing the first 300 of <?= count($show) ?> rows.</p><?php endif ?>
+        <?php if (count($show) > 300): ?><p class="border-t border-sand px-4 py-2 text-xs text-stone-500">Showing the first 300 of <?= count($show) ?> rows.</p><?php endif ?>
     </div>
 <?php endif ?>
 <?= $this->endSection() ?>
