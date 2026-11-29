@@ -212,3 +212,51 @@ if (! function_exists('story_img')) {
         return campus_img(['graduation', 'hall', 'reunion', 'library', 'careers', 'interview'][$seed % 6]);
     }
 }
+
+if (! function_exists('pill_tabs')) {
+    /**
+     * Rounded filter pills with counts. $items = [[url, label, icon, count|null, active], ...]
+     */
+    function pill_tabs(array $items, string $label = 'Filter'): string
+    {
+        $out = '<nav aria-label="' . esc($label, 'attr') . '" class="mb-6 flex flex-wrap gap-2">';
+        foreach ($items as [$url, $text, $ic, $count, $on]) {
+            $cls = $on ? 'bg-brand-800 text-white ring-brand-800 shadow-[var(--shadow-card)]' : 'bg-white text-[#4d5869] ring-sand hover:text-brand-800 hover:ring-brand-300';
+            $num = $count === null ? '' : '<span class="rounded-full px-1.5 py-px text-xs font-bold ' . ($on ? 'bg-white/20 text-white' : 'bg-[#eef1f5] text-[#4d5869]') . '">' . number_format((int) $count) . '</span>';
+            $out .= '<a href="' . esc($url, 'attr') . '" class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ring-[1.5px] transition ' . $cls . '"' . ($on ? ' aria-current="page"' : '') . '>' . icon($ic) . esc($text) . $num . '</a>';
+        }
+
+        return $out . '</nav>';
+    }
+}
+
+if (! function_exists('progress_ring')) {
+    /** Circular percentage meter (SVG). $tone is a Tailwind stroke class. */
+    function progress_ring(int $pct, string $tone = 'stroke-brand-500', string $size = 'h-20 w-20', string $caption = ''): string
+    {
+        $pct = max(0, min(100, $pct));
+        $c   = 2 * M_PI * 15.5;
+
+        return '<div class="relative ' . $size . ' shrink-0" role="img" aria-label="' . $pct . '%' . ($caption ? ' ' . esc($caption, 'attr') : '') . '">'
+            . '<svg viewBox="0 0 36 36" class="h-full w-full -rotate-90"><circle cx="18" cy="18" r="15.5" fill="none" class="stroke-[#e8ecf2]" stroke-width="3.5"/>'
+            . '<circle cx="18" cy="18" r="15.5" fill="none" class="' . $tone . ' transition-[stroke-dashoffset] duration-700" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="' . round($c, 2) . '" stroke-dashoffset="' . round($c * (1 - $pct / 100), 2) . '"/></svg>'
+            . '<span class="absolute inset-0 grid place-items-center text-center leading-none"><span><span class="block font-serif text-lg font-semibold text-brand-900">' . $pct . '%</span>'
+            . ($caption ? '<span class="mt-0.5 block text-[10px] font-medium tracking-wide text-[#6b7585] uppercase">' . esc($caption) . '</span>' : '') . '</span></span></div>';
+    }
+}
+
+if (! function_exists('summary_strip')) {
+    /** Row of headline figures for a module page. $items = [[icon, value, label, tone], ...] tone: brand|gold|green|red|violet */
+    function summary_strip(array $items): string
+    {
+        $tones = ['brand' => 'bg-brand-800 text-gold-300', 'gold' => 'bg-gold-100 text-gold-800', 'green' => 'bg-emerald-50 text-emerald-700', 'red' => 'bg-[#f8e7e5] text-[#8a2a24]', 'violet' => 'bg-violet-50 text-violet-700'];
+        $cols  = [2 => 'lg:grid-cols-2', 3 => 'lg:grid-cols-3', 4 => 'lg:grid-cols-4', 5 => 'lg:grid-cols-5'][count($items)] ?? 'lg:grid-cols-4';
+        $out   = '<div class="mb-6 grid grid-cols-2 gap-3 ' . $cols . '">';
+        foreach ($items as [$ic, $value, $label, $tone]) {
+            $out .= '<div class="card flex items-center gap-3 p-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl ' . ($tones[$tone] ?? $tones['brand']) . '">' . icon($ic, 'text-xl') . '</span>'
+                . '<div class="min-w-0"><p class="font-serif text-2xl leading-none font-semibold text-brand-900">' . esc((string) $value) . '</p><p class="mt-1 truncate text-xs font-medium text-[#6b7585]">' . esc($label) . '</p></div></div>';
+        }
+
+        return $out . '</div>';
+    }
+}
