@@ -29,8 +29,12 @@ $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
         <?php foreach (range((int) date('Y'), 2018) as $y): ?><option value="<?= $y ?>" <?= $filters['batch'] === $y ? 'selected' : '' ?>><?= $y ?></option><?php endforeach ?>
     </select>
     <select name="sort" class="input w-auto" aria-label="Sort by" onchange="this.form.submit()">
-        <?php $current = $filters['sort'] ?: ($filters['status'] === 'pending' ? 'oldest' : 'name'); ?>
-        <?php foreach (['recent' => 'Recently added', 'name' => 'Name (A–Z)', 'oldest' => 'Oldest sign-ups first'] as $k => $l): ?>
+        <?php
+        $current  = $filters['sort'] ?: (['pending' => 'oldest', 'verified' => 'reviewed'][$filters['status']] ?? 'name');
+        $sortOpts = ($filters['status'] === 'pending' ? [] : ['reviewed' => ['verified' => 'Recently approved', 'rejected' => 'Recently rejected'][$filters['status']] ?? 'Recently approved or rejected'])
+            + ['recent' => 'Recently signed up', 'name' => 'Name (A–Z)', 'oldest' => 'Oldest sign-ups first'];
+        ?>
+        <?php foreach ($sortOpts as $k => $l): ?>
             <option value="<?= $k ?>" <?= $current === $k ? 'selected' : '' ?>><?= $l ?></option>
         <?php endforeach ?>
     </select>
@@ -72,7 +76,7 @@ $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
                         <td class="px-4 py-3 font-mono text-xs text-stone-600"><?= esc($r->student_no) ?></td>
                         <td class="px-4 py-3"><?= esc($r->program) ?></td>
                         <td class="px-4 py-3"><?= esc($r->batch_year) ?></td>
-                        <td class="px-4 py-3"><?= status_badge($r->verification_status) ?></td>
+                        <td class="px-4 py-3"><?= status_badge($r->verification_status) ?><?php if ($r->verification_status !== 'pending' && $r->verified_at): ?><span class="mt-1 block text-xs text-[#6b7585]" title="<?= esc(date('M j, Y g:i A', strtotime($r->verified_at)), 'attr') ?>"><?= $r->verification_status === 'verified' ? 'Approved' : 'Rejected' ?> <?= esc(time_ago($r->verified_at)) ?></span><?php endif ?></td>
                         <td class="px-4 py-3 text-stone-500"><?= esc($filters['status'] === 'pending' ? date('M j, Y', strtotime($r->created_at)) : $r->email) ?></td>
                     </tr>
                 <?php endforeach ?>
