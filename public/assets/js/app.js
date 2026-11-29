@@ -10,13 +10,49 @@
         }
     });
 
-    // Confirm dialogs: <button data-confirm="Delete this?">
+    // Confirm dialogs: <button data-confirm="Delete this?"> (also on a <form> or <a>).
+    // Uses an in-page dialog instead of window.confirm(), which some browsers and embedded
+    // previews block — that made approve/delete/send buttons silently do nothing.
+    const askBox = (message) => new Promise((resolve) => {
+        const d = document.createElement('dialog');
+        d.className = 'confirm-dialog';
+        d.setAttribute('aria-labelledby', 'confirm-msg');
+        d.innerHTML = '<p id="confirm-msg" class="confirm-msg"></p><div class="confirm-actions">'
+            + '<button type="button" class="btn-secondary" value="no">Cancel</button>'
+            + '<button type="button" class="btn-primary" value="yes">Yes, continue</button></div>';
+        d.querySelector('#confirm-msg').textContent = message;
+        let done = false;
+        const finish = (ok) => {
+            if (done) return;
+            done = true;
+            if (d.open) d.close();
+            d.remove();
+            resolve(ok);
+        };
+        d.addEventListener('click', (ev) => {
+            const b = ev.target.closest('button');
+            if (b) finish(b.value === 'yes');
+            else if (ev.target === d) finish(false); // click on the backdrop
+        });
+        d.addEventListener('cancel', (ev) => { ev.preventDefault(); finish(false); }); // Esc
+        d.addEventListener('close', () => finish(false));
+        document.body.appendChild(d);
+        d.showModal();
+        d.querySelector('[value="yes"]').focus();
+    });
+
     document.addEventListener('click', (e) => {
         const el = e.target.closest('[data-confirm]');
-        if (el && !window.confirm(el.dataset.confirm)) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-        }
+        if (!el) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const btn = e.target.closest('button, input[type=submit]');
+        askBox(el.dataset.confirm).then((ok) => {
+            if (!ok) return;
+            if (el.tagName === 'A') { window.location.href = el.href; return; }
+            const form = (btn && btn.form) || el.closest('form') || (el.tagName === 'FORM' ? el : null);
+            if (form) form.requestSubmit(btn && btn.form === form ? btn : undefined);
+        });
     }, true);
 
     // Flash messages fade out after a while (errors stay)

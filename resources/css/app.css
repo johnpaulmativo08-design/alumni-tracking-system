@@ -213,3 +213,12 @@ details[data-menu] > div { transform-origin: top right; }
 /* Named tints kept for older views (now subtle paper tones) */
 .tint-cream { background-color: #fff; } .tint-gold { background-color: var(--color-gold-50); }
 .tint-navy { background-color: var(--color-brand-50); } .tint-sage { background-color: #eef3ec; } .tint-rose { background-color: #f6eeea; }
+
+/* ---------- Confirmation dialog (public/assets/js/app.js) ---------- */
+.confirm-dialog { width: min(26rem, calc(100vw - 2rem)); margin: auto; border: 1.5px solid var(--color-sand); border-radius: 1rem; background: #fff; padding: 1.5rem; color: var(--color-ink); box-shadow: var(--shadow-pop); }
+.confirm-dialog::backdrop { background: rgb(11 26 48 / .45); backdrop-filter: blur(2px); }
+.confirm-dialog[open] { animation: confirm-in .18s var(--ease-fluid); }
+.confirm-msg { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: var(--color-brand-900); }
+.confirm-actions { margin-top: 1.25rem; display: flex; justify-content: flex-end; gap: .5rem; }
+@keyframes confirm-in { from { transform: translateY(8px) scale(.98); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .confirm-dialog[open] { animation: none; } }

@@ -2,7 +2,7 @@
 <?= $this->section('content') ?>
 <?php
 $btn  = 'inline-flex items-center gap-1 btn-primary';
-$del  = static fn (string $url, string $what) => '<form action="' . site_url($url) . '" method="post" onsubmit="return confirm(\'Remove this ' . esc($what, 'js') . '?\')">' . csrf_field()
+$del  = static fn (string $url, string $what) => '<form action="' . site_url($url) . '" method="post" data-confirm="Remove this ' . esc($what, 'attr') . '?">' . csrf_field()
     . '<button class="btn btn-sm text-red-700 hover:bg-red-50">Remove</button></form>';
 $edit = static fn (string $url) => '<a href="' . site_url($url) . '" class="btn-ghost btn-sm">Edit</a>';
 $fmt  = static fn (?string $d) => $d ? date('M Y', strtotime($d)) : null;

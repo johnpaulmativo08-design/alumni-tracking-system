@@ -42,7 +42,7 @@ $bulk  = $canVerify && $filters['status'] === 'pending' && $rows;
     <?php if ($bulk): ?>
         <div class="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-sand bg-cream px-4 py-2 text-sm">
             <span class="text-stone-500">Bulk-approve only verifies accounts matched to the Registrar's list.</span>
-            <button class="btn-success" onclick="return confirm('Verify the selected accounts?')">Approve selected</button>
+            <button class="btn-success" data-confirm="Verify the selected accounts?">Approve selected</button>
         </div>
     <?php endif ?>
     <div class="overflow-x-auto">
