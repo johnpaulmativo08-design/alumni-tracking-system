@@ -207,6 +207,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['s
     });
     $routes->group('documents', ['filter' => 'permission:documents.manage'], static function ($routes) {
         $routes->get('/', 'Documents::index');
+        $routes->get('(:num)', 'Documents::show/$1');
         $routes->post('(:num)/status', 'Documents::status/$1');
     });
     $routes->group('inbox', ['filter' => 'permission:inbox.manage'], static function ($routes) {

@@ -20,8 +20,8 @@ $open   = (int) (($counts['pending'] ?? 0) + ($counts['processing'] ?? 0) + ($co
                 <?php foreach ($rows as $r): ?>
                     <tr class="align-top">
                         <td><a href="<?= site_url('admin/alumni/' . $r->alumni_id) ?>" class="font-medium hover:underline"><?= esc("{$r->last_name}, {$r->first_name}") ?></a><span class="block text-xs text-[#6b7585]"><?= esc($r->student_no) ?> · <?= esc($r->program) ?> <?= esc($r->batch_year) ?></span></td>
-                        <td><?= esc($types[$r->document_type][0]) ?></td>
-                        <td class="text-sm"><?= (int) $r->copies ?>× · <?= esc(\App\Controllers\Alumni\Documents::DELIVERY[$r->delivery]) ?><span class="block text-xs text-[#6b7585]"><?= esc($r->purpose) ?></span></td>
+                        <td><a href="<?= site_url('admin/documents/' . $r->id) ?>" class="group flex items-center gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-800 text-gold-300"><?= icon(\App\Controllers\Admin\Documents::ICONS[$r->document_type] ?? 'file', 'text-xl') ?></span><span class="font-medium text-brand-900 group-hover:underline"><?= esc($types[$r->document_type][0]) ?></span></a></td>
+                        <td class="text-sm"><a href="<?= site_url('admin/documents/' . $r->id) ?>" class="block rounded-lg p-1 -m-1 transition hover:bg-brand-50" title="Open the full request"><?= (int) $r->copies ?>× · <?= esc(\App\Controllers\Alumni\Documents::DELIVERY[$r->delivery]) ?><span class="block text-xs text-[#6b7585]"><?= esc($r->purpose) ?></span><span class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">View details <?= icon('arrow-right') ?></span></a></td>
                         <td><span class="badge-navy"><?= esc($labels[$r->status]) ?></span></td>
                         <td class="text-[#566173]"><?= esc(time_ago($r->created_at)) ?></td>
                         <td>
