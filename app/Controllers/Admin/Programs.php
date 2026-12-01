@@ -24,7 +24,7 @@ class Programs extends BaseController
         }
 
         return view('admin/programs/index', [
-            'title' => 'Colleges and programs',
+            'title' => 'Campuses and programs',
             'colleges' => $db->table('colleges')->orderBy('name')->get()->getResult(),
             'byCollege' => $byCollege,
         ]);

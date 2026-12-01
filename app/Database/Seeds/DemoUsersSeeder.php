@@ -38,7 +38,7 @@ class DemoUsersSeeder extends Seeder
             $user->activate();
 
             if ($group === 'dean') {
-                $ccs = $this->db->table('colleges')->where('code', 'CCS')->get()->getRow();
+                $ccs = $this->db->table('colleges')->where('code', 'MAIN')->get()->getRow();
                 $this->db->table('dean_assignments')->insert(['user_id' => $user->id, 'college_id' => $ccs->id]);
             }
 

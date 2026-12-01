@@ -11,30 +11,30 @@ use CodeIgniter\Database\Seeder;
 class ReferenceSeeder extends Seeder
 {
     public const COLLEGES = [
-        'CCS'  => ['College of Computing Studies', [
+        'MAIN' => ['Main Campus (Don Severino de las Alas Campus)', [
             'BSIT' => 'Bachelor of Science in Information Technology',
             'BSCS' => 'Bachelor of Science in Computer Science',
         ]],
-        'CBA'  => ['College of Business and Accountancy', [
+        'BACOOR' => ['Bacoor Campus', [
             'BSA'     => 'Bachelor of Science in Accountancy',
             'BSBA-MM' => 'Bachelor of Science in Business Administration major in Marketing Management',
             'BSBA-FM' => 'Bachelor of Science in Business Administration major in Financial Management',
             'BSHM'    => 'Bachelor of Science in Hospitality Management',
         ]],
-        'CEd'  => ['College of Education', [
+        'CARMONA' => ['Carmona Campus', [
             'BEEd'      => 'Bachelor of Elementary Education',
             'BSEd-ENG'  => 'Bachelor of Secondary Education major in English',
             'BSEd-MATH' => 'Bachelor of Secondary Education major in Mathematics',
         ]],
-        'CEA'  => ['College of Engineering and Architecture', [
+        'CAVITE-CITY' => ['Cavite City Campus', [
             'BSCE' => 'Bachelor of Science in Civil Engineering',
             'BSEE' => 'Bachelor of Science in Electrical Engineering',
         ]],
-        'CHAS' => ['College of Health and Allied Sciences', [
+        'GEN-TRIAS' => ['General Trias City Campus', [
             'BSN'     => 'Bachelor of Science in Nursing',
             'BSPsych' => 'Bachelor of Science in Psychology',
         ]],
-        'CCJE' => ['College of Criminal Justice Education', [
+        'IMUS' => ['Imus Campus', [
             'BSCrim' => 'Bachelor of Science in Criminology',
         ]],
     ];

@@ -5,7 +5,7 @@
     <div><label class="label" for="r-from">Batch from</label><input id="r-from" type="number" name="from" min="1950" max="<?= date('Y') ?>" value="<?= esc((string) ($f['from'] ?? ''), 'attr') ?>" placeholder="2018" class="input w-28"></div>
     <div><label class="label" for="r-to">to</label><input id="r-to" type="number" name="to" min="1950" max="<?= date('Y') ?>" value="<?= esc((string) ($f['to'] ?? ''), 'attr') ?>" placeholder="<?= date('Y') ?>" class="input w-28"></div>
     <?php if (count($colleges) > 1): ?>
-        <div><label class="label" for="r-college">College</label><select id="r-college" name="college" class="input w-auto"><option value="">All colleges</option><?php foreach ($colleges as $id => $n): ?><option value="<?= $id ?>" <?= (int) ($f['college'] ?? 0) === (int) $id ? 'selected' : '' ?>><?= esc($n) ?></option><?php endforeach ?></select></div>
+        <div><label class="label" for="r-college">Campus</label><select id="r-college" name="college" class="input w-auto"><option value="">All campuses</option><?php foreach ($colleges as $id => $n): ?><option value="<?= $id ?>" <?= (int) ($f['college'] ?? 0) === (int) $id ? 'selected' : '' ?>><?= esc($n) ?></option><?php endforeach ?></select></div>
     <?php endif ?>
     <?= $after ?? '' ?>
     <button class="btn-primary"><?= icon('filter') ?>Apply</button>

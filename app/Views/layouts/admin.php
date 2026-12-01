@@ -44,7 +44,7 @@ $nav = [
     ],
     'Administration' => [
         ['/admin/staff', 'Staff and roles', 'id-badge-2', 'users.manage', 0],
-        ['/admin/programs', 'Colleges and programs', 'building-community', 'settings.manage', 0],
+        ['/admin/programs', 'Campuses and programs', 'building-community', 'settings.manage', 0],
         ['/admin/privacy-requests', 'Privacy requests', 'shield-lock', 'settings.manage', 0],
         ['/admin/audit', 'Audit log', 'history', 'audit.view', 0],
     ],

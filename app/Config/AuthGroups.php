@@ -32,7 +32,7 @@ class AuthGroups extends ShieldAuthGroups
     public array $permissions = [
         'admin.access'         => 'Can open the staff area',
         'users.manage'         => 'Can create staff accounts and assign roles',
-        'settings.manage'      => 'Can change system settings, colleges and programs',
+        'settings.manage'      => 'Can change system settings, campuses and programs',
         'audit.view'           => 'Can view the audit log',
         'alumni.view'          => 'Can view alumni records',
         'alumni.verify'        => 'Can approve or reject alumni sign-ups',

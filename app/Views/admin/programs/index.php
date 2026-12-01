@@ -14,7 +14,7 @@
                     <form method="post" action="<?= site_url('admin/programs/colleges/' . $c->id) ?>" class="flex flex-wrap items-end gap-2 bg-cream/50 px-4 py-3">
                         <?= csrf_field() ?>
                         <div><label class="label text-xs">Code</label><input name="code" value="<?= esc($c->code) ?>" class="input w-24 !py-1.5"></div>
-                        <div class="min-w-48 flex-1"><label class="label text-xs">College name</label><input name="name" value="<?= esc($c->name) ?>" class="input !py-1.5"></div>
+                        <div class="min-w-48 flex-1"><label class="label text-xs">Campus name</label><input name="name" value="<?= esc($c->name) ?>" class="input !py-1.5"></div>
                         <button class="btn-ghost btn-sm">Rename</button>
                     </form>
                     <table class="data-table">
@@ -51,7 +51,7 @@
         <form method="post" action="<?= site_url('admin/programs') ?>" class="card-pad space-y-3">
             <?= csrf_field() ?>
             <h3 class="section-title">Add program</h3>
-            <select name="college_id" required class="input" aria-label="College"><option value="">College…</option><?php foreach ($colleges as $c): ?><option value="<?= $c->id ?>"><?= esc($c->name) ?></option><?php endforeach ?></select>
+            <select name="college_id" required class="input" aria-label="Campus"><option value="">Campus…</option><?php foreach ($colleges as $c): ?><option value="<?= $c->id ?>"><?= esc($c->name) ?></option><?php endforeach ?></select>
             <input name="code" required placeholder="Code, e.g. BSIS" class="input" aria-label="Code">
             <input name="name" required placeholder="Bachelor of Science in…" class="input" aria-label="Name">
             <select name="degree_level" class="input" aria-label="Level"><?php foreach ($levels as $k => $l): ?><option value="<?= $k ?>"><?= $l ?></option><?php endforeach ?></select>
@@ -59,10 +59,10 @@
         </form>
         <form method="post" action="<?= site_url('admin/programs/colleges') ?>" class="card-pad space-y-3">
             <?= csrf_field() ?>
-            <h3 class="section-title">Add college</h3>
+            <h3 class="section-title">Add campus</h3>
             <input name="code" required placeholder="Code, e.g. CAS" class="input" aria-label="Code">
-            <input name="name" required placeholder="College of Arts and Sciences" class="input" aria-label="Name">
-            <button class="btn-secondary w-full"><?= icon('plus') ?>Add college</button>
+            <input name="name" required placeholder="Dasmariñas Campus" class="input" aria-label="Name">
+            <button class="btn-secondary w-full"><?= icon('plus') ?>Add campus</button>
         </form>
     </aside>
 </div>

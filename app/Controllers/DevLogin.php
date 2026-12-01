@@ -15,7 +15,7 @@ class DevLogin extends BaseController
     public const ACCOUNTS = [
         'admin'      => ['Admin', 'admin@northbridge.test', 'crown'],
         'registrar'  => ['Registrar', 'registrar@northbridge.test', 'school'],
-        'dean'       => ['Dean (CCS)', 'dean.ccs@northbridge.test', 'building'],
+        'dean'       => ['Dean (Main Campus)', 'dean.ccs@northbridge.test', 'building'],
         'alumni'     => ['Alumni (Maria)', 'maria.santos@example.test', 'user'],
     ];
 

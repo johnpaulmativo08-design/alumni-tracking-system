@@ -86,7 +86,7 @@ final class AccessControlTest extends CIUnitTestCase
         $dean = $this->user('dean.ccs@northbridge.test');
         $page = $this->actingAs($dean)->get('admin/reports/employment');
         $page->assertOK();
-        $page->assertSee('College of Computing Studies');
+        $page->assertSee('Main Campus (Don Severino de las Alas Campus)');
         $page->assertDontSee('Bachelor of Science in Nursing'); // other colleges' programs stay hidden
         foreach (['admin/graduates', 'admin/surveys', 'admin/staff', 'admin/events'] as $path) {
             $this->actingAs($dean)->get($path)->assertRedirect();

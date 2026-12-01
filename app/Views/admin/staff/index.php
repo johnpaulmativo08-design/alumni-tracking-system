@@ -20,7 +20,7 @@
                                         <?php foreach ($roleOpts as $k => $l): ?><option value="<?= $k ?>" <?= $s->group === $k ? 'selected' : '' ?>><?= esc($l) ?></option><?php endforeach ?>
                                     </select>
                                     <select name="college_id" data-college class="input w-auto !py-1.5" <?= $s->group === 'dean' ? '' : 'hidden' ?>>
-                                        <option value="">College…</option>
+                                        <option value="">Campus…</option>
                                         <?php foreach ($colleges as $cid => $cn): ?><option value="<?= $cid ?>" <?= in_array((string) $cid, explode(',', (string) $s->college_ids), true) ? 'selected' : '' ?>><?= esc($cn) ?></option><?php endforeach ?>
                                     </select>
                                     <button class="btn-ghost btn-sm">Save</button>
@@ -51,7 +51,7 @@
                     <?php foreach ($roleOpts as $k => $l): ?><option value="<?= $k ?>" <?= (old('role') ?? 'admin') === $k ? 'selected' : '' ?>><?= esc($l) ?></option><?php endforeach ?>
                 </select>
             </div>
-            <div id="s-college-wrap" <?= old('role') === 'dean' ? '' : 'hidden' ?>><label class="label" for="s-college">College</label><select id="s-college" name="college_id" class="input"><option value="">Choose…</option><?php foreach ($colleges as $cid => $cn): ?><option value="<?= $cid ?>"><?= esc($cn) ?></option><?php endforeach ?></select></div>
+            <div id="s-college-wrap" <?= old('role') === 'dean' ? '' : 'hidden' ?>><label class="label" for="s-college">Campus</label><select id="s-college" name="college_id" class="input"><option value="">Choose…</option><?php foreach ($colleges as $cid => $cn): ?><option value="<?= $cid ?>"><?= esc($cn) ?></option><?php endforeach ?></select></div>
             <button class="btn-primary w-full"><?= icon('user-plus') ?>Create and send invite</button>
             <p class="text-xs text-stone-500">They'll get an email link to set their own password.</p>
         </form>
