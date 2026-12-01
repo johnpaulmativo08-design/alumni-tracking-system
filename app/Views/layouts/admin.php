@@ -33,6 +33,7 @@ $nav = [
         ['/admin/surveys', 'Tracer surveys', 'clipboard-list', 'surveys.manage', 0],
         ['/admin/events', 'Events', 'calendar-event', 'events.manage', 0],
         ['/admin/jobs', 'Job board', 'briefcase', 'jobs.moderate', $jobCount],
+        ['/admin/job-posts', 'My job posts', 'briefcase-2', 'jobs.post', 0],
         ['/admin/community', 'Community', 'messages', 'community.moderate', $reportCount],
     ],
     'Content and outreach' => [

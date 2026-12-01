@@ -68,6 +68,14 @@ final class AccessControlTest extends CIUnitTestCase
         $this->actingAs($registrar)->get('admin/surveys')->assertRedirect();
     }
 
+    public function testEveryStaffLevelCanPostJobs(): void
+    {
+        foreach (['admin@northbridge.test', 'registrar@northbridge.test', 'dean.ccs@northbridge.test'] as $email) {
+            $this->actingAs($this->user($email))->get('admin/job-posts/new')->assertOK();
+            auth()->logout();
+        }
+    }
+
     public function testRegistrarManagesGraduates(): void
     {
         $this->actingAs($this->user('registrar@northbridge.test'))->get('admin/graduates')->assertOK();

@@ -1,4 +1,5 @@
 <?= $this->extend('layouts/admin') ?>
+<?= $this->section('actions') ?><a href="<?= site_url('admin/job-posts/new') ?>" class="btn-primary"><?= icon('plus') ?>Post a job</a><?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <?php
 $types = \App\Controllers\Alumni\Jobs::TYPES;

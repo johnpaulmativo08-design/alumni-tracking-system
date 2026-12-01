@@ -158,6 +158,16 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['s
         $routes->post('(:num)/delete', 'Announcements::delete/$1');
     });
 
+    // Any staff level can post openings (admins publish directly; others go to review)
+    $routes->group('job-posts', ['filter' => 'permission:jobs.post'], static function ($routes) {
+        $routes->get('/', 'JobPosts::index');
+        $routes->get('new', 'JobPosts::form');
+        $routes->post('new', 'JobPosts::save');
+        $routes->get('(:num)/edit', 'JobPosts::form/$1');
+        $routes->post('(:num)/edit', 'JobPosts::save/$1');
+        $routes->post('(:num)/close', 'JobPosts::close/$1');
+    });
+
     // Job board moderation
     $routes->group('jobs', ['filter' => 'permission:jobs.moderate'], static function ($routes) {
         $routes->get('/', 'Jobs::index');

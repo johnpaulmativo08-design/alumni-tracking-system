@@ -42,6 +42,7 @@ class AuthGroups extends ShieldAuthGroups
         'events.manage'        => 'Can manage events',
         'announcements.manage' => 'Can manage announcements',
         'jobs.moderate'        => 'Can approve or reject job posts',
+        'jobs.post'            => 'Can post job openings from the staff area',
         'reports.view'         => 'Can view reports (own college only unless view-all)',
         'reports.view-all'     => 'Can view reports for every college',
         'reports.export'       => 'Can export reports',
@@ -55,8 +56,8 @@ class AuthGroups extends ShieldAuthGroups
     public array $matrix = [
         'admin'      => ['admin.*', 'users.*', 'settings.*', 'audit.*', 'alumni.*', 'graduates.*', 'surveys.*', 'events.*', 'announcements.*', 'jobs.*', 'reports.*',
             'content.*', 'community.*', 'documents.*', 'inbox.*', 'notifications.*'],
-        'registrar'  => ['admin.access', 'alumni.view', 'alumni.verify', 'alumni.edit', 'graduates.manage', 'reports.view', 'reports.view-all', 'reports.export', 'documents.manage'],
-        'dean'       => ['admin.access', 'alumni.view', 'reports.view', 'reports.export'],
+        'registrar'  => ['admin.access', 'alumni.view', 'alumni.verify', 'alumni.edit', 'graduates.manage', 'reports.view', 'reports.view-all', 'reports.export', 'documents.manage', 'jobs.post'],
+        'dean'       => ['admin.access', 'alumni.view', 'reports.view', 'reports.export', 'jobs.post'],
         'alumni'     => [],
     ];
 }
