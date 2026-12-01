@@ -1,6 +1,6 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('content') ?>
-<?php $roleOpts = array_intersect_key(array_map(static fn ($g) => $g['title'], $groups), array_flip(['superadmin', 'officer', 'registrar', 'dean'])); ?>
+<?php $roleOpts = array_intersect_key(array_map(static fn ($g) => $g['title'], $groups), array_flip(['admin', 'registrar', 'dean'])); ?>
 <div class="grid gap-6 xl:grid-cols-[1fr_22rem]">
     <div class="table-wrap overflow-x-auto">
         <table class="data-table">
@@ -48,7 +48,7 @@
             <div><label class="label" for="s-user">Username</label><input id="s-user" name="username" required minlength="3" maxlength="30" value="<?= esc(old('username') ?? '') ?>" class="input" placeholder="dean.cba"></div>
             <div><label class="label" for="s-role">Role</label>
                 <select id="s-role" name="role" class="input" onchange="document.getElementById('s-college-wrap').hidden = this.value !== 'dean'">
-                    <?php foreach ($roleOpts as $k => $l): ?><option value="<?= $k ?>" <?= (old('role') ?? 'officer') === $k ? 'selected' : '' ?>><?= esc($l) ?></option><?php endforeach ?>
+                    <?php foreach ($roleOpts as $k => $l): ?><option value="<?= $k ?>" <?= (old('role') ?? 'admin') === $k ? 'selected' : '' ?>><?= esc($l) ?></option><?php endforeach ?>
                 </select>
             </div>
             <div id="s-college-wrap" <?= old('role') === 'dean' ? '' : 'hidden' ?>><label class="label" for="s-college">College</label><select id="s-college" name="college_id" class="input"><option value="">Choose…</option><?php foreach ($colleges as $cid => $cn): ?><option value="<?= $cid ?>"><?= esc($cn) ?></option><?php endforeach ?></select></div>

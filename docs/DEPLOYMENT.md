@@ -83,7 +83,7 @@ php spark db:seed ReferenceSeeder      # colleges, programs, industries
 Then create the first super admin (SSH):
 
 ```bash
-php spark shield:user create -n superadmin -e you@yourdomain.com -g superadmin
+php spark shield:user create -n admin -e you@yourdomain.com -g admin
 ```
 
 Without SSH: run the migrations locally against an empty database, export it from phpMyAdmin

@@ -60,12 +60,12 @@ final class AccessControlTest extends CIUnitTestCase
         $this->actingAs($this->user('officer@northbridge.test'))->get('alumni')->assertRedirect();
     }
 
-    public function testOfficerSeesAlumniRecordsButNotStaffAccounts(): void
+    public function testRegistrarSeesAlumniRecordsButNotStaffAccounts(): void
     {
-        $officer = $this->user('officer@northbridge.test');
-        $this->actingAs($officer)->get('admin/alumni')->assertOK();
-        $this->actingAs($officer)->get('admin/staff')->assertRedirect();
-        $this->actingAs($officer)->get('admin/graduates')->assertRedirect();
+        $registrar = $this->user('registrar@northbridge.test');
+        $this->actingAs($registrar)->get('admin/alumni')->assertOK();
+        $this->actingAs($registrar)->get('admin/staff')->assertRedirect();
+        $this->actingAs($registrar)->get('admin/surveys')->assertRedirect();
     }
 
     public function testRegistrarManagesGraduates(): void
@@ -85,9 +85,9 @@ final class AccessControlTest extends CIUnitTestCase
         }
     }
 
-    public function testSuperadminCanOpenEverySection(): void
+    public function testAdminCanOpenEverySection(): void
     {
-        $sa = $this->user('superadmin@northbridge.test');
+        $sa = $this->user('admin@northbridge.test');
         foreach (['admin', 'admin/alumni', 'admin/graduates', 'admin/surveys', 'admin/events', 'admin/announcements', 'admin/jobs',
             'admin/reports', 'admin/reports/ched', 'admin/staff', 'admin/programs', 'admin/privacy-requests', 'admin/audit'] as $path) {
             $this->actingAs($sa)->get($path)->assertOK();

@@ -9,8 +9,8 @@ use CodeIgniter\Shield\Config\AuthGroups as ShieldAuthGroups;
 /**
  * Roles (Shield "groups") and what each may do.
  *
- * - superadmin: everything
- * - officer:    alumni office staff — verification, surveys, events, announcements, jobs, reports
+ * - admin:      Alumni Office staff — everything: verification, graduate list, surveys, events, content,
+ *               reports, staff accounts and settings
  * - registrar:  keeps the official graduate list and helps verify sign-ups
  * - dean:       read-only reports and alumni list for their own college (see dean_assignments)
  * - alumni:     the member portal (no admin permissions)
@@ -23,8 +23,7 @@ class AuthGroups extends ShieldAuthGroups
     public string $defaultGroup = 'alumni';
 
     public array $groups = [
-        'superadmin' => ['title' => 'Super Admin', 'description' => 'Full control of the system.'],
-        'officer'    => ['title' => 'Alumni Officer', 'description' => 'Runs the alumni office: verification, surveys, events, reports.'],
+        'admin'      => ['title' => 'Admin', 'description' => 'Alumni Office staff: full control of the system.'],
         'registrar'  => ['title' => 'Registrar', 'description' => 'Maintains the official graduate list and verifies sign-ups.'],
         'dean'       => ['title' => 'Dean / Program Head', 'description' => 'Read-only reports for their own college.'],
         'alumni'     => ['title' => 'Alumni', 'description' => 'Graduates using the member portal.'],
@@ -54,10 +53,8 @@ class AuthGroups extends ShieldAuthGroups
     ];
 
     public array $matrix = [
-        'superadmin' => ['admin.*', 'users.*', 'settings.*', 'audit.*', 'alumni.*', 'graduates.*', 'surveys.*', 'events.*', 'announcements.*', 'jobs.*', 'reports.*',
+        'admin'      => ['admin.*', 'users.*', 'settings.*', 'audit.*', 'alumni.*', 'graduates.*', 'surveys.*', 'events.*', 'announcements.*', 'jobs.*', 'reports.*',
             'content.*', 'community.*', 'documents.*', 'inbox.*', 'notifications.*'],
-        'officer'    => ['admin.access', 'alumni.*', 'surveys.manage', 'events.manage', 'announcements.manage', 'jobs.moderate', 'reports.*',
-            'content.manage', 'community.moderate', 'documents.manage', 'inbox.manage', 'notifications.send'],
         'registrar'  => ['admin.access', 'alumni.view', 'alumni.verify', 'alumni.edit', 'graduates.manage', 'reports.view', 'reports.view-all', 'reports.export', 'documents.manage'],
         'dean'       => ['admin.access', 'alumni.view', 'reports.view', 'reports.export'],
         'alumni'     => [],

@@ -10,7 +10,7 @@ Chart.js · PhpSpreadsheet · Dompdf · league/oauth2-google
 
 | Area | What it does |
 |---|---|
-| Sign-up and roles | Alumni register with student no. + birthdate matched to the Registrar's list, accept the RA 10173 notice, then wait for verification. Staff can also create accounts from the list and email invites. Optional Google sign-in for existing accounts. Five roles: super admin, alumni officer, registrar, dean (own college only), alumni. |
+| Sign-up and roles | Alumni register with student no. + birthdate matched to the Registrar's list, accept the RA 10173 notice, then wait for verification. Staff can also create accounts from the list and email invites. Optional Google sign-in for existing accounts. Four roles: admin (Alumni Office), registrar, dean (own college only), alumni. |
 | Alumni portal | Profile and photo, career history (CHED tracer fields), further studies, licenses, surveys, events with RSVP, job board, alumni directory, "My data and privacy" (download/delete requests). Phone-friendly bottom navigation. |
 | Verification | Queue with registrar comparison, approve / reject with reason / bulk approve, emails to alumni, audit log. |
 | Graduate list | Excel/CSV import with preview (new / changed / errors), template, bulk invites. |
@@ -44,8 +44,8 @@ All use the `DEMO_PASSWORD` constant in `app/Database/Seeds/DemoUsersSeeder.php`
 
 | Role | Email |
 |---|---|
-| Super admin | `superadmin@northbridge.test` |
-| Alumni officer | `officer@northbridge.test` |
+| Admin | `admin@northbridge.test` |
+| Admin (second account) | `officer@northbridge.test` |
 | Registrar | `registrar@northbridge.test` |
 | Dean (College of Computing Studies) | `dean.ccs@northbridge.test` |
 | Alumni (verified, BSIT 2022) | `maria.santos@example.test` |

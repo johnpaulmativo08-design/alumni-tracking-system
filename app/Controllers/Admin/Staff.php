@@ -15,7 +15,7 @@ use CodeIgniter\Shield\Entities\User;
  */
 class Staff extends BaseController
 {
-    private const ROLES = ['superadmin', 'officer', 'registrar', 'dean'];
+    private const ROLES = ['admin', 'registrar', 'dean'];
 
     public function index(): string
     {
@@ -26,7 +26,7 @@ class Staff extends BaseController
             ->join('auth_identities ai', "ai.user_id = u.id AND ai.type = 'email_password'", 'left')
             ->join('dean_assignments da', 'da.user_id = u.id', 'left')->join('colleges c', 'c.id = da.college_id', 'left')
             ->whereIn('g.group', self::ROLES)->where('u.deleted_at', null)
-            ->groupBy('u.id, g.group, ai.secret')->orderBy("FIELD(g.group, 'superadmin', 'officer', 'registrar', 'dean')", '', false)->get()->getResult();
+            ->groupBy('u.id, g.group, ai.secret')->orderBy("FIELD(g.group, 'admin', 'registrar', 'dean')", '', false)->get()->getResult();
 
         return view('admin/staff/index', [
             'title' => 'Staff accounts', 'rows' => $rows, 'groups' => setting('AuthGroups.groups'),

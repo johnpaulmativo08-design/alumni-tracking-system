@@ -110,7 +110,7 @@ final class ModulesTest extends CIUnitTestCase
 
         Scope::reset();
         auth()->logout();
-        $this->actingAs($this->user('superadmin@northbridge.test'));
+        $this->actingAs($this->user('admin@northbridge.test'));
         $this->assertContains('BSN', array_column((new ReportService())->employment([])['rows'], 'label'));
     }
 

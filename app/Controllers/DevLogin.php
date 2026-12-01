@@ -13,8 +13,7 @@ use CodeIgniter\HTTP\RedirectResponse;
 class DevLogin extends BaseController
 {
     public const ACCOUNTS = [
-        'superadmin' => ['Super admin', 'superadmin@northbridge.test', 'crown'],
-        'officer'    => ['Alumni officer', 'officer@northbridge.test', 'user-check'],
+        'admin'      => ['Admin', 'admin@northbridge.test', 'crown'],
         'registrar'  => ['Registrar', 'registrar@northbridge.test', 'school'],
         'dean'       => ['Dean (CCS)', 'dean.ccs@northbridge.test', 'building'],
         'alumni'     => ['Alumni (Maria)', 'maria.santos@example.test', 'user'],
