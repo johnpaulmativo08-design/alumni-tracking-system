@@ -1,6 +1,10 @@
 <?php
 $user  = auth()->user();
 $path  = '/' . trim(uri_string(), '/');
+// Remember this page so the public site can offer "Back to …" (see layouts/public.php)
+if (strtolower(service('request')->getMethod()) === 'get') {
+    session()->set('return_to', ['url' => current_url(true)->__toString(), 'label' => 'My portal' . (isset($title) ? ' · ' . $title : '')]);
+}
 $db    = db_connect();
 $me    = $db->table('alumni_profiles ap')->select('ap.*, p.code AS program_code')->join('programs p', 'p.id = ap.program_id')
     ->where('ap.user_id', $user->id)->where('ap.deleted_at', null)->get()->getRow();

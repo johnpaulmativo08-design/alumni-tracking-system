@@ -65,6 +65,13 @@ $on = static fn (string $href) => $href === '/' ? $path === '/' : str_starts_wit
         </div>
     </header>
 
+    <?php $back = auth()->loggedIn() ? session('return_to') : null; ?>
+    <?php if ($back && str_starts_with((string) $back['url'], base_url())): ?>
+        <a href="<?= esc($back['url'], 'attr') ?>" class="enter fixed bottom-5 left-5 z-40 inline-flex max-w-[calc(100vw-2.5rem)] items-center gap-2 rounded-full bg-brand-800 py-2.5 pr-5 pl-3 text-sm font-semibold text-white shadow-[var(--shadow-pop)] ring-2 ring-gold-400/70 transition hover:-translate-y-0.5 hover:bg-brand-700 motion-reduce:hover:translate-y-0">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-500 text-brand-900"><?= icon('arrow-back-up') ?></span>
+            <span class="truncate">Back to <?= esc($back['label']) ?></span>
+        </a>
+    <?php endif ?>
     <main id="main">
         <?php if (session('message') || session('error') || session('errors')): ?><div class="mx-auto max-w-7xl px-4 pt-5"><?= view('partials/flash') ?></div><?php endif ?>
         <?= $this->renderSection('content') ?>

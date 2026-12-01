@@ -1,6 +1,10 @@
 <?php
 $user      = auth()->user();
 $path      = '/' . trim(uri_string(), '/');
+// Remember this page so the public site can offer "Back to …" (see layouts/public.php)
+if (strtolower(service('request')->getMethod()) === 'get') {
+    session()->set('return_to', ['url' => current_url(true)->__toString(), 'label' => 'Staff console' . (isset($title) ? ' · ' . $title : '')]);
+}
 $role      = $user->getGroups()[0] ?? '';
 $roleTitle = setting('AuthGroups.groups')[$role]['title'] ?? ucfirst($role);
 $db        = db_connect();
