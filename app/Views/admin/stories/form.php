@@ -18,7 +18,7 @@
             <?= ui_input('person_name', 'Name', $s->person_name ?? null) ?>
             <?= ui_input('person_role', 'Role today', $s->person_role ?? null, ['placeholder' => 'ICU Nurse, King Faisal Specialist Hospital']) ?>
             <?= ui_select('program_id', 'Program', $programs, $s->program_id ?? null, false, 'Choose…') ?>
-            <?= ui_input('batch_year', 'Batch', $s->batch_year ?? null, ['type' => 'number', 'min' => 1950]) ?>
+            <?= ui_input('batch_year', 'Batch', $s->batch_year ?? null, ['type' => 'number', 'min' => 1950, 'max' => date('Y')]) ?>
         </section>
         <section class="card-pad space-y-3">
             <p class="font-semibold text-brand-900">Photo</p>

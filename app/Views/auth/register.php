@@ -17,7 +17,7 @@
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
             <div><label for="program_id" class="label">Program</label><select id="program_id" name="program_id" required class="input"><?php foreach ($programs as $id => $code): ?><option value="<?= $id ?>" <?= (string) old('program_id') === (string) $id ? 'selected' : '' ?>><?= esc($code) ?></option><?php endforeach ?></select></div>
-            <div><label for="batch_year" class="label">Batch</label><input id="batch_year" name="batch_year" type="number" min="1950" max="2099" value="<?= esc(old('batch_year') ?? '2024') ?>" required class="input"></div>
+            <div><label for="batch_year" class="label">Batch</label><input id="batch_year" name="batch_year" type="number" min="1950" max="<?= date('Y') ?>" value="<?= esc(old('batch_year') ?? '2024') ?>" required class="input"></div>
         </div>
         <div><label for="email" class="label">Email</label><input type="email" id="email" name="email" value="<?= esc(old('email') ?? '') ?>" required class="input" placeholder="test1@example.test"></div>
         <div><label for="password" class="label">Password</label><input type="password" id="password" name="password" minlength="4" required class="input" placeholder="At least 4 characters"></div>

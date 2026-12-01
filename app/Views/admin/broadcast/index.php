@@ -9,7 +9,7 @@
         <fieldset class="rounded-lg border-[1.5px] border-sand p-4">
             <legend class="px-1 text-sm font-semibold text-brand-900">Audience</legend>
             <div class="grid gap-3 sm:grid-cols-2">
-                <?= ui_input('batch', 'Batch (blank = all)', null, ['type' => 'number', 'min' => 1950, 'placeholder' => 'All batches']) ?>
+                <?= ui_input('batch', 'Batch (blank = all)', null, ['type' => 'number', 'min' => 1950, 'max' => date('Y'), 'placeholder' => 'All batches']) ?>
                 <?= ui_select('program', 'Program', $programs, null, false, 'All programs') ?>
             </div>
             <p class="mt-2 text-xs text-[#6b7585]">Only verified alumni receive notifications.</p>

@@ -37,7 +37,7 @@ class Stories extends BaseController
             'person_name' => 'permit_empty|max_length[120]',
             'person_role' => 'permit_empty|max_length[160]',
             'program_id'  => 'permit_empty|is_not_unique[programs.id]',
-            'batch_year'  => 'permit_empty|is_natural|greater_than[1949]|less_than[2100]',
+            'batch_year'  => 'permit_empty|is_natural|greater_than[1949]|less_than_equal_to[' . date('Y') . ']',
             'status'      => 'required|in_list[draft,published]',
             'image'       => 'permit_empty|is_image[image]|max_size[image,3072]|mime_in[image,image/jpeg,image/png,image/webp]',
         ];

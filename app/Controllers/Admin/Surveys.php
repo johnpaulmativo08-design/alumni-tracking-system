@@ -50,8 +50,8 @@ class Surveys extends BaseController
             'status'            => 'required|in_list[draft,open,closed]',
             'opens_at'          => 'permit_empty|valid_date[Y-m-d]',
             'closes_at'         => 'permit_empty|valid_date[Y-m-d]',
-            'target_batch_from' => 'permit_empty|is_natural|greater_than[1949]',
-            'target_batch_to'   => 'permit_empty|is_natural|greater_than[1949]',
+            'target_batch_from' => 'permit_empty|is_natural|greater_than[1949]|less_than_equal_to[' . date('Y') . ']',
+            'target_batch_to'   => 'permit_empty|is_natural|greater_than[1949]|less_than_equal_to[' . date('Y') . ']',
             'target_program_id' => 'permit_empty|is_not_unique[programs.id]',
         ];
         if (! $this->validate($rules)) {

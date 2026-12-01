@@ -26,7 +26,7 @@ class Broadcast extends BaseController
     public function send(): RedirectResponse
     {
         $rules = ['title' => 'required|max_length[200]', 'body' => 'permit_empty|max_length[500]', 'url' => 'permit_empty|max_length[255]',
-            'batch' => 'permit_empty|is_natural', 'program' => 'permit_empty|is_not_unique[programs.id]'];
+            'batch' => 'permit_empty|is_natural|less_than_equal_to[' . date('Y') . ']', 'program' => 'permit_empty|is_not_unique[programs.id]'];
         $errors = $this->validate($rules) ? [] : $this->validator->getErrors();
         $url    = trim((string) $this->request->getPost('url'));
         if ($url !== '' && ! preg_match('#^/[a-z0-9/_\-?=&]*$#i', $url)) {

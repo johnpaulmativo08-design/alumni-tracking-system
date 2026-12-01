@@ -29,8 +29,8 @@
         <section class="card-pad space-y-4">
             <h3 class="section-title">Who should answer</h3>
             <div class="grid grid-cols-2 gap-3">
-                <?= ui_input('target_batch_from', 'From batch', $s->target_batch_from ?? null, ['type' => 'number', 'min' => 1950, 'placeholder' => '2018']) ?>
-                <?= ui_input('target_batch_to', 'To batch', $s->target_batch_to ?? null, ['type' => 'number', 'min' => 1950, 'placeholder' => date('Y')]) ?>
+                <?= ui_input('target_batch_from', 'From batch', $s->target_batch_from ?? null, ['type' => 'number', 'min' => 1950, 'max' => date('Y'), 'placeholder' => '2018']) ?>
+                <?= ui_input('target_batch_to', 'To batch', $s->target_batch_to ?? null, ['type' => 'number', 'min' => 1950, 'max' => date('Y'), 'placeholder' => date('Y')]) ?>
             </div>
             <?= ui_select('target_program_id', 'Program', $programs, $s->target_program_id ?? null, false, 'All programs') ?>
             <p class="text-xs text-stone-500">Only verified alumni in this group see the survey.</p>

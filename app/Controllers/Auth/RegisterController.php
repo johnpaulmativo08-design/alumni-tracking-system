@@ -40,7 +40,7 @@ class RegisterController extends ShieldRegister
                 'first_name' => ['label' => 'First name', 'rules' => 'required|max_length[80]'],
                 'last_name'  => ['label' => 'Last name', 'rules' => 'required|max_length[80]'],
                 'program_id' => ['label' => 'Program', 'rules' => 'required|is_not_unique[programs.id]'],
-                'batch_year' => ['label' => 'Batch', 'rules' => 'required|is_natural|greater_than[1949]|less_than[2100]'],
+                'batch_year' => ['label' => 'Batch', 'rules' => 'required|is_natural|greater_than[1949]|less_than_equal_to[' . date('Y') . ']'],
                 'email'      => $rules['email'],
                 'password'   => ['label' => 'Password', 'rules' => 'required|min_length[4]|max_byte[72]'],
                 'password_confirm' => ['label' => 'Confirm password', 'rules' => 'permit_empty'],
