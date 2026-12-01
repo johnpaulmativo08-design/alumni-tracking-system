@@ -14,7 +14,7 @@ if (! function_exists('page_guide')) {
             '/admin/alumni'             => ['users', 'Search every alumni account. Open a name to see their registrar match, career history and consent.'],
             '/admin/graduates/import'   => ['file-spreadsheet', 'Upload the Registrar\'s Excel file. You\'ll see a preview of new, changed and invalid rows before anything is saved.'],
             '/admin/graduates'          => ['school', 'The official list of graduates. Sign-ups are matched against it. Invite graduates who have an email but no account yet.'],
-            '/admin/surveys'            => ['clipboard-list', 'Build tracer surveys, choose which batches answer them, and watch responses come in. Start from the CHED template for accreditation.'],
+            '/admin/surveys'            => ['clipboard-list', 'A tracer survey is a questionnaire sent to graduates to trace what they did after graduation — whether they are employed, how long it took to land a first job, whether the job matches their course, and any board exams or further studies. CHED requires a Graduate Tracer Study, and the answers feed the employability report. Build one here (start from the CHED template), choose which batches answer it, and watch responses come in.'],
             '/admin/events'             => ['calendar-event', 'Create events, set a seat limit, and see who is coming. Export the attendee list for registration day.'],
             '/admin/announcements'      => ['speakerphone', 'Post news to every alumnus\' home page. Pin important items or schedule them for later.'],
             '/admin/jobs'               => ['briefcase', 'Alumni job posts wait here for review. Approve real openings; reject anything that asks applicants for fees.'],
