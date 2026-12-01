@@ -47,18 +47,21 @@ class JobPostsSeeder extends Seeder
             ['Customer Service Representative', 'Teleperformance', 'Angeles City', 'full_time', 'Information Technology and BPO', '', 'Voice account, US clients. Good English, any degree. Sign-on bonus.'],
             ['Software Engineering Intern', 'Clarkfield Software Solutions', 'Clark Freeport Zone', 'internship', 'Information Technology and BPO', 'BSIT,BSCS', 'Paid 3-month internship for 2026 graduates, possible full-time offer.'],
             ['Psychometrician', 'Mind Matters Wellness Center', 'City of San Fernando', 'full_time', 'Healthcare', 'BSPsych', 'Administer and score psychological tests. RPm license required.'],
+            // A real further-studies opportunity for education graduates (links to the university's own page)
+            ['Graduate studies abroad: Education and teaching', 'Deakin University (Australia)', 'Melbourne, Australia', 'full_time', 'Education', 'BEEd,BSEd-ENG,BSEd-MATH', 'Master of Teaching and education degrees for international students, with guaranteed school placements and scholarships for eligible students. See costs, duration and how to apply on the university page.', 'https://www.deakin.edu.au/international-students/choosing-your-degree/education-and-teaching'],
         ];
         $posters = $this->db->table('alumni_profiles')->select('user_id')->where('verification_status', 'verified')->orderBy('id')->limit(200)->get()->getResultArray();
-        foreach ($jobs as $i => [$title, $company, $loc, $type, $industry, $tags, $blurb]) {
+        foreach ($jobs as $i => $job) {
+            [$title, $company, $loc, $type, $industry, $tags, $blurb] = $job;
             $pending = $i % 9 === 4;
             $created = $faker->dateTimeBetween($pending ? '-5 days' : '-40 days', $pending ? 'now' : '-6 days')->format('Y-m-d H:i:s');
             $this->db->table('job_posts')->insert([
                 'posted_by' => $i % 5 === 0 ? $officer : $faker->randomElement($posters)['user_id'],
                 'company' => $company, 'title' => $title, 'industry_id' => $ind[$industry] ?? null, 'program_tags' => $tags ?: null,
-                'description' => $blurb . "\n\nQualifications:\n• Graduate of a related course\n• Willing to work on-site in {$loc}\n• Good communication skills\n\nWhat we offer:\n• Competitive pay and government-mandated benefits\n• HMO from day one\n• Training and career growth",
+                'description' => isset($job[7]) ? $blurb : $blurb . "\n\nQualifications:\n• Graduate of a related course\n• Willing to work on-site in {$loc}\n• Good communication skills\n\nWhat we offer:\n• Competitive pay and government-mandated benefits\n• HMO from day one\n• Training and career growth",
                 'location' => $loc, 'employment_type' => $type,
-                'apply_url' => $i % 2 ? null : 'https://careers.example.test/' . url_title($company, '-', true) . '/' . url_title($title, '-', true),
-                'apply_email' => $i % 2 ? 'hr@' . url_title($company, '', true) . '.example.test' : null,
+                'apply_url' => $job[7] ?? \App\Libraries\JobLinks::jobstreet($title, $loc), // real searches; see JobLinks
+                'apply_email' => $i % 2 && empty($job[7]) ? 'hr@' . url_title($company, '', true) . '.example.test' : null,
                 'status' => $pending ? 'pending' : 'approved', 'reviewed_by' => $pending ? null : $officer,
                 'expires_at' => date('Y-m-d', strtotime($created . ' +60 days')), 'created_at' => $created, 'updated_at' => $created,
             ]);
