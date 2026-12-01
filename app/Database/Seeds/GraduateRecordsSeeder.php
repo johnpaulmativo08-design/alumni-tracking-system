@@ -70,7 +70,7 @@ class GraduateRecordsSeeder extends Seeder
                         'year_graduated' => $year,
                         'semester'       => $semester,
                         'honors'         => $honors,
-                        'email'          => $faker->boolean(60) ? $this->email($first, $last, $faker) : null,
+                        'email'          => $faker->boolean(60) ? $this->email($first, $last, $faker) : $this->fallbackEmail($first, $last, $studentNo),
                         'created_at'     => $now,
                         'updated_at'     => $now,
                     ];
@@ -90,6 +90,12 @@ class GraduateRecordsSeeder extends Seeder
             'BSCE' => 0.25, 'BSEE' => 0.15, 'BSCrim' => 0.3, 'BSIT' => 0.35, 'BSCS' => 0.3][$code] ?? 0.5;
 
         return $faker->randomFloat(3, 0, 1) < $femaleShare ? 'female' : 'male';
+    }
+
+    /** Every graduate has an email on file; built from the name + student number so the random sequence stays the same. */
+    private function fallbackEmail(string $first, string $last, string $studentNo): string
+    {
+        return strtolower(preg_replace("/[^a-z]/i", "", $first) . "." . preg_replace("/[^a-z]/i", "", $last)) . substr($studentNo, -4) . "@example.test";
     }
 
     private function email(string $first, string $last, $faker): string
