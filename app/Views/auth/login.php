@@ -9,10 +9,29 @@
 <div class="mt-6"><?= view('partials/flash') ?></div>
 
 <?php if (\App\Libraries\EasyMode::on()): ?>
-    <div class="mb-6 rounded-2xl border-[1.5px] border-amber-200 bg-amber-50 p-4">
+    <div class="relative z-30 mb-6 rounded-2xl border-[1.5px] border-amber-200 bg-amber-50 p-4">
         <p class="flex items-center gap-2 text-sm font-medium text-amber-900"><?= icon('flask') ?>Test mode — sign in with one click</p>
+        <?php
+        $all   = \App\Controllers\DevLogin::ACCOUNTS;
+        $deans = array_filter($all, static fn ($k) => str_starts_with($k, 'dean'), ARRAY_FILTER_USE_KEY);
+        ?>
         <div class="mt-3 grid grid-cols-2 gap-2">
-            <?php foreach (\App\Controllers\DevLogin::ACCOUNTS as $key => [$label, , $ic]): ?>
+            <?php foreach ($all as $key => [$label, , $ic]): ?>
+                <?php if (isset($deans[$key])): ?>
+                    <?php if ($key !== array_key_first($deans)) continue; ?>
+                    <details data-menu class="relative">
+                        <summary class="btn-secondary btn-sm w-full cursor-pointer list-none justify-start"><?= icon('building') ?>Dean<span class="ml-auto text-xs text-[#6b7585]"><?= count($deans) ?> campuses</span><?= icon('chevron-down') ?></summary>
+                        <div class="absolute left-0 z-20 mt-1 w-72 rounded-xl border-[1.5px] border-sand bg-white py-1 shadow-[var(--shadow-pop)]">
+                            <p class="px-3 pt-1.5 pb-1 text-[11px] font-semibold tracking-wider text-[#6b7585] uppercase">Sign in as the dean of…</p>
+                            <?php foreach ($deans as $dk => [$dl]): ?>
+                                <form method="post" action="<?= site_url('dev/login/' . $dk) ?>"><?= csrf_field() ?>
+                                    <button class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-ink hover:bg-brand-50"><?= icon('building', 'text-brand-700') ?><?= esc(trim(preg_replace('/^Dean \((.*)\)$/', '$1', $dl))) ?></button>
+                                </form>
+                            <?php endforeach ?>
+                        </div>
+                    </details>
+                    <?php continue; ?>
+                <?php endif ?>
                 <form method="post" action="<?= site_url('dev/login/' . $key) ?>"><?= csrf_field() ?>
                     <button class="btn-secondary btn-sm w-full justify-start"><?= icon($ic) ?><?= esc($label) ?></button>
                 </form>

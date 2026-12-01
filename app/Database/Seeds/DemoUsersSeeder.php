@@ -17,7 +17,13 @@ class DemoUsersSeeder extends Seeder
         ['admin',      'admin',      'admin@northbridge.test'],
         ['officer',    'admin',      'officer@northbridge.test'], // a second Alumni Office admin
         ['registrar',  'registrar',  'registrar@northbridge.test'],
-        ['dean.ccs',   'dean',       'dean.ccs@northbridge.test'],
+        // One dean per campus (5th value = campus code they are assigned to)
+        ['dean.ccs',        'dean', 'dean.ccs@northbridge.test', 'MAIN'],
+        ['dean.bacoor',     'dean', 'dean.bacoor@northbridge.test', 'BACOOR'],
+        ['dean.carmona',    'dean', 'dean.carmona@northbridge.test', 'CARMONA'],
+        ['dean.cavitecity', 'dean', 'dean.cavitecity@northbridge.test', 'CAVITE-CITY'],
+        ['dean.gentrias',   'dean', 'dean.gentrias@northbridge.test', 'GEN-TRIAS'],
+        ['dean.imus',       'dean', 'dean.imus@northbridge.test', 'IMUS'],
         ['maria.santos', 'alumni',   'maria.santos@example.test'],
     ];
 
@@ -26,7 +32,8 @@ class DemoUsersSeeder extends Seeder
         $users = auth()->getProvider();
         $now   = date('Y-m-d H:i:s');
 
-        foreach (self::ACCOUNTS as [$username, $group, $email]) {
+        foreach (self::ACCOUNTS as $row) {
+            [$username, $group, $email] = $row;
             if ($users->findByCredentials(['email' => $email]) !== null) {
                 continue;
             }
@@ -38,8 +45,8 @@ class DemoUsersSeeder extends Seeder
             $user->activate();
 
             if ($group === 'dean') {
-                $ccs = $this->db->table('colleges')->where('code', 'MAIN')->get()->getRow();
-                $this->db->table('dean_assignments')->insert(['user_id' => $user->id, 'college_id' => $ccs->id]);
+                $campus = $this->db->table('colleges')->where('code', $row[3] ?? 'MAIN')->get()->getRow();
+                $this->db->table('dean_assignments')->insert(['user_id' => $user->id, 'college_id' => $campus->id]);
             }
 
             if ($group === 'alumni') {

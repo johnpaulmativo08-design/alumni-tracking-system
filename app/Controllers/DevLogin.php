@@ -16,6 +16,11 @@ class DevLogin extends BaseController
         'admin'      => ['Admin', 'admin@northbridge.test', 'crown'],
         'registrar'  => ['Registrar', 'registrar@northbridge.test', 'school'],
         'dean'       => ['Dean (Main Campus)', 'dean.ccs@northbridge.test', 'building'],
+        'dean-bacoor'     => ['Dean (Bacoor Campus)', 'dean.bacoor@northbridge.test', 'building'],
+        'dean-carmona'    => ['Dean (Carmona Campus)', 'dean.carmona@northbridge.test', 'building'],
+        'dean-cavitecity' => ['Dean (Cavite City Campus)', 'dean.cavitecity@northbridge.test', 'building'],
+        'dean-gentrias'   => ['Dean (General Trias City Campus)', 'dean.gentrias@northbridge.test', 'building'],
+        'dean-imus'       => ['Dean (Imus Campus)', 'dean.imus@northbridge.test', 'building'],
         'alumni'     => ['Alumni (Maria)', 'maria.santos@example.test', 'user'],
     ];
 

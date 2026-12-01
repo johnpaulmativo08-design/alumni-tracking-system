@@ -178,7 +178,7 @@ details[data-menu] > div { transform-origin: top right; }
 @media (prefers-reduced-motion: no-preference) {
   details[data-menu][open] > div { animation: menu-in .18s var(--ease-fluid); }
 }
-@keyframes menu-in { from { transform: scale(.96) translateY(-4px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes menu-in { from { transform: scale(.96) translateY(-4px); } to { transform: none; } } /* transform only: never leaves a menu invisible if the animation is paused */
 
 /* Loading skeletons (charts and async areas) */
 .skeleton { position: relative; overflow: hidden; background: var(--color-cream-100); border-radius: .5rem; }
