@@ -7,8 +7,8 @@ $next   = ['pending' => 'processing', 'processing' => 'ready', 'ready' => 'relea
 $open   = (int) (($counts['pending'] ?? 0) + ($counts['processing'] ?? 0) + ($counts['ready'] ?? 0));
 ?>
 <div class="mb-5 flex flex-wrap gap-1 border-b-[1.5px] border-sand">
-    <a href="<?= site_url('admin/documents') ?>" class="tab <?= $status === 'open' ? 'tab-active' : '' ?>">Open <span class="badge-gray ml-1 !px-1.5"><?= $open ?></span></a>
-    <?php foreach (['released', 'declined'] as $s): ?><a href="<?= site_url('admin/documents?status=' . $s) ?>" class="tab <?= $status === $s ? 'tab-active' : '' ?>"><?= $labels[$s] ?> <span class="badge-gray ml-1 !px-1.5"><?= (int) ($counts[$s] ?? 0) ?></span></a><?php endforeach ?>
+    <a href="<?= site_url('admin/documents') ?>" class="tab <?= $status === 'open' ? 'tab-active' : '' ?>">All open <span class="badge-gray ml-1 !px-1.5"><?= $open ?></span></a>
+    <?php foreach (['pending', 'processing', 'ready', 'released', 'declined'] as $s): ?><a href="<?= site_url('admin/documents?status=' . $s) ?>" class="tab <?= $status === $s ? 'tab-active' : '' ?>"><?= $labels[$s] ?> <span class="badge-gray ml-1 !px-1.5"><?= (int) ($counts[$s] ?? 0) ?></span></a><?php endforeach ?>
 </div>
 <?php if (! $rows): ?>
     <?= empty_state('file-certificate', 'No requests here', 'New requests from alumni appear in Open.') ?>
