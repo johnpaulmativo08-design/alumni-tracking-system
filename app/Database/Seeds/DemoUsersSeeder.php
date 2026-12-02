@@ -14,7 +14,6 @@ class DemoUsersSeeder extends Seeder
     public const DEMO_PASSWORD = 'Northbridge#Demo2026';
 
     private const ACCOUNTS = [
-        ['superadmin', 'admin',      'superadmin@northbridge.test'], // Super Admin demo login
         ['admin',      'admin',      'admin@northbridge.test'],
         ['officer',    'admin',      'officer@northbridge.test'], // a second Alumni Office admin
         ['registrar',  'registrar',  'registrar@northbridge.test'],
